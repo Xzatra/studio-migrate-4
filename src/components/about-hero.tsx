@@ -2,10 +2,43 @@
  * About hero — matches the template composition: a rotating arc of rounded
  * thumbnails that fades out toward the bottom, a centred heading + short
  * description inside the arc, and a full-width oversized wordmark below.
+ * The wordmark is measured and resized so it always spans the full width.
  * Reduced motion shows a static ring.
  */
+import { useEffect, useRef } from "react";
 
 const SATOSHI = '"Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+/* Scales the text so its rendered width exactly fills its container. */
+function FitWordmark({ text }: { text: string }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const el = textRef.current;
+    if (!wrap || !el) return;
+    const fit = () => {
+      const available = wrap.clientWidth;
+      if (!available) return;
+      el.style.fontSize = "100px";
+      const natural = el.scrollWidth;
+      if (!natural) return;
+      el.style.fontSize = `${(100 * available) / natural}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(wrap);
+    document.fonts?.ready.then(fit).catch(() => {});
+    return () => ro.disconnect();
+  }, [text]);
+
+  return (
+    <div ref={wrapRef} className="about-wordmark" aria-hidden="true">
+      <span ref={textRef}>{text}</span>
+    </div>
+  );
+}
 
 const orbitImages = [
   "https://framerusercontent.com/images/hVYK0WSNcPdBxQHQADe9z8zLLw.png",
@@ -54,9 +87,7 @@ export function AboutHero() {
         </div>
       </div>
 
-      <div className="about-wordmark" aria-hidden="true">
-        <span>{heroConfig.wordmark}</span>
-      </div>
+      <FitWordmark text={heroConfig.wordmark} />
 
       <style>{`
         .about-hero { width: 100%; background: #ffffff; padding: 0 24px 24px; box-sizing: border-box; container-type: inline-size; overflow: hidden; }
@@ -83,10 +114,10 @@ export function AboutHero() {
         }
         .about-hero-heading { margin: 0; font-family: ${SATOSHI}; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.48px; color: #09090b; }
         .about-hero-desc { margin: 0; max-width: 300px; font-family: ${SATOSHI}; font-size: 14px; line-height: 20px; color: #52525b; }
-        .about-wordmark { margin-top: -2cqw; text-align: center; line-height: 1; }
+        .about-wordmark { margin-top: -3cqw; width: 100%; text-align: center; line-height: 0.82; overflow: hidden; }
         .about-wordmark span {
-          display: block; font-family: ${SATOSHI}; font-weight: 500; font-size: 12.6cqw; letter-spacing: -0.05em;
-          line-height: 1; color: #09090b; white-space: nowrap;
+          display: inline-block; font-family: ${SATOSHI}; font-weight: 500; font-size: 15.5cqw; letter-spacing: -0.055em;
+          line-height: 0.82; padding-bottom: 0.04em; color: var(--color-text-primary); white-space: nowrap;
         }
         @media (max-width: 1199px) { .about-hero-heading { font-size: 20px; } }
         @media (max-width: 809px) {
@@ -97,7 +128,7 @@ export function AboutHero() {
           .about-orbit-center { width: 68%; top: 44%; gap: 10px; }
           .about-hero-heading { font-size: 17px; }
           .about-hero-desc { font-size: 13px; line-height: 18px; }
-          .about-wordmark { margin-top: 8px; }
+          .about-wordmark { margin-top: 4px; }
         }
         @media (prefers-reduced-motion: reduce) { .about-orbit-ring { animation: none; } }
       `}</style>

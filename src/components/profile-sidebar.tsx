@@ -289,7 +289,8 @@ export function ProfileSidebar() {
                   style={{
                     height: "40px",
                     borderRadius: "16px",
-                    background: "#27272A",
+                    backgroundColor: "#27272A",
+                    backgroundImage: "var(--icon-shine)",
                     boxShadow: "inset 0 3px 1px rgba(255,255,255,0.1)",
                   }}
                 >
@@ -304,7 +305,8 @@ export function ProfileSidebar() {
                   style={{
                     height: "40px",
                     borderRadius: "16px",
-                    background: "#27272A",
+                    backgroundColor: "#27272A",
+                    backgroundImage: "var(--icon-shine)",
                     boxShadow: "inset 0 3px 1px rgba(255,255,255,0.1)",
                   }}
                 >

@@ -132,6 +132,27 @@
 
   /* Brand yellow — used sparingly (~10% of the interface) */
   --brand-yellow: #ffda57;
+
+  /* Template "top light" overlay on dark buttons and icon tiles */
+  --btn-shine: radial-gradient(50% 89% at 45.7% 0%, oklch(1 0 0 / 0.2) 0%, oklch(1 0 0 / 0) 100%);
+  --icon-shine: radial-gradient(
+    35% 50% at 47.9% 5.7%,
+    oklch(1 0 0 / 0.2) 0%,
+    oklch(1 0 0 / 0) 100%
+  );
+}
+
+/* Apply the top light to every dark button across the site. Doubled class
+   selectors outrank the components' scoped `background:` shorthands. */
+.btn-dark.btn-dark,
+.rlb-btn.rlb-btn,
+.bp-roll-btn.bp-roll-btn,
+.cf-submit.cf-submit,
+.ba-cta.ba-cta,
+.academy-cta-primary.academy-cta-primary,
+.svc-detail-cta.svc-detail-cta,
+.work-detail-cta.work-detail-cta {
+  background-image: var(--btn-shine);
 }
 
 @layer base {

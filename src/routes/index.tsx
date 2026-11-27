@@ -44,10 +44,7 @@ function HomepageSectionOne() {
         Visible only in the outer gutters; the white frame covers it elsewhere.
         Narrower on tablet, hidden entirely on mobile.
       */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-dotted-texture hidden sm:block"
-      />
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-dotted-texture" />
 
       {/*
         Centred page container: white, square corners, subtle 1px #E4E4E7 vertical borders.

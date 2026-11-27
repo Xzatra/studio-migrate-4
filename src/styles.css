@@ -654,3 +654,23 @@
     transition: none;
   }
 }
+
+/* Template "pixels texture" for the outer gutters — visible at every breakpoint */
+.bg-dotted-texture {
+  overflow: hidden;
+}
+.bg-dotted-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background-image: url("https://vibe.filesafe.space/1795791264450580097/assets/0dffbf51-6b6e-4cca-8737-1a2f129b7f20.png");
+  background-repeat: repeat;
+  background-position: left top;
+  background-size: 200px auto;
+}
+@media (max-width: 1023px) {
+  .bg-dotted-texture::before {
+    background-size: 140px auto;
+  }
+}

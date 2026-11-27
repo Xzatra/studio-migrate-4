@@ -39,10 +39,7 @@ function WorksProjectPage() {
   return (
     <div className="relative min-h-screen w-full selection:bg-neutral-900 selection:text-white">
       {/* Decorative dotted-texture background layer (gutters only) */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-dotted-texture hidden sm:block"
-      />
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-dotted-texture" />
 
       {/* Centred page frame */}
       <div className="relative z-10 mx-auto bg-white border-x border-[#E4E4E7] flex flex-col min-h-screen w-[calc(100%-144px)] max-lg:w-[calc(100%-32px)] max-sm:w-[calc(100%-16px)]">

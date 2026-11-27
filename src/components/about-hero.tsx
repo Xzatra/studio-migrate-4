@@ -1,10 +1,8 @@
-import { useEffect, useState } from "react";
-
 /*
- * About hero — image orbit ring + small "GOHIGHLEVEL SPECIALIST" label.
- * 20 thumbnail positions around a circular ring (18° spacing), 10 images used
- * twice. Ring rotates clockwise over 40s linear infinite; centre intro stays
- * stationary. Reduced motion shows a static ring. Content visible by default.
+ * About hero — matches the template composition: a rotating arc of rounded
+ * thumbnails that fades out toward the bottom, a centred heading + short
+ * description inside the arc, and a full-width oversized wordmark below.
+ * Reduced motion shows a static ring.
  */
 
 const SATOSHI = '"Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -22,68 +20,85 @@ const orbitImages = [
   "https://framerusercontent.com/images/rfjs12UXWVa5GLRXNd7S13bWw8Q.png",
 ];
 
-// 10 images used twice around a 20-position ring.
+// 10 images used twice around a 20-position ring (18° spacing).
 const orbitSlots = [...orbitImages, ...orbitImages];
 
 const heroConfig = {
-  intro:
-    "I'm Khuram Shahzad, a GoHighLevel specialist and founder of KDM Growth. I work across CRM setup, lead generation, automation, and practical training.",
-  wordmark: "GOHIGHLEVEL SPECIALIST",
+  heading: "I help businesses turn scattered leads into connected GoHighLevel systems.",
+  description:
+    "Founder of KDM Growth. I work across CRM setup, automation, AI agents, funnels and practical training.",
+  wordmark: "GHL SPECIALIST",
 };
 
 export function AboutHero() {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    setReady(true);
-  }, []);
-
   return (
-    <section
-      id="about"
-      aria-labelledby="about-hero-heading"
-      className={`about-hero${ready ? " about-ready" : ""}`}
-    >
-      <div className="about-hero-inner">
-        <div className="about-orbit-stage">
-          <div className="about-orbit-ring" aria-hidden="true">
-            {orbitSlots.map((src, i) => (
-              <span
-                key={i}
-                className="about-orbit-thumb"
-                style={{ "--angle": `${i * 18}deg` } as React.CSSProperties}
-              >
-                <img src={src} alt="" loading="lazy" />
-              </span>
-            ))}
-          </div>
+    <section id="about" aria-labelledby="about-hero-heading" className="about-hero">
+      <div className="about-orbit-stage">
+        <div className="about-orbit-ring" aria-hidden="true">
+          {orbitSlots.map((src, i) => (
+            <span
+              key={i}
+              className="about-orbit-thumb"
+              style={{ "--angle": `${i * 18}deg` } as React.CSSProperties}
+            >
+              <img src={`${src}?width=320&height=320`} alt="" loading="lazy" />
+            </span>
+          ))}
+        </div>
 
-          <div className="about-orbit-center">
-            <h1 id="about-hero-heading" className="about-hero-intro">
-              {heroConfig.intro}
-            </h1>
-          </div>
-
-          {/* Small label beneath the orbit, without covering the portrait */}
-          <div className="about-wordmark-wrap">
-            <span className="about-wordmark-label">{heroConfig.wordmark}</span>
-          </div>
+        <div className="about-orbit-center">
+          <h1 id="about-hero-heading" className="about-hero-heading">
+            {heroConfig.heading}
+          </h1>
+          <p className="about-hero-desc">{heroConfig.description}</p>
         </div>
       </div>
 
+      <div className="about-wordmark" aria-hidden="true">
+        <span>{heroConfig.wordmark}</span>
+      </div>
+
       <style>{`
-        .about-hero { width: 100%; background: #ffffff; padding: 24px; box-sizing: border-box; }
-        .about-hero-inner { width: 100%; max-width: 1000px; margin-inline: auto; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-        .about-orbit-stage { position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 1000px; margin-inline: auto; min-width: 0; overflow: hidden; }
-        .about-orbit-ring { position: absolute; inset: 0; animation: about-orbit-rotate 40s linear infinite; will-change: transform; }
-        @keyframes about-orbit-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .about-orbit-thumb { position: absolute; left: calc(50% + 45.5% * cos(var(--angle))); top: calc(50% + 45.5% * sin(var(--angle))); width: 9%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%) rotate(var(--angle)); border-radius: 16px; overflow: hidden; background: #e4e4e7; }
+        .about-hero { width: 100%; background: #ffffff; padding: 0 24px 24px; box-sizing: border-box; container-type: inline-size; overflow: hidden; }
+        .about-orbit-stage {
+          position: relative; width: 100%; max-width: 1040px; margin-inline: auto; aspect-ratio: 1040 / 820; min-width: 0;
+          -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 92%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 92%);
+        }
+        .about-orbit-ring {
+          position: absolute; left: 50%; top: 4%; width: 74%; aspect-ratio: 1 / 1;
+          transform: translateX(-50%); animation: about-orbit-rotate 60s linear infinite; will-change: transform;
+        }
+        @keyframes about-orbit-rotate { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg); } }
+        .about-orbit-thumb {
+          position: absolute; left: calc(50% + 50% * sin(var(--angle))); top: calc(50% - 50% * cos(var(--angle)));
+          width: 12%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%) rotate(var(--angle));
+          border-radius: 16px; overflow: hidden; background: #f4f4f5;
+          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
         .about-orbit-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .about-orbit-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18%; pointer-events: none; }
-        .about-hero-intro { margin: 0; max-width: 460px; font-family: ${SATOSHI}; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.3; font-weight: 500; color: #09090b; text-align: center; }
-        .about-wordmark-wrap { position: absolute; left: 0; right: 0; bottom: 8%; display: flex; justify-content: center; pointer-events: none; }
-        .about-wordmark-label { font-family: ${SATOSHI}; font-size: clamp(14px, 2.2vw, 22px); font-weight: 500; letter-spacing: 0.18em; color: #09090b; text-transform: uppercase; }
-        @media (max-width: 1199px) { .about-hero-intro { font-size: 22px; } }
-        @media (max-width: 809px) { .about-hero { padding: 16px; } .about-hero-intro { font-size: 18px; } .about-orbit-center { padding: 22%; } .about-wordmark-wrap { bottom: 5%; } }
+        .about-orbit-center {
+          position: absolute; left: 50%; top: 41%; transform: translate(-50%, -50%);
+          width: min(420px, 46%); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+        }
+        .about-hero-heading { margin: 0; font-family: ${SATOSHI}; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.48px; color: #09090b; }
+        .about-hero-desc { margin: 0; max-width: 300px; font-family: ${SATOSHI}; font-size: 14px; line-height: 20px; color: #52525b; }
+        .about-wordmark { margin-top: -2cqw; text-align: center; line-height: 1; }
+        .about-wordmark span {
+          display: block; font-family: ${SATOSHI}; font-weight: 500; font-size: 12.6cqw; letter-spacing: -0.05em;
+          line-height: 1; color: #09090b; white-space: nowrap;
+        }
+        @media (max-width: 1199px) { .about-hero-heading { font-size: 20px; } }
+        @media (max-width: 809px) {
+          .about-hero { padding: 0 12px 16px; }
+          .about-orbit-stage { aspect-ratio: 1 / 1.05; }
+          .about-orbit-ring { width: 92%; top: 6%; }
+          .about-orbit-thumb { width: 14%; border-radius: 10px; }
+          .about-orbit-center { width: 68%; top: 44%; gap: 10px; }
+          .about-hero-heading { font-size: 17px; }
+          .about-hero-desc { font-size: 13px; line-height: 18px; }
+          .about-wordmark { margin-top: 8px; }
+        }
         @media (prefers-reduced-motion: reduce) { .about-orbit-ring { animation: none; } }
       `}</style>
     </section>

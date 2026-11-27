@@ -81,16 +81,6 @@ export function Testimonials() {
               {testimonialsConfig.heading}
             </h2>
           </div>
-          <p className="vt-count" aria-live="polite">
-            <span className="vt-count-num">{count}</span>
-            <span className="vt-count-label">video testimonials</span>
-            <span className="vt-count-label" aria-hidden="true">
-              ·
-            </span>
-            <span className="vt-count-label">
-              Now viewing {active + 1} of {count}
-            </span>
-          </p>
         </div>
 
         {/* ── Switchable featured card (one restrained reveal) ── */}

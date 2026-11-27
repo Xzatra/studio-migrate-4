@@ -207,31 +207,41 @@ export function MobileHeaderAndMenu() {
 
               <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
                 {navigation.map((item) => {
-                  const active = activeNav === item.label;
+                  const active =
+                    activeNav === item.label ||
+                    pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
                   const isRoute = item.href.startsWith("/") && !item.href.startsWith("#");
                   const rowClasses =
                     "group relative flex items-center transition-colors duration-200";
+                  const restBg = active ? "var(--sidebar-panel)" : "transparent";
                   const rowStyle = {
                     height: "44px",
                     padding: "10px 14px",
                     borderRadius: "16px",
                     gap: "10px",
-                    background: "transparent",
+                    background: restBg,
                   };
                   const inner = (
                     <>
-                      {renderNavIcon(item.icon, false)}
+                      {renderNavIcon(item.icon, active)}
                       <span className="text-white font-medium text-[15px] leading-[20px] tracking-[-0.3px]">
                         {item.label}
                       </span>
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-yellow"
+                        />
+                      )}
                     </>
                   );
                   const hoverHandlers = {
                     onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
-                      e.currentTarget.style.background = "#202020";
+                      e.currentTarget.style.background = "var(--sidebar-panel)";
                     },
                     onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
-                      e.currentTarget.style.background = "transparent";
+                      e.currentTarget.style.background = restBg;
                     },
                   };
                   return isRoute ? (

@@ -205,17 +205,21 @@ export function ProfileSidebar() {
           aria-label="Main Navigation"
         >
           {navigation.map((item) => {
-            const isActive = activeNav === item.label;
+            const isActive =
+              activeNav === item.label ||
+              pathname === item.href ||
+              pathname.startsWith(`${item.href}/`);
             const isRoute = item.href.startsWith("/") && !item.href.startsWith("#");
             const rowClasses =
               "group relative flex items-center transition-colors duration-200 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)]";
+            const restBg = isActive ? "var(--sidebar-panel)" : "transparent";
             const rowStyle = {
               width: "224px",
               height: "40px",
               padding: "8px 12px",
               borderRadius: "16px",
               gap: "8px",
-              background: "transparent",
+              background: restBg,
             };
             const inner = (
               <>
@@ -226,14 +230,20 @@ export function ProfileSidebar() {
                 >
                   {item.label}
                 </span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-yellow"
+                  />
+                )}
               </>
             );
             const hoverHandlers = {
               onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
-                e.currentTarget.style.background = "#202020";
+                e.currentTarget.style.background = "var(--sidebar-panel)";
               },
               onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
-                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.background = restBg;
               },
             };
             return isRoute ? (

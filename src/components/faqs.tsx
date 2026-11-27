@@ -145,14 +145,22 @@ export function Faqs() {
       aria-labelledby="faq-heading"
     >
       <div className="faq-inner-wrapper">
-        {/* ── Centred introduction ── */}
-        <div className={`faq-intro-group faq-reveal${inView ? " is-visible" : ""}`}>
-          <h2 id="faq-heading" className="faq-intro">
-            {faqsConfig.intro}
-          </h2>
+        {/* ── Left column: label, heading, email invitation ── */}
+        <div className="faq-left">
+          <div className={`faq-intro-group faq-reveal${inView ? " is-visible" : ""}`}>
+            <span className="section-label">{faqsConfig.label}</span>
+            <h2 id="faq-heading" className="faq-intro">
+              {faqsConfig.intro}
+            </h2>
+          </div>
+
+          <div className={`faq-email-group faq-reveal${inView ? " is-visible" : ""}`}>
+            <p className="faq-email-prompt">{faqsConfig.emailPrompt}</p>
+            <RollingLink label={faqsConfig.emailLabel} href={faqsConfig.emailHref} />
+          </div>
         </div>
 
-        {/* ── Accordion (centred, max-width) ── */}
+        {/* ── Right column: accordion ── */}
         <div className={`faq-accordion faq-reveal${inView ? " is-visible" : ""}`}>
           {faqsConfig.items.map((item) => (
             <FaqItem
@@ -162,12 +170,6 @@ export function Faqs() {
               onToggle={() => setOpenId(openId === item.id ? null : item.id)}
             />
           ))}
-        </div>
-
-        {/* ── Email invitation (centred, below the accordion) ── */}
-        <div className={`faq-email-group faq-reveal${inView ? " is-visible" : ""}`}>
-          <p className="faq-email-prompt">{faqsConfig.emailPrompt}</p>
-          <RollingLink label={faqsConfig.emailLabel} href={faqsConfig.ctaHref} />
         </div>
       </div>
 
@@ -180,57 +182,74 @@ export function Faqs() {
           box-sizing: border-box;
         }
 
-        /* Centred inner wrapper — max-width 1000px */
+        /* Two-column layout: heading + email left, questions right */
         .faq-inner-wrapper {
           width: 100%;
           max-width: 1000px;
           margin-inline: auto;
           min-width: 0;
           box-sizing: border-box;
+          display: grid;
+          grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+          gap: 48px;
+          align-items: start;
+        }
+        .faq-left {
+          display: flex;
+          flex-direction: column;
+          gap: 32px;
+          min-width: 0;
+        }
+        @media (min-width: 1024px) {
+          .faq-left { position: sticky; top: 32px; }
         }
 
-        /* Centred introduction group */
         .faq-intro-group {
           display: flex;
           flex-direction: column;
-          align-items: center;
-          text-align: center;
-          max-width: 624px;
-          margin-inline: auto;
-          margin-bottom: 48px;
+          align-items: flex-start;
+          gap: 12px;
+          text-align: left;
         }
 
-        /* Introduction: 24px/28px weight 500, -0.72px, #09090B, centred */
         .faq-intro {
           margin: 0;
           font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-          font-size: 24px;
-          line-height: 28px;
+          font-size: clamp(30px, 3.4vw, 44px);
+          line-height: 1.08;
           font-weight: 500;
-          letter-spacing: -0.72px;
+          letter-spacing: -0.045em;
           color: #09090b;
-          text-align: center;
+          text-align: left;
+          text-wrap: balance;
         }
 
-        /* Accordion — centred, max-width 492px */
         .faq-accordion {
           display: flex;
           flex-direction: column;
           gap: 12px;
           width: 100%;
-          max-width: 492px;
-          margin-inline: auto;
           min-width: 0;
         }
 
-        /* Email invitation — centred below accordion, 48px gap */
+        /* Email invitation card */
         .faq-email-group {
           display: flex;
           flex-direction: column;
-          gap: 12px;
-          align-items: center;
-          text-align: center;
-          margin-top: 48px;
+          gap: 16px;
+          align-items: flex-start;
+          text-align: left;
+          padding: 20px;
+          border-radius: 32px;
+          background: #f4f4f5;
+          max-width: 360px;
+        }
+        @media (max-width: 899px) {
+          .faq-inner-wrapper { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+          .faq-left { display: contents; }
+          .faq-intro-group { order: 1; }
+          .faq-accordion { order: 2; }
+          .faq-email-group { order: 3; max-width: none; }
         }
         .faq-email-prompt {
           margin: 0;

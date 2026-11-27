@@ -231,12 +231,16 @@ export function Toolkits() {
       <div className="tk-inner">
         {/* ── Introduction (max-width 624px, left-aligned) ── */}
         <div className="tk-head">
-          <p
+          <span className={`section-label tk-reveal-intro${inView ? " is-visible" : ""}`}>
+            Toolkits
+          </span>
+          <h2
             id="toolkits-heading"
             className={`tk-intro tk-reveal-intro${inView ? " is-visible" : ""}`}
+            style={{ marginTop: 12 }}
           >
             {toolkitsConfig.intro}
-          </p>
+          </h2>
         </div>
 
         {/* ── 48px gap to card grid: 2 equal columns, 16px gaps (1 col mobile) ── */}

@@ -114,13 +114,13 @@ export function Testimonials() {
           text-align: center; gap: 24px; margin-bottom: 48px;
         }
         .vt-head-text {
-          max-width: 560px; min-width: 0; display: flex; flex-direction: column;
+          max-width: 720px; min-width: 0; display: flex; flex-direction: column;
           align-items: center;
         }
         .vt-heading {
           margin: 12px 0 0; font-family: "Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
           font-size: 48px; line-height: 52px; font-weight: 500;
-          letter-spacing: -2.4px; color: #09090b; text-align: center;
+          letter-spacing: -2.4px; color: #09090b; text-align: center; text-wrap: balance;
         }
         .vt-head-meta { display: flex; flex-direction: column; align-items: center; gap: 12px; }
         .vt-count {

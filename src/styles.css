@@ -188,6 +188,19 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
+
+  /* Prevent stray single words on their own line in headings and copy */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
 }
 
 /* Continuous seamless marquee animation for image strip */

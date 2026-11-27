@@ -150,7 +150,6 @@ export function DeliverablePill({ label }: { label: string }) {
         height: "clamp(34px, 4.5vw, 40px)",
         padding: "0 clamp(12px, 2vw, 16px)",
         borderRadius: "100px",
-        background: "rgba(21,21,21,0.05)",
         fontSize: "clamp(13px, 1.6vw, 16px)",
         lineHeight: "20px",
         fontWeight: 500,

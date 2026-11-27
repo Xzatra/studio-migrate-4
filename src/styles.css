@@ -151,8 +151,29 @@
 .ba-cta.ba-cta,
 .academy-cta-primary.academy-cta-primary,
 .svc-detail-cta.svc-detail-cta,
-.work-detail-cta.work-detail-cta {
+.work-detail-cta.work-detail-cta,
+.hero-cta-shine.hero-cta-shine {
   background-image: var(--btn-shine);
+}
+
+/* Template top light on dark icon tiles (toolkit logos, footer monogram,
+   process step icons, academy step numbers). */
+.tk-logo-tile.tk-logo-tile,
+.cf-monogram.cf-monogram,
+.process-step-icon.process-step-icon,
+.academy-build-card-num.academy-build-card-num {
+  background-image: radial-gradient(
+    75% 50% at 27.7% 7.9%,
+    oklch(1 0 0 / 0.2) 0%,
+    oklch(1 0 0 / 0) 100%
+  );
+}
+
+/* Template soft glow around the yellow (brand 10%) booking button in the dark sidebar */
+.btn-yellow-glow {
+  box-shadow:
+    0 2px 10px oklch(1 0 0 / 0.4),
+    0 -6px 24px -2px oklch(1 0 0 / 0.2);
 }
 
 @layer base {

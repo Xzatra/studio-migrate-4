@@ -312,7 +312,7 @@ export function MobileHeaderAndMenu() {
               <Link
                 to={person.bookingUrl}
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center text-black font-medium transition-all duration-200 hover:-translate-y-0.5 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)]"
+                className="btn-yellow-glow flex items-center justify-center text-black font-medium transition-all duration-200 hover:-translate-y-0.5 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)]"
                 style={{
                   height: "44px",
                   borderRadius: "16px",

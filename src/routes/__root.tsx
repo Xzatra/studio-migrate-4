@@ -77,15 +77,39 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AI Studio App" },
-      { name: "description", content: "AI Studio Generated Project" },
-      { name: "author", content: "AI Studio" },
-      { property: "og:title", content: "AI Studio App" },
-      { property: "og:description", content: "AI Studio Generated Project" },
+      { title: "Khuram Shahzad — GoHighLevel Specialist & AI Automation Expert" },
+      {
+        name: "description",
+        content:
+          "Khuram Shahzad builds GoHighLevel CRM systems, sales funnels and AI automations that help businesses capture leads and follow up consistently.",
+      },
+      { name: "author", content: "Khuram Shahzad" },
+      {
+        property: "og:title",
+        content: "Khuram Shahzad — GoHighLevel Specialist & AI Automation Expert",
+      },
+      {
+        property: "og:description",
+        content:
+          "GoHighLevel CRM setup, sales funnels and AI automation that simplify lead follow-up and business operations.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
+      },
+      {
+        rel: "preconnect",
+        href: "https://api.fontshare.com",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,

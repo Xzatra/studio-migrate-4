@@ -6,6 +6,7 @@ import { ContactFooter } from "@/components/contact-footer";
 import { ArrowLeft, Check, ArrowUpRight } from "lucide-react";
 import { getServiceDetail, serviceDetails } from "@/lib/service-details";
 import { services } from "@/lib/services-config";
+import { ServiceCard } from "@/components/service-card";
 
 export const Route = createFileRoute("/services/$slug")({
   head: ({ params }) => {
@@ -513,16 +514,8 @@ function ServiceDetail({ detail }: ServiceDetailProps) {
             </h2>
           </div>
           <div className="svc-related-grid">
-            {relatedServices.map((s) => (
-              <Link
-                key={s.slug}
-                to="/services/$slug"
-                params={{ slug: s.slug }}
-                className="svc-related-card"
-              >
-                <span className="svc-related-name">{s.name}</span>
-                <span className="svc-related-desc">{s.description}</span>
-              </Link>
+            {relatedServices.map((s, i) => (
+              <ServiceCard key={s.slug} service={s} index={i} />
             ))}
           </div>
         </div>

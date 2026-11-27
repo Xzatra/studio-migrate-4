@@ -1,7 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { portfolioConfig } from "@/lib/portfolio-config";
-import { User, Briefcase, Paintbrush, BookOpen, GraduationCap, X, Menu } from "lucide-react";
+import {
+  User,
+  Briefcase,
+  Paintbrush,
+  BookOpen,
+  GraduationCap,
+  ArrowUpRight,
+  X,
+  Menu,
+} from "lucide-react";
 import { KSLogo } from "@/components/ks-logo";
 
 /*
@@ -214,7 +223,7 @@ export function MobileHeaderAndMenu() {
                   const isRoute = item.href.startsWith("/") && !item.href.startsWith("#");
                   const rowClasses =
                     "group relative flex items-center transition-colors duration-200";
-                  const restBg = active ? "var(--sidebar-panel)" : "transparent";
+                  const restBg = active ? "var(--sidebar-panel-hover)" : "transparent";
                   const rowStyle = {
                     height: "44px",
                     padding: "10px 14px",
@@ -228,17 +237,12 @@ export function MobileHeaderAndMenu() {
                       <span className="text-white font-medium text-[15px] leading-[20px] tracking-[-0.3px]">
                         {item.label}
                       </span>
-                      {active && (
-                        <span
-                          aria-hidden="true"
-                          className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-yellow"
-                        />
-                      )}
                     </>
                   );
                   const hoverHandlers = {
                     onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
-                      e.currentTarget.style.background = "var(--sidebar-panel)";
+                      e.currentTarget.style.background =
+                        restBg === "transparent" ? "var(--sidebar-panel)" : restBg;
                     },
                     onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
                       e.currentTarget.style.background = restBg;
@@ -322,14 +326,14 @@ export function MobileHeaderAndMenu() {
               <Link
                 to={person.bookingUrl}
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center text-black font-medium transition-all duration-200 hover:-translate-y-0.5 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)]"
+                className="btn-yellow gap-2 font-medium outline-hidden"
                 style={{
                   height: "44px",
                   borderRadius: "16px",
-                  background: "var(--color-brand-yellow)",
                 }}
               >
                 {person.bookingCta}
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
               </Link>
             </div>
           </div>

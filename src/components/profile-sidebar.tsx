@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { portfolioConfig } from "@/lib/portfolio-config";
-import { User, Briefcase, Paintbrush, BookOpen, GraduationCap } from "lucide-react";
+import { User, Briefcase, Paintbrush, BookOpen, GraduationCap, ArrowUpRight } from "lucide-react";
 import { KSLogo } from "@/components/ks-logo";
 
 /*
@@ -212,7 +212,7 @@ export function ProfileSidebar() {
             const isRoute = item.href.startsWith("/") && !item.href.startsWith("#");
             const rowClasses =
               "group relative flex items-center transition-colors duration-200 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)]";
-            const restBg = isActive ? "var(--sidebar-panel)" : "transparent";
+            const restBg = isActive ? "var(--sidebar-panel-hover)" : "transparent";
             const rowStyle = {
               width: "224px",
               height: "40px",
@@ -230,17 +230,12 @@ export function ProfileSidebar() {
                 >
                   {item.label}
                 </span>
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-yellow"
-                  />
-                )}
               </>
             );
             const hoverHandlers = {
               onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
-                e.currentTarget.style.background = "var(--sidebar-panel)";
+                e.currentTarget.style.background =
+                  restBg === "transparent" ? "var(--sidebar-panel)" : restBg;
               },
               onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
                 e.currentTarget.style.background = restBg;
@@ -329,15 +324,15 @@ export function ProfileSidebar() {
           {/* Booking button: 224x40, radius 16px, brand-yellow background, black text */}
           <Link
             to={person.bookingUrl}
-            className="flex items-center justify-center text-black font-medium transition-all duration-200 hover:-translate-y-0.5 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)]"
+            className="btn-yellow gap-2 font-medium outline-hidden"
             style={{
               width: "224px",
               height: "40px",
               borderRadius: "16px",
-              background: "var(--color-brand-yellow)",
             }}
           >
             {person.bookingCta}
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
           </Link>
         </div>
       </div>

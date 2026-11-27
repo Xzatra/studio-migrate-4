@@ -81,10 +81,9 @@ export function FeaturedProjects() {
 
         {/* ── Heading row: heading (left) + ©/24-26 (right), space-between ── */}
         <div className="fp-heading-row">
-          <h2 id="projects-heading" className="fp-heading" style={{ maxWidth: "270px" }}>
-            CRM, automation
-            <br />
-            &amp; funnel projects
+          <h2 id="projects-heading" className="fp-heading">
+            <span className="fp-heading-line">CRM, automation</span>
+            <span className="fp-heading-line">&amp; ads projects</span>
           </h2>
           <div className="fp-year" aria-hidden="true">
             <span>©</span>
@@ -155,12 +154,17 @@ export function FeaturedProjects() {
         }
         .fp-heading {
           margin: 0;
+          min-width: 0;
           font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           font-size: 48px;
           line-height: 52px;
           font-weight: 500;
           letter-spacing: -2.4px;
           color: #09090b;
+        }
+        .fp-heading-line {
+          display: block;
+          white-space: nowrap;
         }
         .fp-year {
           display: flex;
@@ -235,7 +239,6 @@ export function FeaturedProjects() {
             font-size: 40px;
             line-height: 43.33px;
             letter-spacing: -2px;
-            max-width: 225px !important;
           }
           .fp-year {
             font-size: 40px;
@@ -253,7 +256,6 @@ export function FeaturedProjects() {
             font-size: 32px;
             line-height: 34.67px;
             letter-spacing: -1.6px;
-            max-width: 180px !important;
           }
           .fp-year {
             font-size: 32px;
@@ -270,6 +272,13 @@ export function FeaturedProjects() {
             grid-template-columns: 1fr;
             gap: 16px;
             margin-top: 24px;
+          }
+        }
+        @media (max-width: 400px) {
+          .fp-heading, .fp-year {
+            font-size: 28px;
+            line-height: 31px;
+            letter-spacing: -1.2px;
           }
         }
       `}</style>

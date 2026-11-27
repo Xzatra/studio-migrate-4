@@ -74,8 +74,8 @@ export const services: Service[] = [
     slug: "ads",
     name: "Google & Meta Ads",
     description:
-      "Campaign setup and optimisation tied to lead tracking, CRM follow-up, and realistic business goals.",
-    deliverables: ["Google Ads", "Meta Ads", "Conversion Tracking", "Follow-up"],
+      "Ongoing Google and Meta campaign management, with every lead tracked into the CRM and followed up automatically, so ad spend turns into booked calls.",
+    deliverables: ["Google Ads", "Meta Ads", "Ongoing Optimisation", "Conversion Tracking"],
     icon: "Ads",
     checklist: [
       "Campaign setup and optimisation.",

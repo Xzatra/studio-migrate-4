@@ -72,7 +72,7 @@ function WorksPage() {
               <div className="works-inner">
                 <h1 id="works-heading" className="works-heading">
                   <span className="works-line">CRM, automation</span>
-                  <span className="works-line">&amp; funnel projects</span>
+                  <span className="works-line">&amp; ads projects</span>
                 </h1>
 
                 {/* Filter tabs — presentational category filters */}

@@ -32,6 +32,14 @@ export type WorkProject = {
   detailImage: string;
   /** Qualitative observations only — no fabricated numerical metrics. */
   results: { label: string; value: string }[];
+  /** Project duration as published on kdmgrowth.com. */
+  timeline?: string;
+  /** Public live site, when published by KDM Growth. */
+  liveUrl?: string;
+  /** Real ad-platform result screenshots from the KDM Growth case study. */
+  adsResults?: { src: string; alt: string }[];
+  /** Verbatim client review published on kdmgrowth.com. */
+  testimonial?: { quote: string[]; name: string; avatar: string };
 };
 
 // Filter tabs on /works — presentation filters, not fake interactions.
@@ -82,14 +90,14 @@ export const worksProjects: WorkProject[] = [
       "A fragmented WordPress and WooCommerce site and lead process migrated into a connected GoHighLevel system with CRM, workflows, products and Stripe.",
     client: "MFA Underwriting",
     year: "2025",
-    industry: "Multifamily underwriting software",
-    scope: "Website, WooCommerce-to-GoHighLevel migration, CRM, workflows, products and Stripe",
+    industry: "Multifamily underwriting tool",
+    scope: "Web design, automation and CRM setup — WooCommerce-to-GoHighLevel migration",
     services: ["Website", "CRM", "Workflows", "Payments"],
     challenge:
-      "The team ran on a fragmented WordPress and WooCommerce setup with separate lead management, so investor enquiries were hard to track and follow up consistently.",
+      "MFA Underwriting had a strong product, but the website lacked clear structure, so investors struggled to understand the offering and navigate key information. There was no defined user journey, lead capture was missing or inefficient, and no backend system managed or followed up with enquiries.",
     work: "I migrated the website and product flow into GoHighLevel and connected the CRM, workflows and payment integration so enquiries, products and follow-up live in one place.",
     outcome:
-      "A more organized investor enquiry journey with clearer follow-up — every lead has a visible next step instead of sitting across disconnected tools.",
+      "Investor enquiries became more organized and easier to manage, automated follow-ups reduced manual workload and improved response time, and the clearer structure helped visitors understand the offering and engage more meaningfully.",
     highlights: [
       {
         title: "Migration approach",
@@ -106,6 +114,19 @@ export const worksProjects: WorkProject[] = [
     ],
     fullImage: SUPPORT_FULL,
     detailImage: SUPPORT_SQUARE,
+    timeline: "8 weeks",
+    liveUrl: "https://mfaunderwriting.com/",
+    testimonial: {
+      name: "Craig Drummond",
+      avatar: "https://vibe.filesafe.space/1795791264450580097/assets/4e7c56c1-118d-4fbe-a34c-05238b118459.png",
+      quote: [
+        "I had a great experience working with Khuram and the team at KDM Growth.",
+        "They migrated my entire platform from WordPress to High Level, including the website, CRM, workflows, products, and Stripe integration. It was a complex project with a lot of moving parts, and as expected, we ran into a few surprises along the way.",
+        "What stood out was their patience and flexibility. As the scope evolved, they stayed solution-focused and never rushed the process. Even when the timeline extended, there was zero pressure to wrap things up early. They made it clear they were committed until everything was complete and I was fully satisfied.",
+        "That level of ownership is hard to find.",
+        "Highly recommend KDM Growth for anyone tackling a complex build or migration.",
+      ],
+    },
     results: [
       { label: "System", value: "One connected CRM" },
       { label: "Payments", value: "Stripe integrated" },
@@ -124,13 +145,13 @@ export const worksProjects: WorkProject[] = [
     client: "Lakeshore RV Park",
     year: "2025",
     industry: "RV park and travel accommodation",
-    scope: "Website, funnels, Google Ads, local SEO and automation",
+    scope: "Web design, funnels, Google Ads, SEO and automation",
     services: ["Website", "Funnels", "Google Ads", "Local SEO"],
     challenge:
-      "The park had an informational website with no clear path to booking, so visitors landed, browsed, and left without a next step.",
-    work: "I built a conversion-focused mobile website and funnels, ran a search campaign and local SEO, and added a follow-up structure so enquiries get a quick, consistent reply.",
+      "The park had a basic, informational website with no clear conversion path, no structured funnel and marketing that was not fully optimized — leading to missed bookings and inefficient ad spend.",
+    work: "The whole system was redesigned conversion-first: a mobile-optimized website with dedicated funnels from discovery to booking, Google Ads restructured with better keyword and location targeting, and SEO improvements for local visibility.",
     outcome:
-      "A clearer discovery-to-booking journey — guests can find the park, understand the offer, and take a next step without leaving the page.",
+      "Guests navigate easily and take action without confusion. Marketing performance improved with better traffic quality and less wasted spend, giving the park a structured system for consistent bookings.",
     highlights: [
       {
         title: "Mobile-first site",
@@ -147,6 +168,12 @@ export const worksProjects: WorkProject[] = [
     ],
     fullImage: SUPPORT_FULL,
     detailImage: SUPPORT_SQUARE,
+    timeline: "6–8 weeks",
+    liveUrl: "https://lakeshorervpark.com/",
+    adsResults: [
+      { src: "https://vibe.filesafe.space/1795791264450580097/assets/d575b7fa-becb-481b-9c74-109686e8704b.png", alt: "Lakeshore RV Park Google Ads campaign dashboard" },
+      { src: "https://vibe.filesafe.space/1795791264450580097/assets/41a1bd11-39fc-45f9-a4b3-f64e5efad2bc.png", alt: "Lakeshore RV Park ad campaign results" },
+    ],
     results: [
       { label: "Discovery", value: "Clearer mobile path" },
       { label: "Traffic", value: "Targeted local search" },
@@ -164,14 +191,14 @@ export const worksProjects: WorkProject[] = [
       "Meta Ads, a qualification funnel, an AI agent and GoHighLevel workflows built to take personal training leads from manual handling into faster structured follow-up.",
     client: "In Home Trainer",
     year: "2025",
-    industry: "Health and fitness",
-    scope: "Meta Ads, funnels, AI agent, automation and CRM",
+    industry: "Health & fitness, personal training",
+    scope: "Funnels, Facebook Ads, AI agent, automation and CRM setup",
     services: ["Meta Ads", "Funnels", "AI Agent", "Automation"],
     challenge:
-      "Leads came in across channels and were handled manually, so replies were slow and good-fit enquiries sometimes went cold before anyone could respond.",
-    work: "I set up Meta campaigns, a qualification funnel and an AI agent that answers common questions and guides booking, then connected it all into GoHighLevel workflows.",
+      "In Home Trainer needed a consistent flow of qualified leads, but targeting and conversion structure were missing. Lead handling depended on manual follow-up and a call center, which raised costs and slowed response times.",
+    work: "A lead-generation funnel was built to capture and qualify prospects, with Facebook and Instagram campaigns targeting adult children looking for fitness support for their parents. Workflows and an AI agent respond instantly, qualify leads and guide them to book — replacing the call center.",
     outcome:
-      "Faster, structured lead handling — enquiries get an immediate response and a clear next step instead of waiting on a manual reply.",
+      "A consistent, scalable lead flow with significantly lower operating costs. The AI agent improved response speed and engagement, lead quality rose with better targeting, and reliance on manual work dropped.",
     highlights: [
       {
         title: "Meta campaigns",
@@ -188,6 +215,11 @@ export const worksProjects: WorkProject[] = [
     ],
     fullImage: SUPPORT_FULL,
     detailImage: SUPPORT_SQUARE,
+    timeline: "3 weeks",
+    adsResults: [
+      { src: "https://vibe.filesafe.space/1795791264450580097/assets/d92d7d2a-6d7a-4ef9-8fbb-79e788a0873f.png", alt: "In Home Trainer Meta Ads campaign dashboard" },
+      { src: "https://vibe.filesafe.space/1795791264450580097/assets/b751b8d8-1514-40d3-9a68-14be81871117.png", alt: "In Home Trainer ad campaign lead results" },
+    ],
     results: [
       { label: "Response", value: "Instant first reply" },
       { label: "Qualification", value: "Funnel-led filtering" },
@@ -206,14 +238,14 @@ export const worksProjects: WorkProject[] = [
       "A booking and CRM system for a podcast studio — Google Ads, landing pages, Podyx integration and CRM automation so each enquiry becomes a booked session.",
     client: "Venice Podcast Studio",
     year: "2025",
-    industry: "Podcast studio",
+    industry: "Video podcast studio",
     scope: "Google Ads, landing pages, Podyx integration and CRM automation",
     services: ["Google Ads", "Landing Pages", "Podyx", "Automation"],
     challenge:
-      "Studio enquiries came through several channels with no shared record, so booking a session meant checking scattered inboxes and spreadsheets.",
-    work: "I built landing pages, ran Google Ads, and connected Podyx with CRM automation so every enquiry is captured, qualified and routed to a booking.",
+      "Paid traffic, landing pages, studio bookings and customer communication operated as separate processes. The studio needed a smoother path from first click to booked session and better visibility into repeat-booking opportunities.",
+    work: "Google Search campaigns targeting Los Angeles creators feed dedicated landing pages. Podyx bookings sync to the CRM via Zapier, triggering booking intake, session prep, post-session follow-up, review requests, rebooking and inactive-client nurture.",
     outcome:
-      "A single booking and CRM flow that keeps every studio enquiry tracked from first click to confirmed session.",
+      "An organized, scalable acquisition system — paid traffic → landing page → studio booking → CRM → follow-up → rebooking — so the team focuses on the studio while the system handles the repetitive journey.",
     highlights: [
       {
         title: "Landing pages and ads",
@@ -230,6 +262,8 @@ export const worksProjects: WorkProject[] = [
     ],
     fullImage: SUPPORT_FULL,
     detailImage: SUPPORT_SQUARE,
+    timeline: "1 week",
+    liveUrl: "https://go.venicepodcaststudio.com/creators",
     results: [
       { label: "Enquiries", value: "Single CRM record" },
       { label: "Booking", value: "Podyx connected" },
@@ -252,10 +286,10 @@ export const worksProjects: WorkProject[] = [
     scope: "Website, local SEO, CRM automation and quote follow-up",
     services: ["Website", "Local SEO", "CRM", "Automation"],
     challenge:
-      "Quote requests came in by phone and form with no shared follow-up, so some leads were answered quickly while others were missed entirely.",
-    work: "I built a website, set up local SEO, and connected CRM automation with quote follow-up so every request is captured and answered consistently.",
+      "AMZ Gutters needed more than a website: enquiries, estimates, quotes, follow-up, job scheduling and customer communication all had to work together, or leads would slip through manual follow-up.",
+    work: "The website was structured around core services — installation, cleaning, repairs, gutter guards and downspouts — with estimate forms throughout and local SEO for the Connecticut service area. Behind it, the CRM mirrors the real sales and service process.",
     outcome:
-      "A reliable local lead journey where every quote request has a visible owner and a timely next step.",
+      "One connected system for capturing qualified enquiries, consistent follow-up, clearer opportunity tracking, estimate-to-job progression, post-job review requests and re-engaging past leads.",
     highlights: [
       {
         title: "Website and local SEO",
@@ -272,6 +306,8 @@ export const worksProjects: WorkProject[] = [
     ],
     fullImage: SUPPORT_FULL,
     detailImage: SUPPORT_SQUARE,
+    timeline: "4 weeks",
+    liveUrl: "https://amzgutters.com/",
     results: [
       { label: "Capture", value: "Every lead recorded" },
       { label: "Local reach", value: "SEO-tuned site" },

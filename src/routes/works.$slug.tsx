@@ -5,7 +5,7 @@ import { TopStatusBar } from "@/components/top-status-and-hero";
 import { ContactFooter } from "@/components/contact-footer";
 import { ProjectCard } from "@/components/project-card";
 import { worksProjects, worksSupportHalfImage } from "@/lib/works-config";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Star } from "lucide-react";
 
 export const Route = createFileRoute("/works/$slug")({
   head: ({ params }) => {
@@ -395,6 +395,19 @@ function WorksProjectPage() {
           gap: 16px;
         }
 
+        .work-live-btn { margin-top: 20px; }
+        .work-ads { display: flex; flex-direction: column; gap: 20px; }
+        .work-ads-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: center; }
+        .work-ads-card { background: var(--surface-outer); border-radius: 40px; padding: 12px; }
+        .work-ads-card img { display: block; width: 100%; height: auto; border-radius: 28px; }
+        .work-quote { margin: 0; background: var(--surface-outer); border-radius: 56px; padding: 40px; display: flex; flex-direction: column; gap: 24px; }
+        .work-quote-body { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+        .work-quote-body p { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: var(--text-secondary); }
+        .work-quote-foot { display: flex; align-items: center; gap: 12px; }
+        .work-quote-avatar { width: 40px; height: 40px; border-radius: 9999px; object-fit: cover; }
+        .work-quote-name { font-size: 16px; font-weight: 500; color: var(--text-primary); }
+        .work-quote-stars { margin-left: auto; display: inline-flex; gap: 2px; color: var(--brand-yellow-deep); }
+
         /* Tablet */
         @media (max-width: 1199px) {
           .work-detail-title { font-size: 48px; line-height: 48px; }
@@ -418,6 +431,9 @@ function WorksProjectPage() {
           .work-related-section { padding: 48px 16px; }
           .work-related-heading { font-size: 32px; line-height: 36px; letter-spacing: -1.6px; }
           .work-related-grid { grid-template-columns: 1fr; }
+          .work-ads-grid { grid-template-columns: 1fr; }
+          .work-ads-card { border-radius: 32px; }
+          .work-quote { border-radius: 40px; padding: 24px; }
         }
       `}</style>
     </div>
@@ -462,10 +478,12 @@ function ProjectDetail({ project }: ProjectDetailProps) {
                     <dt className="work-meta-label">Client</dt>
                     <dd className="work-meta-value">{project.client}</dd>
                   </div>
-                  <div className="work-meta-row">
-                    <dt className="work-meta-label">Year</dt>
-                    <dd className="work-meta-value">{project.year}</dd>
-                  </div>
+                  {project.timeline && (
+                    <div className="work-meta-row">
+                      <dt className="work-meta-label">Timeline</dt>
+                      <dd className="work-meta-value">{project.timeline}</dd>
+                    </div>
+                  )}
                   <div className="work-meta-row">
                     <dt className="work-meta-label">Industry</dt>
                     <dd className="work-meta-value">{project.industry}</dd>
@@ -477,6 +495,18 @@ function ProjectDetail({ project }: ProjectDetailProps) {
                     </dd>
                   </div>
                 </dl>
+
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-dark gap-2 work-live-btn"
+                  >
+                    View live site
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                )}
 
                 {/* Supporting half-width image */}
                 <div className="work-support-half">
@@ -530,6 +560,38 @@ function ProjectDetail({ project }: ProjectDetailProps) {
                 <p className="work-para">{project.outcome}</p>
               </div>
             </div>
+
+            {project.adsResults && project.adsResults.length > 0 && (
+              <div className="work-ads">
+                <h2 className="work-h-major">Ad campaign results</h2>
+                <div className="work-ads-grid">
+                  {project.adsResults.map((img) => (
+                    <div className="work-ads-card" key={img.src}>
+                      <img src={img.src} alt={img.alt} loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {project.testimonial && (
+              <figure className="work-quote">
+                <blockquote className="work-quote-body">
+                  {project.testimonial.quote.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </blockquote>
+                <figcaption className="work-quote-foot">
+                  <img src={project.testimonial.avatar} alt="" className="work-quote-avatar" />
+                  <span className="work-quote-name">{project.testimonial.name}</span>
+                  <span className="work-quote-stars" aria-label="5 out of 5 stars">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <Star key={i} aria-hidden="true" className="h-4 w-4" fill="currentColor" strokeWidth={0} />
+                    ))}
+                  </span>
+                </figcaption>
+              </figure>
+            )}
 
             {/* Results panel — qualitative observations only, no numerical metrics */}
             <div className="work-results">

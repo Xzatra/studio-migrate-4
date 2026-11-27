@@ -319,7 +319,7 @@ export function ProfileSidebar() {
           {/* Booking button: 224x40, radius 16px, brand-yellow background, black text */}
           <Link
             to={person.bookingUrl}
-            className="btn-yellow-glow flex items-center justify-center text-black font-medium transition-all duration-200 hover:-translate-y-0.5 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)]"
+            className="flex items-center justify-center text-black font-medium transition-all duration-200 hover:-translate-y-0.5 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)]"
             style={{
               width: "224px",
               height: "40px",

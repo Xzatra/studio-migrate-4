@@ -1,13 +1,10 @@
 /*
  * Legal page content — Privacy Policy & Terms of Service.
  *
- * This is EDITABLE DRAFT content. No approved policy text was supplied, so
- * these are placeholder drafts to be reviewed and replaced before publishing.
- * Do NOT treat these as final legal terms — no business practices, payment
- * terms, or governing-law details have been confirmed.
- *
- * Structure per page: an ordered list of blocks. Each block has a number,
- * a heading, and content items (paragraphs, subheadings, or lists).
+ * Based on the KDM Growth LLC terms published at kdmgrowth.com, adapted for
+ * this website (strategy-call booking, contact form, GoHighLevel services).
+ * Contact details are KDM Growth LLC's published business details.
+ * Have these reviewed by a legal professional before relying on them.
  */
 
 export interface LegalContentItem {
@@ -29,6 +26,15 @@ export interface LegalPageConfig {
   blocks: LegalBlock[];
 }
 
+const EFFECTIVE = "Effective date: November 27, 2026. Last updated: November 27, 2026.";
+
+const contactItems = [
+  "KDM Growth LLC",
+  "Email: support@kdmgrowth.com",
+  "Phone: +1 (817) 382-3272",
+  "Address: 651 N Broad St., Middletown, DE 19709, United States",
+];
+
 export const privacyPolicyConfig: LegalPageConfig = {
   slug: "/privacy-policy",
   title: "Privacy Policy",
@@ -36,122 +42,147 @@ export const privacyPolicyConfig: LegalPageConfig = {
   blocks: [
     {
       number: "01",
-      heading: "Information I Collect",
+      heading: "Who We Are",
       content: [
+        { type: "paragraph", text: EFFECTIVE },
         {
           type: "paragraph",
-          text: "I collect the information you voluntarily provide when you contact me through the form on this site, including your name and email address. I may also collect basic analytics data about how the site is used.",
-        },
-        {
-          type: "subheading",
-          text: "Information you provide",
-        },
-        {
-          type: "list",
-          items: [
-            "Your name when you submit the contact form.",
-            "Your email address so I can respond to your enquiry.",
-            "Any additional details you include in your message.",
-          ],
-        },
-        {
-          type: "subheading",
-          text: "Information collected automatically",
-        },
-        {
-          type: "list",
-          items: [
-            "Browser type and device information.",
-            "Pages visited and approximate location.",
-          ],
+          text: "This website is operated by Khuram Shahzad through KDM Growth LLC (“we,” “us,” or “our”). This Privacy Policy explains what information we collect when you visit this website, book a strategy call, or contact us, and how we use and protect it.",
         },
       ],
     },
     {
       number: "02",
-      heading: "How I Use Your Information",
+      heading: "Information We Collect",
       content: [
-        {
-          type: "paragraph",
-          text: "I use the information collected to respond to your enquiries, provide the services you request, and improve the experience on this website. I do not sell your personal information.",
-        },
+        { type: "subheading", text: "Information you provide" },
         {
           type: "list",
           items: [
-            "To reply to your messages and project enquiries.",
-            "To deliver the services we agree on together.",
-            "To understand how visitors use the site and improve it over time.",
+            "Your name, email address and phone number when you book a call or submit a form.",
+            "Business details you share, such as your company name, website, current tools and goals.",
+            "Any messages, files or answers you send us before or during a project.",
+          ],
+        },
+        { type: "subheading", text: "Information collected automatically" },
+        {
+          type: "list",
+          items: [
+            "Device, browser and operating system information.",
+            "Pages visited, referring pages and approximate location based on IP address.",
+            "Cookies and similar technologies used for site functionality and analytics.",
           ],
         },
       ],
     },
     {
       number: "03",
-      heading: "Sharing of Information",
+      heading: "How We Use Your Information",
       content: [
-        {
-          type: "paragraph",
-          text: "I do not share your personal information with third parties for marketing purposes. I may share limited information with trusted service providers who help operate this site, under appropriate confidentiality agreements.",
-        },
-      ],
-    },
-    {
-      number: "04",
-      heading: "Data Security",
-      content: [
-        {
-          type: "paragraph",
-          text: "I take reasonable measures to protect your information from unauthorised access. However, no method of transmission over the internet is completely secure, and I cannot guarantee absolute security.",
-        },
-      ],
-    },
-    {
-      number: "05",
-      heading: "Your Rights",
-      content: [
-        {
-          type: "paragraph",
-          text: "You may request access to, correction of, or deletion of your personal information. To exercise any of these rights, contact me using the details provided on this page.",
-        },
         {
           type: "list",
           items: [
-            "Request a copy of the information I hold about you.",
-            "Ask me to correct inaccurate information.",
-            "Request deletion of your personal data, where applicable.",
+            "To schedule, confirm and remind you about booked calls.",
+            "To reply to enquiries and prepare proposals.",
+            "To deliver the CRM, automation, funnel, website and advertising services you engage us for.",
+            "To send service-related emails and SMS messages you have agreed to receive.",
+            "To understand how the website is used and improve it.",
+            "To meet legal, tax and accounting obligations.",
           ],
         },
       ],
     },
     {
-      number: "06",
-      heading: "Third-Party Links",
+      number: "04",
+      heading: "SMS and Email Communications",
       content: [
         {
           type: "paragraph",
-          text: "This website may contain links to external sites. I am not responsible for the privacy practices or content of those websites. I encourage you to review their privacy policies when visiting them.",
+          text: "If you provide your phone number and agree to receive text messages, we may send appointment confirmations, reminders and follow-ups related to your enquiry. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time, or HELP for help. You can unsubscribe from emails using the link in any message.",
+        },
+        {
+          type: "paragraph",
+          text: "Mobile numbers and SMS opt-in consent are never sold or shared with third parties or affiliates for their marketing purposes.",
+        },
+      ],
+    },
+    {
+      number: "05",
+      heading: "How We Share Information",
+      content: [
+        {
+          type: "paragraph",
+          text: "We do not sell your personal information. We share it only with service providers that help us run this website and our services, such as our CRM and scheduling platform, email and SMS providers, analytics tools and payment processors. They may use it only to provide those services to us. We may also disclose information when required by law.",
+        },
+      ],
+    },
+    {
+      number: "06",
+      heading: "Data Retention and Security",
+      content: [
+        {
+          type: "paragraph",
+          text: "We keep personal information only as long as needed for the purposes above or as required by law. We use reasonable technical and organisational measures to protect it, but no method of transmission or storage over the internet is completely secure.",
         },
       ],
     },
     {
       number: "07",
-      heading: "Changes to This Policy",
+      heading: "Your Rights",
       content: [
         {
           type: "paragraph",
-          text: "I may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated date. I encourage you to review this page periodically.",
+          text: "Depending on where you live, you may have the right to:",
+        },
+        {
+          type: "list",
+          items: [
+            "Request a copy of the personal information we hold about you.",
+            "Ask us to correct inaccurate information.",
+            "Ask us to delete your information, where applicable.",
+            "Withdraw consent to marketing emails or SMS at any time.",
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "To make a request, email support@kdmgrowth.com.",
         },
       ],
     },
     {
       number: "08",
-      heading: "Contact",
+      heading: "Third-Party Links",
       content: [
         {
           type: "paragraph",
-          text: "If you have any questions about this Privacy Policy, please contact me using the details provided on the contact page.",
+          text: "This website links to external sites such as social media profiles and the GHL Growth Success Academy. We are not responsible for the content or privacy practices of those websites.",
         },
       ],
+    },
+    {
+      number: "09",
+      heading: "Children’s Privacy",
+      content: [
+        {
+          type: "paragraph",
+          text: "This website and our services are intended for people aged 18 and over. We do not knowingly collect personal information from children.",
+        },
+      ],
+    },
+    {
+      number: "10",
+      heading: "Changes to This Policy",
+      content: [
+        {
+          type: "paragraph",
+          text: "We may update this Privacy Policy from time to time. Changes will be posted on this page with a new effective date.",
+        },
+      ],
+    },
+    {
+      number: "11",
+      heading: "Contact Us",
+      content: [{ type: "list", items: contactItems }],
     },
   ],
 };
@@ -165,127 +196,158 @@ export const termsOfServiceConfig: LegalPageConfig = {
       number: "01",
       heading: "Acceptance of Terms",
       content: [
+        { type: "paragraph", text: EFFECTIVE },
         {
           type: "paragraph",
-          text: "By accessing and using this website, you accept these Terms of Service. If you do not agree with any part of these terms, please do not use the site.",
+          text: "These Terms of Service (“Terms”) govern your access to and use of this website and the services provided by Khuram Shahzad through KDM Growth LLC (“we,” “us,” or “our”). By using the website or our services, you agree to these Terms and to our Privacy Policy. If you do not agree, do not use the website or services.",
         },
       ],
     },
     {
       number: "02",
-      heading: "Services Provided",
+      heading: "Eligibility",
       content: [
         {
           type: "paragraph",
-          text: "This website presents creative services including brand identity, digital design, and art direction. The specific scope of any project is defined in a separate agreement between the parties.",
+          text: "You must be at least 18 years old and able to enter into a binding contract to use our services.",
         },
       ],
     },
     {
       number: "03",
-      heading: "Use of Website",
+      heading: "Services Provided",
       content: [
         {
           type: "paragraph",
-          text: "You agree to use this website for lawful purposes only. You must not misuse the site or attempt to disrupt its normal operation.",
-        },
-        {
-          type: "list",
-          items: [
-            "Do not attempt to gain unauthorised access to any part of the site.",
-            "Do not introduce viruses or other malicious code.",
-            "Do not use the site to transmit unlawful or harmful content.",
-          ],
+          text: "We provide GoHighLevel CRM setup, pipelines and calendars, workflow and lead follow-up automation, AI agents, sales funnels, websites, Google Ads and Meta Ads management, and GoHighLevel training. The scope, deliverables, timeline and price of each engagement are set out in a separate proposal or agreement, which takes priority over these Terms where they differ.",
         },
       ],
     },
     {
       number: "04",
-      heading: "Intellectual Property",
+      heading: "Strategy Calls",
       content: [
         {
           type: "paragraph",
-          text: "All content on this website, including text, images, and design work, is owned by its respective creator unless otherwise stated. You may not reproduce or distribute it without permission.",
-        },
-        {
-          type: "subheading",
-          text: "Project deliverables",
-        },
-        {
-          type: "paragraph",
-          text: "Ownership and licensing of project deliverables are governed by the specific agreement signed for each engagement.",
+          text: "Booking a strategy call does not create a client relationship or an obligation to buy. Please reschedule or cancel through the link in your confirmation if you cannot attend.",
         },
       ],
     },
     {
       number: "05",
-      heading: "Payment and Billing",
+      heading: "Your Obligations",
       content: [
+        { type: "paragraph", text: "You agree not to:" },
+        {
+          type: "list",
+          items: [
+            "Use the website or services for unlawful purposes.",
+            "Harm, disrupt or interfere with the website or services.",
+            "Violate applicable laws or the rights of others.",
+            "Use automated systems to access the website without permission.",
+            "Attempt unauthorised access to systems or data.",
+          ],
+        },
         {
           type: "paragraph",
-          text: "Project pricing, payment schedules, and billing terms are defined in the individual project agreement. Engagement-specific terms are set out in a separate written agreement between the parties.",
+          text: "For client projects, you agree to provide accurate information, account access, content and approvals on time. Delays on your side may affect delivery timelines. You are responsible for making sure your marketing messages, including email and SMS, comply with applicable laws.",
         },
       ],
     },
     {
       number: "06",
-      heading: "Client Responsibilities",
+      heading: "Payment and Billing",
       content: [
         {
           type: "paragraph",
-          text: "To complete a project successfully, you may be asked to provide timely feedback, content, and approvals. Delays in providing required materials may affect project timelines.",
+          text: "If you buy paid services or products, you agree to provide accurate billing information and authorise us or our payment processor to charge your payment method according to the agreed pricing. Third-party software subscriptions, ad spend and usage fees (for example SMS, calls or AI usage) are your responsibility unless your agreement says otherwise.",
         },
       ],
     },
     {
       number: "07",
-      heading: "Limitation of Liability",
+      heading: "Intellectual Property",
       content: [
         {
           type: "paragraph",
-          text: "This website is provided on an as-is basis. To the extent permitted by law, I am not liable for any indirect or consequential damages arising from the use of the site or the services described on it.",
+          text: "All content on this website, including text, graphics, logos and training material, is owned by KDM Growth LLC or its licensors and protected by U.S. intellectual property laws. You may not copy, modify or distribute it without written permission. Ownership of project deliverables is set out in your project agreement.",
         },
       ],
     },
     {
       number: "08",
-      heading: "Termination",
+      heading: "Third-Party Platforms and Links",
       content: [
         {
           type: "paragraph",
-          text: "I reserve the right to suspend or terminate access to this website at any time, without notice. Project engagements may be terminated according to the terms in the relevant agreement.",
+          text: "Our services rely on third-party platforms such as GoHighLevel, Google and Meta. We are not responsible for their availability, policy changes or account decisions. This website may also link to third-party websites whose content we do not control.",
         },
       ],
     },
     {
       number: "09",
-      heading: "Governing Law",
+      heading: "No Guarantee of Results",
       content: [
         {
           type: "paragraph",
-          text: "The governing law for any disputes will be specified in the separate written agreement for the relevant engagement. No specific jurisdiction is confirmed in these Terms.",
+          text: "We work to build effective systems, but results depend on factors outside our control, including your offer, market, budget and follow-through. We do not guarantee specific leads, sales or revenue.",
         },
       ],
     },
     {
       number: "10",
-      heading: "Changes to These Terms",
+      heading: "Termination",
       content: [
         {
           type: "paragraph",
-          text: "I may update these Terms of Service at any time. Changes take effect when posted on this page. Continued use of the site after changes constitutes acceptance of the updated terms.",
+          text: "We may suspend or end your access to the website or services if we believe you have violated these Terms or acted unlawfully. Client engagements may be ended according to the terms of the relevant agreement.",
         },
       ],
     },
     {
       number: "11",
-      heading: "Contact",
+      heading: "Limitation of Liability",
       content: [
         {
           type: "paragraph",
-          text: "If you have any questions about these Terms of Service, please contact me using the details provided on the contact page.",
+          text: "To the fullest extent permitted by law, KDM Growth LLC will not be liable for any indirect, incidental, special or consequential damages arising from your use of, or inability to use, the website or services. Our total liability for any claim will not exceed the amount you paid us for the service giving rise to the claim in the three months before it arose.",
         },
       ],
+    },
+    {
+      number: "12",
+      heading: "Indemnification",
+      content: [
+        {
+          type: "paragraph",
+          text: "You agree to indemnify and hold harmless KDM Growth LLC, its team members and partners from claims, damages and expenses arising from your use of the website or services or your violation of these Terms.",
+        },
+      ],
+    },
+    {
+      number: "13",
+      heading: "Governing Law",
+      content: [
+        {
+          type: "paragraph",
+          text: "These Terms are governed by the laws of the State of Delaware, United States, without regard to conflict-of-law principles.",
+        },
+      ],
+    },
+    {
+      number: "14",
+      heading: "Changes to These Terms",
+      content: [
+        {
+          type: "paragraph",
+          text: "We may update these Terms at any time. Changes will be posted on this page with a new effective date. Continued use of the website or services means you accept the updated Terms.",
+        },
+      ],
+    },
+    {
+      number: "15",
+      heading: "Contact Us",
+      content: [{ type: "list", items: contactItems }],
     },
   ],
 };

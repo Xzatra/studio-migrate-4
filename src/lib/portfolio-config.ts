@@ -73,8 +73,8 @@ export const portfolioConfig = {
     { name: "Instagram", url: "https://www.instagram.com/iamkhurams/", icon: "Instagram" },
     { name: "Facebook", url: "https://www.facebook.com/iamkhuramshahzad/", icon: "Facebook" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/iamkhurams/", icon: "LinkedIn" },
-    // YouTube — destination left unlinked until Khuram's channel URL is supplied.
-    { name: "YouTube", url: "", icon: "YouTube" },
+    // YouTube — channel linked from the KDM Growth website footer.
+    { name: "YouTube", url: "https://www.youtube.com/@iamkhuramshahzad", icon: "YouTube" },
   ],
   // Client logo trust strip — six distinct brand logos imported into site assets.
   // Repeats the set in the animation track to create a seamless loop.

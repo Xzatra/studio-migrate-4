@@ -153,7 +153,7 @@ export function Process() {
                 {headingWords.map((word, i) => (
                   <span key={word} style={{ display: "inline-block" }}>
                     <span
-                      className="process-reveal-word is-visible"
+                      className="process-reveal process-reveal-word is-visible"
                       style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
                     >
                       {word}

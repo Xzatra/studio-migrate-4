@@ -5,6 +5,7 @@ import { TopStatusBar } from "@/components/top-status-and-hero";
 import { ContactFooter } from "@/components/contact-footer";
 import { ArrowUpRight } from "lucide-react";
 import { portfolioConfig } from "@/lib/portfolio-config";
+import { BookingCalendar } from "@/components/booking-calendar";
 
 /*
  * /book — "Book a Strategy Call" page.
@@ -150,69 +151,22 @@ function BookPage() {
                     Choose a time
                   </h2>
 
-                  {/* Calendar embed container.
-                      INTEGRATION POINT: paste the exact calendar embed
-                      (script/iframe) inside the element with id
-                      "ghl-calendar-embed" below. It is intentionally empty
-                      until the embed code is supplied. */}
-                  <div
-                    id="ghl-calendar-embed"
-                    data-ghl-calendar
-                    className="mt-6 w-full"
-                    style={{
-                      minHeight: "560px",
-                      background: "#FAFAFA",
-                      borderRadius: "48px",
-                      padding: "24px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                    aria-label="Calendar scheduling widget"
-                  >
-                    {/* Placeholder shown until the real embed is pasted in. */}
-                    <div
-                      className="flex flex-col items-center text-center"
-                      style={{ maxWidth: "420px" }}
-                    >
-                      <p
-                        style={{
-                          fontFamily: "Satoshi, sans-serif",
-                          fontSize: "16px",
-                          lineHeight: "24px",
-                          fontWeight: 400,
-                          letterSpacing: "-0.32px",
-                          color: "#52525B",
-                          margin: 0,
-                        }}
-                      >
-                        The scheduling calendar will appear here once the embed is connected.
-                      </p>
-
-                      {/* Fallback button — links to the existing live calendar so
-                          visitors can actually book right now. */}
-                      <a
-                        href={person.externalBookingUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group mt-6 inline-flex items-center gap-2 px-6 text-white transition-all duration-200 hover:-translate-y-0.5"
-                        style={{
-                          height: "40px",
-                          borderRadius: "10px",
-                          backgroundColor: "#27272A",
-                          backgroundImage: "var(--btn-shine)",
-                          boxShadow: "inset 0 3px 1px rgba(255,255,255,0.1)",
-                          fontFamily: "Satoshi, sans-serif",
-                          fontSize: "14px",
-                          lineHeight: "20px",
-                          fontWeight: 500,
-                        }}
-                      >
-                        Open booking calendar
-                        <ArrowUpRight className="w-4 h-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                      </a>
-                    </div>
+                  {/* Live booking calendar (Discovery Call) */}
+                  <div className="mt-6 w-full">
+                    <BookingCalendar />
                   </div>
+                  <p className="mt-4 mb-0 px-2 text-[13px] leading-5 text-text-secondary">
+                    Having trouble?{" "}
+                    <a
+                      href={person.externalBookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 underline text-text-primary hover:opacity-70"
+                    >
+                      Open the booking page in a new tab
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </p>
                 </div>
 
                 {/* Prefer to email? */}

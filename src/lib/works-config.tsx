@@ -198,7 +198,8 @@ export const worksProjects: WorkProject[] = [
     slug: "venice-podcast-studio",
     name: "Venice Podcast Studio",
     subtitle: "Booking and CRM system",
-    image: "https://vibe.filesafe.space/1795791264450580097/assets/23bde92e-f4c3-429f-a321-b7270dd93ebf.jpg",
+    image:
+      "https://vibe.filesafe.space/1795791264450580097/assets/23bde92e-f4c3-429f-a321-b7270dd93ebf.jpg",
     alt: "Venice Podcast Studio booking and CRM system with Google Ads and Podyx integration",
     category: "CRM & Automation",
     description:
@@ -239,7 +240,8 @@ export const worksProjects: WorkProject[] = [
     slug: "amz-gutters",
     name: "AMZ Gutters",
     subtitle: "Local lead journey",
-    image: "https://vibe.filesafe.space/1795791264450580097/assets/3c09ac9c-d580-4082-9106-7fb81b10c26d.jpg",
+    image:
+      "https://vibe.filesafe.space/1795791264450580097/assets/3c09ac9c-d580-4082-9106-7fb81b10c26d.jpg",
     alt: "AMZ Gutters local lead journey with website, local SEO, CRM automation and quote follow-up",
     category: "Ads & Lead Gen",
     description:

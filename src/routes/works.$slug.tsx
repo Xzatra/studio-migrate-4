@@ -4,7 +4,7 @@ import { MobileHeaderAndMenu } from "@/components/mobile-header-menu";
 import { TopStatusBar } from "@/components/top-status-and-hero";
 import { ContactFooter } from "@/components/contact-footer";
 import { ProjectCard } from "@/components/project-card";
-import { worksProjects, worksSupportHalfImage } from "@/lib/works-config";
+import { worksProjects } from "@/lib/works-config";
 import { ArrowLeft, ArrowUpRight, Star } from "lucide-react";
 
 export const Route = createFileRoute("/works/$slug")({
@@ -396,6 +396,17 @@ function WorksProjectPage() {
         }
 
         .work-live-btn { margin-top: 20px; }
+        .work-ba { display: flex; flex-direction: column; gap: 20px; }
+        .work-ba-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .work-ba-card { margin: 0; background: var(--surface-outer); border-radius: 40px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+        .work-ba-label { padding: 6px 12px 0; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.28px; color: var(--text-secondary); text-transform: uppercase; }
+        .work-ba-frame { height: 520px; overflow-y: auto; border-radius: 28px; background: var(--surface-inner); scrollbar-width: thin; }
+        .work-ba-frame img { display: block; width: 100%; height: auto; }
+        @media (max-width: 809px) {
+          .work-ba-grid { grid-template-columns: 1fr; }
+          .work-ba-card { border-radius: 32px; }
+          .work-ba-frame { height: 420px; border-radius: 22px; }
+        }
         .work-ads { display: flex; flex-direction: column; gap: 20px; }
         .work-ads-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: center; }
         .work-ads-card { background: var(--surface-outer); border-radius: 40px; padding: 12px; }
@@ -507,15 +518,6 @@ function ProjectDetail({ project }: ProjectDetailProps) {
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                   </a>
                 )}
-
-                {/* Supporting half-width image */}
-                <div className="work-support-half">
-                  <img
-                    src={worksSupportHalfImage}
-                    alt={`${project.name} supporting visual`}
-                    loading="lazy"
-                  />
-                </div>
               </div>
 
               {/* Right column: Challenge, Work, Outcome */}
@@ -537,28 +539,32 @@ function ProjectDetail({ project }: ProjectDetailProps) {
               </div>
             </div>
 
-            {/* Full-width image */}
-            <div className="work-support-full">
-              <img
-                src={project.fullImage}
-                alt={`${project.name} full-width visual`}
-                loading="lazy"
-              />
-            </div>
+            {/* Real before/after website screenshots from the KDM Growth case study */}
+            {project.beforeAfter && (
+              <div className="work-ba">
+                <h2 className="work-h-major">Before and after</h2>
+                <div className="work-ba-grid">
+                  {(["before", "after"] as const).map((key) => (
+                    <figure className="work-ba-card" key={key}>
+                      <figcaption className="work-ba-label">
+                        {key === "before" ? "Before" : "After"}
+                      </figcaption>
+                      <div className="work-ba-frame">
+                        <img
+                          src={project.beforeAfter![key]}
+                          alt={`${project.name} website ${key} the redesign`}
+                          loading="lazy"
+                        />
+                      </div>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
 
-            {/* Final two-column row: square detail image + outcome */}
-            <div className="work-final-row">
-              <div className="work-detail-square">
-                <img
-                  src={project.detailImage}
-                  alt={`${project.name} detail visual`}
-                  loading="lazy"
-                />
-              </div>
-              <div className="work-block">
-                <h2 className="work-h-major">The outcome</h2>
-                <p className="work-para">{project.outcome}</p>
-              </div>
+            <div className="work-block">
+              <h2 className="work-h-major">The outcome</h2>
+              <p className="work-para">{project.outcome}</p>
             </div>
 
             {project.adsResults && project.adsResults.length > 0 && (
@@ -586,7 +592,13 @@ function ProjectDetail({ project }: ProjectDetailProps) {
                   <span className="work-quote-name">{project.testimonial.name}</span>
                   <span className="work-quote-stars" aria-label="5 out of 5 stars">
                     {[0, 1, 2, 3, 4].map((i) => (
-                      <Star key={i} aria-hidden="true" className="h-4 w-4" fill="currentColor" strokeWidth={0} />
+                      <Star
+                        key={i}
+                        aria-hidden="true"
+                        className="h-4 w-4"
+                        fill="currentColor"
+                        strokeWidth={0}
+                      />
                     ))}
                   </span>
                 </figcaption>

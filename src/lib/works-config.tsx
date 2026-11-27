@@ -40,6 +40,8 @@ export type WorkProject = {
   adsResults?: { src: string; alt: string }[];
   /** Verbatim client review published on kdmgrowth.com. */
   testimonial?: { quote: string[]; name: string; avatar: string };
+  /** Real before/after full-page website screenshots from the KDM Growth case study. */
+  beforeAfter?: { before: string; after: string };
 };
 
 // Filter tabs on /works — presentation filters, not fake interactions.
@@ -116,9 +118,16 @@ export const worksProjects: WorkProject[] = [
     detailImage: SUPPORT_SQUARE,
     timeline: "8 weeks",
     liveUrl: "https://mfaunderwriting.com/",
+    beforeAfter: {
+      before:
+        "https://vibe.filesafe.space/1795791264450580097/assets/3711966b-4663-4fb2-80a4-56b3708bf1d8.jpg",
+      after:
+        "https://vibe.filesafe.space/1795791264450580097/assets/670f137f-da88-45ac-9113-f5e1921ebd14.jpg",
+    },
     testimonial: {
       name: "Craig Drummond",
-      avatar: "https://vibe.filesafe.space/1795791264450580097/assets/4e7c56c1-118d-4fbe-a34c-05238b118459.png",
+      avatar:
+        "https://vibe.filesafe.space/1795791264450580097/assets/3bac337b-c563-4542-bead-7ba3f5d83020.png",
       quote: [
         "I had a great experience working with Khuram and the team at KDM Growth.",
         "They migrated my entire platform from WordPress to High Level, including the website, CRM, workflows, products, and Stripe integration. It was a complex project with a lot of moving parts, and as expected, we ran into a few surprises along the way.",
@@ -170,9 +179,21 @@ export const worksProjects: WorkProject[] = [
     detailImage: SUPPORT_SQUARE,
     timeline: "6–8 weeks",
     liveUrl: "https://lakeshorervpark.com/",
+    beforeAfter: {
+      before:
+        "https://vibe.filesafe.space/1795791264450580097/assets/359b1c4e-35c7-4c44-a4f6-1fdafc71aa88.jpg",
+      after:
+        "https://vibe.filesafe.space/1795791264450580097/assets/6fb18334-dccc-45a4-8309-9a0fb833a3d9.jpg",
+    },
     adsResults: [
-      { src: "https://vibe.filesafe.space/1795791264450580097/assets/d575b7fa-becb-481b-9c74-109686e8704b.png", alt: "Lakeshore RV Park Google Ads campaign dashboard" },
-      { src: "https://vibe.filesafe.space/1795791264450580097/assets/41a1bd11-39fc-45f9-a4b3-f64e5efad2bc.png", alt: "Lakeshore RV Park ad campaign results" },
+      {
+        src: "https://vibe.filesafe.space/1795791264450580097/assets/20844f42-f7b0-4c86-a2af-5eeb2e6f1783.png",
+        alt: "Lakeshore RV Park Google Ads performance chart",
+      },
+      {
+        src: "https://vibe.filesafe.space/1795791264450580097/assets/a8b6659c-acf8-4c1b-9646-e8bb4891ea98.png",
+        alt: "Lakeshore RV Park Google Ads campaign results",
+      },
     ],
     results: [
       { label: "Discovery", value: "Clearer mobile path" },
@@ -216,9 +237,21 @@ export const worksProjects: WorkProject[] = [
     fullImage: SUPPORT_FULL,
     detailImage: SUPPORT_SQUARE,
     timeline: "3 weeks",
+    beforeAfter: {
+      before:
+        "https://vibe.filesafe.space/1795791264450580097/assets/f987433c-a338-430c-b0e5-f77ae9f1ab9d.jpg",
+      after:
+        "https://vibe.filesafe.space/1795791264450580097/assets/ab604d6d-8307-40e9-9dc0-ec8e981227e9.jpg",
+    },
     adsResults: [
-      { src: "https://vibe.filesafe.space/1795791264450580097/assets/d92d7d2a-6d7a-4ef9-8fbb-79e788a0873f.png", alt: "In Home Trainer Meta Ads campaign dashboard" },
-      { src: "https://vibe.filesafe.space/1795791264450580097/assets/b751b8d8-1514-40d3-9a68-14be81871117.png", alt: "In Home Trainer ad campaign lead results" },
+      {
+        src: "https://vibe.filesafe.space/1795791264450580097/assets/da7f1597-a41a-41f9-be9c-d0657c67e45f.png",
+        alt: "In Home Trainer ad campaign performance chart",
+      },
+      {
+        src: "https://vibe.filesafe.space/1795791264450580097/assets/e07b1176-d79d-4da3-b587-ec813da5ab7b.png",
+        alt: "In Home Trainer ad campaign lead results",
+      },
     ],
     results: [
       { label: "Response", value: "Instant first reply" },
@@ -231,7 +264,7 @@ export const worksProjects: WorkProject[] = [
     name: "Venice Podcast Studio",
     subtitle: "Booking and CRM system",
     image:
-      "https://vibe.filesafe.space/1795791264450580097/assets/23bde92e-f4c3-429f-a321-b7270dd93ebf.jpg",
+      "https://vibe.filesafe.space/1795791264450580097/assets/0c0bdde8-28e4-4de7-a7f6-ac9e6e1d724a.jpg",
     alt: "Venice Podcast Studio booking and CRM system with Google Ads and Podyx integration",
     category: "CRM & Automation",
     description:
@@ -264,6 +297,12 @@ export const worksProjects: WorkProject[] = [
     detailImage: SUPPORT_SQUARE,
     timeline: "1 week",
     liveUrl: "https://go.venicepodcaststudio.com/creators",
+    beforeAfter: {
+      before:
+        "https://vibe.filesafe.space/1795791264450580097/assets/8d8719f2-45a7-4fe4-98da-896fa4ad797f.png",
+      after:
+        "https://vibe.filesafe.space/1795791264450580097/assets/17d463cd-1ab9-46cd-a945-849ae3569334.png",
+    },
     results: [
       { label: "Enquiries", value: "Single CRM record" },
       { label: "Booking", value: "Podyx connected" },
@@ -275,7 +314,7 @@ export const worksProjects: WorkProject[] = [
     name: "AMZ Gutters",
     subtitle: "Local lead journey",
     image:
-      "https://vibe.filesafe.space/1795791264450580097/assets/3c09ac9c-d580-4082-9106-7fb81b10c26d.jpg",
+      "https://vibe.filesafe.space/1795791264450580097/assets/b5e09490-db2e-4d6d-8759-7a1dc8c410b3.jpg",
     alt: "AMZ Gutters local lead journey with website, local SEO, CRM automation and quote follow-up",
     category: "Ads & Lead Gen",
     description:
@@ -308,6 +347,12 @@ export const worksProjects: WorkProject[] = [
     detailImage: SUPPORT_SQUARE,
     timeline: "4 weeks",
     liveUrl: "https://amzgutters.com/",
+    beforeAfter: {
+      before:
+        "https://vibe.filesafe.space/1795791264450580097/assets/1710b240-ebd3-4457-b84e-bcedb9568413.png",
+      after:
+        "https://vibe.filesafe.space/1795791264450580097/assets/c89d90bf-bc9d-4dbc-9626-3e645d8f17bd.png",
+    },
     results: [
       { label: "Capture", value: "Every lead recorded" },
       { label: "Local reach", value: "SEO-tuned site" },

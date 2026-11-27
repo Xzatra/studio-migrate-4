@@ -16,7 +16,7 @@ export const Route = createFileRoute("/blog/$slug/")({
   head: ({ params }) => {
     const article = blogArticleBySlug(params.slug);
     const title = article ? `${article.title} — Khuram Shahzad` : "Article — Khuram Shahzad";
-    const description = article?.excerpt ?? "Journal article by Khuram Shahzad.";
+    const description = article?.excerpt ?? "A practical GoHighLevel guide by Khuram Shahzad.";
     return {
       meta: [
         { title },

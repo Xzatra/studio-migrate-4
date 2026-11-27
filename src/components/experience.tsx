@@ -30,25 +30,25 @@ const roles: Role[] = [
   {
     id: "digital-marketing",
     role: "Digital Marketing",
-    category: "Focus",
+    category: "15+ years",
     description: "Campaign and conversion thinking across websites, search, and paid channels",
   },
   {
     id: "ghl-systems",
     role: "GoHighLevel Systems",
-    category: "Focus",
+    category: "Core service",
     description: "CRM, pipelines, calendars, and connected client operations",
   },
   {
     id: "automation-ai",
     role: "Automation & AI",
-    category: "Focus",
+    category: "Core service",
     description: "Practical workflows and assistants for lead response and handoff",
   },
   {
     id: "training-mentorship",
     role: "Training & Mentorship",
-    category: "Focus",
+    category: "100+ professionals trained",
     description: "Hands-on guidance that helps learners deliver client-ready systems",
   },
 ];

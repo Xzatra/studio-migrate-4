@@ -157,6 +157,12 @@ export function CentralHero() {
         </span>
         <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
       </Link>
+
+      {/* Proof line — verified credentials only */}
+      <p className="mt-4 text-center text-[12px] sm:text-[13px] leading-[18px] font-medium tracking-[-0.01em] text-[#71717A]">
+        Certified Admin · Google Partner · 15+ years in digital marketing · 100+ professionals
+        trained
+      </p>
     </div>
   );
 }

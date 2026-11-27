@@ -189,5 +189,5 @@ export function getVerifiedTestimonialTotal(): number {
 
 export const testimonialsConfig = {
   label: "Testimonials",
-  heading: "What people say about my work",
+  heading: "Client results, in their own words",
 };

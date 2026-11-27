@@ -16,7 +16,7 @@ export const portfolioConfig = {
     heroHeadingLine1: "GoHighLevel Specialist",
     heroHeadingLine2: "& AI Automation Expert",
     heroParagraph:
-      "From CRM setup and lead follow-up to AI agents and sales funnels, I connect the tools your team needs to respond faster and grow with less manual work.",
+      "I help small businesses set up their CRM, follow-up automations and AI agents, so every lead gets a fast reply, a clear next step and a booked call, without your team chasing it by hand.",
     // Sidebar biography
     tagline:
       "I’m Khuram Shahzad. I build practical GoHighLevel systems that help businesses turn enquiries into managed opportunities.",

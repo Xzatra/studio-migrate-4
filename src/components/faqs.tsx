@@ -52,6 +52,24 @@ const faqsConfig = {
         "The handover includes clear guidance on the stages, tasks and automations your team will use.",
     },
     {
+      id: "q5",
+      question: "How much does a GoHighLevel setup cost?",
+      answer:
+        "Every project is priced on its scope and timeline. After a short strategy call I send a clear proposal covering what will be built, when, and the cost.",
+    },
+    {
+      id: "q6",
+      question: "How long does a typical project take?",
+      answer:
+        "It depends on scope. A focused fix or single funnel is quicker than a full CRM build with automations and AI agents. You get a realistic timeline before work starts.",
+    },
+    {
+      id: "q7",
+      question: "Do you work with small businesses outside the US?",
+      answer:
+        "Yes. Most clients are small businesses in the US, and I also work with clients in Canada, the UK, Europe, South America and other English-speaking markets.",
+    },
+    {
       id: "q4",
       question: "How do we start?",
       answer:

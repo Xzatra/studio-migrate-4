@@ -82,9 +82,9 @@ export function FeaturedProjects() {
         {/* ── Heading row: heading (left) + ©/24-26 (right), space-between ── */}
         <div className="fp-heading-row">
           <h2 id="projects-heading" className="fp-heading" style={{ maxWidth: "270px" }}>
-            Projects that
+            CRM, automation
             <br />
-            tell you stories
+            &amp; funnel projects
           </h2>
           <div className="fp-year" aria-hidden="true">
             <span>©</span>

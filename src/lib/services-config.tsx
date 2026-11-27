@@ -22,7 +22,7 @@ export type Service = {
 };
 
 export const servicesIntro =
-  "I connect your CRM, automation, websites, and lead generation so each enquiry has a clear next step.";
+  "For small businesses in the US, Canada, the UK and beyond: CRM, automation, websites and ads connected so each enquiry has a clear next step.";
 
 export const servicesHeadingLines = ["GoHighLevel services", "built around your business."];
 

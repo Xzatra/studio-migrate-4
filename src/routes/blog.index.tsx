@@ -12,13 +12,13 @@ export const Route = createFileRoute("/blog/")({
       {
         name: "description",
         content:
-          "Journal on GoHighLevel systems, AI automation, sales funnels, and lead follow-up by Khuram Shahzad.",
+          "Practical guides on GoHighLevel CRM setup, follow-up automation, AI agents and funnels for small businesses.",
       },
       { property: "og:title", content: "Blog — Khuram Shahzad" },
       {
         property: "og:description",
         content:
-          "Journal on GoHighLevel systems, AI automation, sales funnels, and lead follow-up by Khuram Shahzad.",
+          "Practical guides on GoHighLevel CRM setup, follow-up automation, AI agents and funnels for small businesses.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

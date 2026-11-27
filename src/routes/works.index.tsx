@@ -71,8 +71,8 @@ function WorksPage() {
             <section className="works-section" aria-labelledby="works-heading">
               <div className="works-inner">
                 <h1 id="works-heading" className="works-heading">
-                  <span className="works-line">Projects that</span>
-                  <span className="works-line">tell you stories</span>
+                  <span className="works-line">CRM, automation</span>
+                  <span className="works-line">&amp; funnel projects</span>
                 </h1>
 
                 {/* Filter tabs — presentational category filters */}

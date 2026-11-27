@@ -21,16 +21,46 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Work with Khuram Shahzad for GoHighLevel CRM setup, sales funnels and AI automation that simplify lead follow-up and business operations.",
+          "GoHighLevel CRM setup, follow-up automation and AI agents for small businesses in the US, Canada and UK, so every lead gets a fast reply.",
       },
       { property: "og:title", content: "GoHighLevel Specialist & AI Automation | Khuram Shahzad" },
       {
         property: "og:description",
         content:
-          "Work with Khuram Shahzad for GoHighLevel CRM setup, sales funnels and AI automation that simplify lead follow-up and business operations.",
+          "GoHighLevel CRM setup, follow-up automation and AI agents for small businesses in the US, Canada and UK, so every lead gets a fast reply.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Khuram Shahzad",
+          jobTitle: "GoHighLevel Specialist & AI Automation Expert",
+          description:
+            "GoHighLevel CRM setup, follow-up automation, AI agents and funnels for small businesses.",
+          worksFor: { "@type": "Organization", name: "KDM Growth", url: "https://kdmgrowth.com/" },
+          areaServed: ["United States", "Canada", "United Kingdom", "Europe", "South America"],
+          knowsAbout: [
+            "GoHighLevel",
+            "CRM setup",
+            "Marketing automation",
+            "AI agents",
+            "Sales funnels",
+            "Google Ads",
+            "Meta Ads",
+          ],
+          sameAs: [
+            "https://www.linkedin.com/in/iamkhurams/",
+            "https://www.facebook.com/iamkhuramshahzad/",
+            "https://www.instagram.com/iamkhurams/",
+            "https://www.youtube.com/@iamkhuramshahzad",
+          ],
+        }),
+      },
     ],
   }),
   component: HomepageSectionOne,

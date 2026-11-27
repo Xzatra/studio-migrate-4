@@ -7,7 +7,7 @@ import { useInView } from "@/hooks/use-in-view";
  * Order: Process label → heading + description + "04 Steps" counter → four steps
  *        → dark statistics panel. Restrained scroll-triggered reveals.
  *
- * The stat figure ("98%") is temporary reference/demo data — kept in config
+ * The stat figure uses the stated "100+ professionals trained" claim — kept in config
  * and clearly flagged. Do not present it as a real client result.
  */
 
@@ -48,12 +48,12 @@ const steps: Step[] = [
 const processIntro =
   "I start with how your leads arrive and move through the business, then build the GoHighLevel setup around that real journey.";
 
-// Statistics panel content — Khuram-specific copy, template design.
-// The stat figure ("98%") is a decorative template element, not a claim.
+// Statistics panel content — uses Khuram's stated figure (100+ professionals
+// trained). Do not replace with unverified template percentages.
 const statContent = {
-  stat: "98%",
-  heading: "Built for real follow-through",
-  copy: "Clear stages, timely follow-up, and a team that knows what happens after every enquiry.",
+  stat: "100+",
+  heading: "Professionals trained in GoHighLevel",
+  copy: "The same clear stages and follow-up habits I teach are built into every client system.",
 };
 
 // Original Framer dot-matrix decorative graphic (760:256 aspect ratio).
@@ -235,7 +235,7 @@ export function Process() {
             style={{ marginTop: "24px", "--reveal-delay": "200ms" } as React.CSSProperties}
           >
             <div className="process-stat-row">
-              {/* Left: 98% statistic + supporting copy */}
+              {/* Left: headline statistic + supporting copy */}
               <div className="process-stat-left">
                 <span className="process-stat-number">{statContent.stat}</span>
                 <div className="process-stat-copy">

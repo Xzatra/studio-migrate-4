@@ -81,6 +81,16 @@ export function Testimonials() {
               {testimonialsConfig.heading}
             </h2>
           </div>
+          <p className="vt-count" aria-live="polite">
+            <span className="vt-count-num">{count}</span>
+            <span className="vt-count-label">video testimonials</span>
+            <span className="vt-count-label" aria-hidden="true">
+              ·
+            </span>
+            <span className="vt-count-label">
+              Now viewing {active + 1} of {count}
+            </span>
+          </p>
         </div>
 
         {/* ── Switchable featured card (one restrained reveal) ── */}
@@ -124,7 +134,7 @@ export function Testimonials() {
         }
         .vt-head-meta { display: flex; flex-direction: column; align-items: center; gap: 12px; }
         .vt-count {
-          display: inline-flex; align-items: baseline; gap: 6px;
+          margin: 0; display: inline-flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 6px;
           font-family: "Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
         }
         .vt-count-num {
@@ -224,7 +234,7 @@ export function Testimonials() {
           .vt-card { padding: 12px; border-radius: 32px; }
           .vt-video { border-radius: 24px; }
           .vt-meta { flex-wrap: wrap; gap: 12px; }
-          .vt-thumb { width: 48px; height: 48px; }
+          .vt-thumb { width: 80px; }
         }
 
         /* ── Reveal ── */
@@ -309,7 +319,9 @@ function VideoCard({
       <div className="vt-meta">
         <div className="vt-identity">
           <span className="vt-name">{item.authorName}</span>
-          <span className="vt-role">{item.authorRole}</span>
+          {item.authorRole && item.authorRole !== item.authorName ? (
+            <span className="vt-role">{item.authorRole}</span>
+          ) : null}
         </div>
         <div className="vt-nav">
           <button

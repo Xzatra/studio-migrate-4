@@ -64,13 +64,13 @@ export function AnimatedImageStrip() {
   return (
     <section
       className="relative w-full mx-auto max-w-[640px] sm:max-w-[680px] lg:mt-[112px]"
-      aria-label="Trusted by 100+ global companies"
+      aria-label="Brands I have worked with"
     >
       {/* Centered uppercase label with thin dotted rules to both sides */}
       <div className="flex items-center gap-3 sm:gap-4 w-full mb-8 sm:mb-9 lg:mb-10">
         <span className="flex-1 border-t border-dotted border-[#E4E4E7]" />
         <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#71717A] whitespace-nowrap">
-          Trusted by 100+ global companies
+          Brands I have worked with
         </span>
         <span className="flex-1 border-t border-dotted border-[#E4E4E7]" />
       </div>

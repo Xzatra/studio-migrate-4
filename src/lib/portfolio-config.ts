@@ -36,7 +36,7 @@ export const portfolioConfig = {
         aspectRatio: "320/150",
       },
     ],
-    handle: "@itskhuarmshahzad",
+    handle: "@iamkhurams",
     socialUrl: "https://www.instagram.com/iamkhurams/",
     statusAnnouncement: "GHL projects",
     availability: "Available",

@@ -6,6 +6,7 @@ import { ContactFooter } from "@/components/contact-footer";
 import { ProjectCard } from "@/components/project-card";
 import { worksProjects } from "@/lib/works-config";
 import { ArrowLeft, ArrowUpRight, Star } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 export const Route = createFileRoute("/works/$slug")({
   head: ({ params }) => {
@@ -455,6 +456,55 @@ type ProjectDetailProps = {
   project: (typeof worksProjects)[number];
 };
 
+/** Scrolls the full-page screenshot down on hover, back to top on leave. */
+function AutoScrollFrame({ src, alt }: { src: string; alt: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const raf = useRef<number | null>(null);
+
+  const stop = () => {
+    if (raf.current !== null) cancelAnimationFrame(raf.current);
+    raf.current = null;
+  };
+
+  useEffect(() => stop, []);
+
+  const start = () => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    stop();
+    const speed = 450; // px per second
+    let last = performance.now();
+    const step = (now: number) => {
+      const max = el.scrollHeight - el.clientHeight;
+      const dt = (now - last) / 1000;
+      last = now;
+      el.scrollTop = Math.min(max, el.scrollTop + speed * dt);
+      if (el.scrollTop < max - 0.5) raf.current = requestAnimationFrame(step);
+      else raf.current = null;
+    };
+    raf.current = requestAnimationFrame(step);
+  };
+
+  const reset = () => {
+    stop();
+    ref.current?.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <div
+      ref={ref}
+      className="work-ba-frame"
+      onMouseEnter={start}
+      onMouseLeave={reset}
+      onWheel={stop}
+      onTouchStart={stop}
+    >
+      <img src={src} alt={alt} loading="lazy" />
+    </div>
+  );
+}
+
 function ProjectDetail({ project }: ProjectDetailProps) {
   // Related works: exclude current project, take next two.
   const related = worksProjects.filter((p) => p.slug !== project.slug).slice(0, 2);
@@ -549,13 +599,10 @@ function ProjectDetail({ project }: ProjectDetailProps) {
                       <figcaption className="work-ba-label">
                         {key === "before" ? "Before" : "After"}
                       </figcaption>
-                      <div className="work-ba-frame">
-                        <img
-                          src={project.beforeAfter![key]}
-                          alt={`${project.name} website ${key} the redesign`}
-                          loading="lazy"
-                        />
-                      </div>
+                      <AutoScrollFrame
+                        src={project.beforeAfter![key]}
+                        alt={`${project.name} website ${key} the redesign`}
+                      />
                     </figure>
                   ))}
                 </div>

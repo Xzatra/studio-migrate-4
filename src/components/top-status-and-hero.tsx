@@ -96,43 +96,56 @@ export function CentralHero() {
   const { person } = portfolioConfig;
 
   return (
-    <div className="w-full flex flex-col items-center text-center animate-rise-in">
-      {/* Hero headline: one semantic H1 with spans for visual styling */}
+    <div
+      className="w-full flex flex-col items-center text-center animate-rise-in"
+      style={{ containerType: "inline-size" }}
+    >
+      {/* Hero headline: one semantic H1, always exactly two lines. Type scales
+          with the content width (cqw), and the logo tile is sized in em, so the
+          composition looks identical on mobile, tablet and desktop. */}
       <h1
         className="font-medium text-neutral-950 mx-auto"
         style={{
-          fontSize: "clamp(25px, 7vw, 64px)",
-          lineHeight: "clamp(32px, 7vw, 64px)",
+          fontSize: "clamp(18px, 5.8cqw, 64px)",
+          lineHeight: 1.1,
           letterSpacing: "-0.052em",
         }}
       >
-        {/* Line 1: "<Brand> Partner," + [logo] "Specialist" (logo stays glued to
-            "Specialist"; on narrow screens that pair wraps as one unit). */}
-        <span className="block" style={{ marginBottom: "10px" }}>
-          <span className="inline-block">{person.heroHeadingLead}</span>{" "}
-          <span className="inline-flex items-center gap-2 sm:gap-3 whitespace-nowrap align-middle">
-            <span
-              className="relative inline-flex items-center justify-center w-8 h-8 sm:w-[48px] sm:h-[48px] lg:w-[56px] lg:h-[56px] rounded-[8px] sm:rounded-[9px] lg:rounded-[10px] bg-control-dark shrink-0 overflow-hidden"
-              style={{
-                boxShadow:
-                  "0 4px 10px -4px oklch(0 0 0 / 0.5), 0 8px 14px -2px oklch(0 0 0 / 0.25)",
-              }}
-              aria-hidden="true"
-            >
-              <span
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  borderRadius: "inherit",
-                  backgroundImage:
-                    "radial-gradient(75% 50% at 27.7% 7.9%, oklch(1 0 0 / 0.2) 0%, oklch(1 0 0 / 0) 100%)",
-                }}
-              />
-              <KSLogo variant="white" className="relative z-10 w-4 h-4 sm:w-[22px] sm:h-[22px]" />
-            </span>
-            <span>{person.heroHeadingTail}</span>
-          </span>
+        {/* Line 1: text only */}
+        <span className="block whitespace-nowrap" style={{ marginBottom: "0.15em" }}>
+          {person.heroHeadingLine1}
         </span>
-        <span className="block">{person.heroHeadingLine2}</span>
+        {/* Line 2: [logo tile] & AI Automation Expert */}
+        <span
+          className="flex items-center justify-center whitespace-nowrap"
+          style={{ gap: "0.25em" }}
+        >
+          <span
+            className="relative inline-flex items-center justify-center bg-control-dark shrink-0 overflow-hidden"
+            style={{
+              width: "0.875em",
+              height: "0.875em",
+              borderRadius: "0.18em",
+              boxShadow: "0 4px 10px -4px oklch(0 0 0 / 0.5), 0 8px 14px -2px oklch(0 0 0 / 0.25)",
+            }}
+            aria-hidden="true"
+          >
+            <span
+              className="pointer-events-none absolute inset-0"
+              style={{
+                borderRadius: "inherit",
+                backgroundImage:
+                  "radial-gradient(75% 50% at 27.7% 7.9%, oklch(1 0 0 / 0.2) 0%, oklch(1 0 0 / 0) 100%)",
+              }}
+            />
+            <KSLogo
+              variant="white"
+              className="relative z-10"
+              style={{ width: "0.36em", height: "0.36em" }}
+            />
+          </span>
+          <span>{person.heroHeadingLine2}</span>
+        </span>
       </h1>
 
       {/* Supporting paragraph, centered, max ~620px, readable gray */}

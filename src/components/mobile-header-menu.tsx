@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { portfolioConfig } from "@/lib/portfolio-config";
 import {
+  Home,
   User,
   Briefcase,
   Paintbrush,
@@ -59,6 +60,8 @@ export function MobileHeaderAndMenu() {
       active ? "text-white" : "text-[#A1A1AA] group-hover:text-white"
     }`;
     switch (iconName) {
+      case "Home":
+        return <Home className={cls} strokeWidth={1.75} />;
       case "User":
         return <User className={cls} strokeWidth={1.75} />;
       case "Briefcase":

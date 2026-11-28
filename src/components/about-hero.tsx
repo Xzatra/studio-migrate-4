@@ -6,8 +6,7 @@
  * The wordmark is measured and resized so it always fits the full width.
  * Reduced motion shows a static ring and a static wordmark.
  */
-import { useEffect, useRef } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 
 const SATOSHI = '"Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
@@ -73,18 +72,21 @@ const ORBIT_STEP = 360 / orbitSlots.length;
 const TILTS = [-4, 3, -2, 5, -3, 2];
 
 const heroConfig = {
-  label: "About Khuram",
   heading: "I help businesses turn scattered leads into connected GoHighLevel systems.",
   description:
     "Founder of KDM Growth. I work across CRM setup, automation, AI agents, funnels and practical training.",
-  cta: "Book a Strategy Call",
   wordmark: "GHL SPECIALIST",
 };
 
 export function AboutHero() {
+  const [paused, setPaused] = useState(false);
   return (
     <section id="about" aria-labelledby="about-hero-heading" className="about-hero">
-      <div className="about-orbit-stage">
+      <div
+        className={`about-orbit-stage${paused ? " is-paused" : ""}`}
+        onPointerEnter={() => setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+      >
         <div className="about-orbit-ring" aria-hidden="true">
           {orbitSlots.map((src, i) => (
             <span
@@ -103,14 +105,10 @@ export function AboutHero() {
         </div>
 
         <div className="about-orbit-center">
-          <span className="section-label about-hero-label">{heroConfig.label}</span>
           <h1 id="about-hero-heading" className="about-hero-heading">
             {heroConfig.heading}
           </h1>
           <p className="about-hero-desc">{heroConfig.description}</p>
-          <Link to="/book" className="btn-dark hero-cta-shine about-hero-cta">
-            {heroConfig.cta}
-          </Link>
         </div>
       </div>
 
@@ -127,7 +125,7 @@ export function AboutHero() {
           position: absolute; left: 50%; top: 11%; width: 72%; aspect-ratio: 1 / 1;
           transform: translateX(-50%); animation: about-orbit-rotate 70s linear infinite; will-change: transform;
         }
-        .about-orbit-ring:hover { animation-play-state: paused; }
+        .about-orbit-stage.is-paused .about-orbit-ring { animation-play-state: paused; }
         @keyframes about-orbit-rotate { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg); } }
         .about-orbit-thumb {
           position: absolute; left: calc(50% + 50% * sin(var(--angle))); top: calc(50% - 50% * cos(var(--angle)));

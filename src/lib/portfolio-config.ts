@@ -63,6 +63,7 @@ export const portfolioConfig = {
       "https://vibe.filesafe.space/1794496492347241952/assets/b2acf3e0-e1fd-489b-8bdf-79d2455b2f88.png",
   },
   navigation: [
+    { label: "Home", href: "/", icon: "Home", active: false },
     { label: "About", href: "/about", icon: "User", active: false },
     { label: "Services", href: "/services", icon: "Briefcase", active: false },
     { label: "Works", href: "/works", icon: "Paintbrush", active: false },

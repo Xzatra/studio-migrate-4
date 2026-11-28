@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { portfolioConfig } from "@/lib/portfolio-config";
-import { User, Briefcase, Paintbrush, BookOpen, GraduationCap, ArrowUpRight } from "lucide-react";
+import {
+  Home,
+  User,
+  Briefcase,
+  Paintbrush,
+  BookOpen,
+  GraduationCap,
+  ArrowUpRight,
+} from "lucide-react";
 import { KSLogo } from "@/components/ks-logo";
 
 /*
@@ -35,6 +43,8 @@ export function ProfileSidebar() {
   const renderNavIcon = (iconName: string) => {
     const cls = "w-4 h-4 text-white";
     switch (iconName) {
+      case "Home":
+        return <Home className={cls} strokeWidth={1.75} />;
       case "User":
         return <User className={cls} strokeWidth={1.75} />;
       case "Briefcase":

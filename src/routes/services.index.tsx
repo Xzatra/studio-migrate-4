@@ -69,15 +69,15 @@ function ServicesPage() {
                   padding: "clamp(40px, 6vw, 64px) clamp(16px, 3vw, 24px) clamp(48px, 8vw, 80px)",
                 }}
               >
-                <div className="flex flex-col items-center text-center gap-4 max-w-[640px] mx-auto animate-section-rise">
+                <div className="flex flex-col items-center text-center gap-4 w-full mx-auto animate-section-rise">
                   <h1
                     id="services-page-heading"
                     className="svc-title min-w-0"
                     style={{
-                      fontSize: "clamp(36px, 6vw, 64px)",
-                      lineHeight: "clamp(40px, 6vw, 64px)",
+                      fontSize: "clamp(30px, 4.6vw, 64px)",
+                      lineHeight: "1.05",
                       fontWeight: 500,
-                      letterSpacing: "-3.2px",
+                      letterSpacing: "-0.05em",
                       margin: 0,
                     }}
                   >
@@ -89,10 +89,11 @@ function ServicesPage() {
                     className="svc-desc font-normal"
                     style={{
                       fontSize: "16px",
-                      lineHeight: "20px",
+                      lineHeight: "24px",
                       letterSpacing: "-0.32px",
                       margin: 0,
-                      maxWidth: "304px",
+                      maxWidth: "600px",
+                      textWrap: "balance",
                     }}
                   >
                     {servicesIntro}

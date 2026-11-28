@@ -332,15 +332,7 @@ export function ProfileSidebar() {
           </div>
 
           {/* Booking button: 224x40, radius 16px, brand-yellow background, black text */}
-          <Link
-            to={person.bookingUrl}
-            className="btn-yellow gap-2 font-medium outline-hidden"
-            style={{
-              width: "224px",
-              height: "40px",
-              borderRadius: "16px",
-            }}
-          >
+          <Link to={person.bookingUrl} className="btn-yellow gap-2 font-medium outline-hidden">
             {person.bookingCta}
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
           </Link>

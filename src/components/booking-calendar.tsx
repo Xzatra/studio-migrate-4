@@ -292,11 +292,7 @@ export function BookingCalendar() {
             />
           </div>
           {submitError && <p className="mt-3 text-[13px] text-destructive">{submitError}</p>}
-          <button
-            type="submit"
-            disabled={submitting}
-            className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[12px] bg-brand-yellow px-6 text-[14px] font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
-          >
+          <button type="submit" disabled={submitting} className="btn-yellow mt-4 w-full">
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {submitting ? "Booking…" : "Confirm booking"}
           </button>

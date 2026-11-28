@@ -330,10 +330,6 @@ export function MobileHeaderAndMenu() {
                 to={person.bookingUrl}
                 onClick={() => setIsOpen(false)}
                 className="btn-yellow gap-2 font-medium outline-hidden"
-                style={{
-                  height: "44px",
-                  borderRadius: "16px",
-                }}
               >
                 {person.bookingCta}
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />

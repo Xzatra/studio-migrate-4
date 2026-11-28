@@ -897,3 +897,318 @@
     transform: none;
   }
 }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Unified button system — every CTA on the site shares one shape, one finish
+   and one set of animations. Dark is the default; yellow (brand 10%) is used
+   only for booking actions. Doubled selectors outrank component-scoped styles.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  --btn-dark-bg: oklch(0.2739 0.0055 286.03);
+  --btn-dark-bg-hover: oklch(0.22 0.005 286);
+  --btn-light-bg: oklch(1 0 0);
+  --btn-light-bg-hover: oklch(0.985 0 0);
+  --btn-light-border: oklch(0.9197 0.004 286.32);
+  --btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is(
+  .btn-dark,
+  .btn-yellow,
+  .rlb-btn,
+  .bp-roll-btn,
+  .cf-submit,
+  .ba-cta,
+  .academy-cta-primary,
+  .academy-cta-secondary,
+  .svc-detail-cta,
+  .work-detail-cta,
+  .hero-cta-shine
+):is(*, *) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 14px;
+  font-family:
+    "Satoshi",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: -0.28px;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  filter: none;
+  transition:
+    transform 220ms var(--btn-ease),
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+/* Dark variant (default) */
+:is(
+  .btn-dark,
+  .rlb-btn,
+  .bp-roll-btn,
+  .cf-submit,
+  .ba-cta,
+  .academy-cta-primary,
+  .svc-detail-cta,
+  .work-detail-cta,
+  .hero-cta-shine
+):is(*, *) {
+  color: oklch(1 0 0);
+  background-color: var(--btn-dark-bg);
+  background-image: var(--btn-shine);
+  box-shadow:
+    inset 0 3px 1px oklch(1 0 0 / 0.1),
+    0 6px 14px -8px oklch(0 0 0 / 0.45);
+}
+
+/* Yellow variant (booking only) */
+.btn-yellow.btn-yellow {
+  color: var(--yellow-ink);
+  background-color: var(--brand-yellow);
+  background-image: radial-gradient(
+    50% 89% at 45.7% 0%,
+    oklch(1 0 0 / 0.45) 0%,
+    oklch(1 0 0 / 0) 100%
+  );
+  box-shadow:
+    inset 0 3px 1px oklch(1 0 0 / 0.35),
+    0 6px 14px -8px oklch(0.6 0.14 85 / 0.6);
+}
+
+/* Light variant (secondary actions) */
+.academy-cta-secondary.academy-cta-secondary {
+  color: var(--text-primary, oklch(0.141 0.005 285.82));
+  background-color: var(--btn-light-bg);
+  box-shadow: inset 0 0 0 1px var(--btn-light-border);
+}
+
+/* Shared shine sweep */
+:is(
+  .btn-dark,
+  .btn-yellow,
+  .rlb-btn,
+  .bp-roll-btn,
+  .cf-submit,
+  .ba-cta,
+  .academy-cta-primary,
+  .academy-cta-secondary,
+  .svc-detail-cta,
+  .work-detail-cta,
+  .hero-cta-shine
+)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    oklch(1 0 0 / 0) 30%,
+    oklch(1 0 0 / 0.28) 50%,
+    oklch(1 0 0 / 0) 70%
+  );
+  transform: translateX(-110%);
+  transition: transform 650ms var(--btn-ease);
+}
+.academy-cta-secondary::after {
+  background: linear-gradient(
+    110deg,
+    oklch(0 0 0 / 0) 30%,
+    oklch(0 0 0 / 0.05) 50%,
+    oklch(0 0 0 / 0) 70%
+  );
+}
+
+/* Shared arrow nudge */
+:is(
+    .btn-dark,
+    .btn-yellow,
+    .cf-submit,
+    .ba-cta,
+    .academy-cta-primary,
+    .academy-cta-secondary,
+    .svc-detail-cta,
+    .work-detail-cta,
+    .hero-cta-shine
+  )
+  svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: currentColor;
+  transition: transform 220ms var(--btn-ease);
+}
+
+@media (hover: hover) {
+  :is(
+      .btn-dark,
+      .btn-yellow,
+      .rlb-btn,
+      .bp-roll-btn,
+      .cf-submit,
+      .ba-cta,
+      .academy-cta-primary,
+      .academy-cta-secondary,
+      .svc-detail-cta,
+      .work-detail-cta,
+      .hero-cta-shine
+    ):is(*, *):hover {
+    transform: translateY(-2px);
+    filter: none;
+  }
+  :is(
+      .btn-dark,
+      .rlb-btn,
+      .bp-roll-btn,
+      .cf-submit,
+      .ba-cta,
+      .academy-cta-primary,
+      .svc-detail-cta,
+      .work-detail-cta,
+      .hero-cta-shine
+    ):is(*, *):hover {
+    background-color: var(--btn-dark-bg-hover);
+    box-shadow:
+      inset 0 3px 1px oklch(1 0 0 / 0.1),
+      0 12px 22px -10px oklch(0 0 0 / 0.55);
+  }
+  .btn-yellow.btn-yellow:hover {
+    background-color: var(--brand-yellow);
+    box-shadow:
+      inset 0 3px 1px oklch(1 0 0 / 0.35),
+      0 12px 22px -10px oklch(0.6 0.14 85 / 0.7);
+  }
+  .academy-cta-secondary.academy-cta-secondary:hover {
+    background-color: var(--btn-light-bg-hover);
+  }
+  :is(
+      .btn-dark,
+      .btn-yellow,
+      .rlb-btn,
+      .bp-roll-btn,
+      .cf-submit,
+      .ba-cta,
+      .academy-cta-primary,
+      .academy-cta-secondary,
+      .svc-detail-cta,
+      .work-detail-cta,
+      .hero-cta-shine
+    ):hover::after {
+    transform: translateX(110%);
+  }
+  :is(
+      .btn-dark,
+      .btn-yellow,
+      .cf-submit,
+      .ba-cta,
+      .academy-cta-primary,
+      .academy-cta-secondary,
+      .svc-detail-cta,
+      .work-detail-cta,
+      .hero-cta-shine
+    ):hover
+    svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+:is(
+    .btn-dark,
+    .btn-yellow,
+    .rlb-btn,
+    .bp-roll-btn,
+    .cf-submit,
+    .ba-cta,
+    .academy-cta-primary,
+    .academy-cta-secondary,
+    .svc-detail-cta,
+    .work-detail-cta,
+    .hero-cta-shine
+  ):is(*, *):active {
+  transform: translateY(1px) scale(0.97);
+  transition-duration: 120ms;
+}
+
+:is(
+    .btn-dark,
+    .rlb-btn,
+    .bp-roll-btn,
+    .cf-submit,
+    .ba-cta,
+    .academy-cta-primary,
+    .svc-detail-cta,
+    .work-detail-cta,
+    .hero-cta-shine,
+    .academy-cta-secondary
+  ):is(*, *):focus-visible {
+  box-shadow:
+    inset 0 3px 1px oklch(1 0 0 / 0.1),
+    0 0 0 2px oklch(1 0 0),
+    0 0 0 4px var(--btn-dark-bg);
+}
+.btn-yellow.btn-yellow:focus-visible {
+  box-shadow:
+    0 0 0 2px oklch(1 0 0 / 0.9),
+    0 0 0 4px var(--brand-yellow);
+}
+
+:is(.btn-dark, .btn-yellow, .cf-submit):is(*, *):disabled {
+  opacity: 0.7;
+  transform: none;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .btn-dark,
+    .btn-yellow,
+    .rlb-btn,
+    .bp-roll-btn,
+    .cf-submit,
+    .ba-cta,
+    .academy-cta-primary,
+    .academy-cta-secondary,
+    .svc-detail-cta,
+    .work-detail-cta,
+    .hero-cta-shine
+  ):is(*, *),
+  :is(
+    .btn-dark,
+    .btn-yellow,
+    .rlb-btn,
+    .bp-roll-btn,
+    .cf-submit,
+    .ba-cta,
+    .academy-cta-primary,
+    .academy-cta-secondary,
+    .svc-detail-cta,
+    .work-detail-cta,
+    .hero-cta-shine
+  )::after {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Rolling-letter buttons use the shared animation set instead of the roll */
+.bp-roll-btn:hover .bp-roll-char.bp-roll-char,
+.rlb-btn:hover .rlb-char.rlb-char {
+  transform: none;
+}

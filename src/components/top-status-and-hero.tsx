@@ -147,15 +147,9 @@ export function CentralHero() {
       </p>
 
       {/* Booking CTA pill — below the subheadline, centered, no logo/avatar */}
-      <Link
-        to={person.featuredProject.url}
-        className="hero-cta-shine group mt-5 sm:mt-6 lg:mt-8 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-[18px] sm:rounded-[22px] lg:rounded-[24px] bg-[#09090B] text-white transition-all duration-200 hover:-translate-y-0.5"
-        style={{ boxShadow: "inset 0 3px 1px rgba(255,255,255,0.1)" }}
-      >
-        <span className="text-[13px] sm:text-[14px] lg:text-[15px] font-medium tracking-tight text-white whitespace-nowrap">
-          {person.featuredProject.text}
-        </span>
-        <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+      <Link to={person.featuredProject.url} className="hero-cta-shine mt-5 sm:mt-6 lg:mt-8">
+        <span>{person.featuredProject.text}</span>
+        <ArrowUpRight aria-hidden="true" />
       </Link>
 
       {/* Proof line — verified credentials only */}

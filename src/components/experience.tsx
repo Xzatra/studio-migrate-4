@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { Fragment } from "react";
 import { useInView } from "@/hooks/use-in-view";
 
@@ -134,6 +135,7 @@ export function Experience() {
             <div className="flex justify-center" style={{ marginTop: "24px" }}>
               <a href="/contact" className="btn-dark" aria-label="Let's Work Together">
                 Let’s Work Together
+                <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
           </div>

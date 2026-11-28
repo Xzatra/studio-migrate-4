@@ -76,6 +76,7 @@ function WorksProjectPage() {
                     </p>
                     <Link to="/works" className="work-detail-cta">
                       Back to all works
+                      <ArrowUpRight aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

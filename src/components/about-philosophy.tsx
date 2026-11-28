@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, ArrowUpRight } from "lucide-react";
 
 /*
  * About Philosophy panel, distinct from the homepage Philosophy section.
@@ -66,6 +66,7 @@ export function AboutPhilosophy() {
               </ul>
               <a href="/book" className="btn-dark about-philosophy-cta">
                 Talk With Me
+                <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
           </div>

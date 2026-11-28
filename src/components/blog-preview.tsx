@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { blogArticles, blogConfig } from "@/lib/blog-config";
 
@@ -35,6 +36,7 @@ function RollingButton({ label, href }: { label: string; href: string }) {
           </span>
         ))}
       </span>
+      <ArrowUpRight aria-hidden="true" />
     </a>
   );
 }

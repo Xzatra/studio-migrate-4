@@ -6,7 +6,7 @@ import { TopStatusBar } from "@/components/top-status-and-hero";
 import { ContactFooter } from "@/components/contact-footer";
 import { blogArticles, blogArticleBySlug, type Article } from "@/lib/blog-config";
 import { blogArticleStyles } from "./blog.$slug.styles";
-import { ArrowLeft, Check, Link2, Linkedin } from "lucide-react";
+import { ArrowLeft, Check, Link2, Linkedin, ArrowUpRight } from "lucide-react";
 
 // Site origin for absolute canonical / share URLs. Update when the custom
 // domain is live. Used so article share links are never empty on first render.
@@ -98,6 +98,7 @@ function BlogArticlePage() {
                     </p>
                     <Link to="/blog" className="ba-cta">
                       Back to all articles
+                      <ArrowUpRight aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

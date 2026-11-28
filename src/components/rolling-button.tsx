@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 /*
  * Reusable rolling-letter link button.
  *
@@ -26,6 +27,7 @@ export function RollingLink({
           </span>
         ))}
       </span>
+      <ArrowUpRight aria-hidden="true" />
       <style>{`
         .rlb-btn {
           display: inline-flex;

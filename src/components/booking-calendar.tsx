@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ChevronLeft, ChevronRight, Check, Loader2, Globe } from "lucide-react";
+import { ChevronLeft, ChevronRight, Check, Loader2, Globe, ArrowUpRight } from "lucide-react";
 import {
   BOOKING_DAY_MS,
   fetchFreeSlots,
@@ -295,6 +295,7 @@ export function BookingCalendar() {
           <button type="submit" disabled={submitting} className="btn-yellow mt-4 w-full">
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {submitting ? "Booking…" : "Confirm booking"}
+            {!submitting && <ArrowUpRight aria-hidden="true" />}
           </button>
         </form>
       )}

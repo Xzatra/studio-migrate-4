@@ -457,6 +457,7 @@ function AcademyCta() {
             </a>
             <Link to={academyConfig.askHref} className="academy-cta-secondary">
               {academyConfig.askLabel}
+              <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
         </div>

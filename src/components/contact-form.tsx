@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, User } from "lucide-react";
+import { Mail, User, ArrowUpRight } from "lucide-react";
 
 /*
  * Contact form, shared by the homepage footer and the /contact page.
@@ -148,6 +148,7 @@ export function ContactForm({ forceH1 = false }: { forceH1?: boolean } = {}) {
           {/* Submit button: full-width, 40px, #27272A */}
           <button type="submit" disabled={status === "submitting"} className="cf-submit">
             {status === "submitting" ? "Submitting…" : "Submit"}
+            {status !== "submitting" && <ArrowUpRight aria-hidden="true" />}
           </button>
 
           {status === "success" && (

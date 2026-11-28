@@ -1049,6 +1049,8 @@
 /* Shared arrow nudge */
 :is(
     .btn-dark,
+    .rlb-btn,
+    .bp-roll-btn,
     .btn-yellow,
     .cf-submit,
     .ba-cta,
@@ -1127,6 +1129,8 @@
   :is(
       .btn-dark,
       .btn-yellow,
+      .rlb-btn,
+      .bp-roll-btn,
       .cf-submit,
       .ba-cta,
       .academy-cta-primary,

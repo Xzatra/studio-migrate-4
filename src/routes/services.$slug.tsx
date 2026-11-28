@@ -71,6 +71,7 @@ function ServiceDetailPage() {
                     </p>
                     <Link to="/services" className="svc-detail-cta">
                       Back to all services
+                      <ArrowUpRight aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

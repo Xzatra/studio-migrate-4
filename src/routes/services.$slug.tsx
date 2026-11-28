@@ -7,6 +7,7 @@ import { ArrowLeft, Check, ArrowUpRight } from "lucide-react";
 import { getServiceDetail, serviceDetails } from "@/lib/service-details";
 import { services } from "@/lib/services-config";
 import { ServiceCard } from "@/components/service-card";
+import { FaqAccordion } from "@/components/faq-accordion";
 
 export const Route = createFileRoute("/services/$slug")({
   head: ({ params }) => {
@@ -239,42 +240,34 @@ function ServiceDetailPage() {
           padding-top: 6px;
         }
 
-        /* FAQ panel */
-        .svc-faq-panel {
-          background: #f4f4f5;
-          border-radius: 56px;
-          padding: 32px 12px 12px;
+        /* FAQ — mirrors the homepage FAQ layout */
+        .svc-faq {
+          display: grid;
+          grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+          gap: 48px;
+          align-items: start;
+        }
+        .svc-faq-head {
           display: flex;
           flex-direction: column;
-          gap: 24px;
+          align-items: flex-start;
+          gap: 12px;
         }
-        .svc-faq-intro { padding: 0 20px; }
-        .svc-faq-list { display: flex; flex-direction: column; gap: 12px; }
-        .svc-faq-item {
-          background: #fafafa;
-          border-radius: 32px;
-          padding: 16px 20px;
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
+        @media (min-width: 1024px) {
+          .svc-faq-head { position: sticky; top: 32px; }
         }
-        .svc-faq-q {
+        .svc-faq-heading {
           margin: 0;
           font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-          font-size: 16px;
-          line-height: 20px;
+          font-size: clamp(26px, 3vw, 40px);
+          line-height: 1.08;
           font-weight: 500;
-          letter-spacing: -0.32px;
+          letter-spacing: -0.045em;
           color: #09090b;
+          text-wrap: balance;
         }
-        .svc-faq-a {
-          margin: 0;
-          font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-          font-size: 14px;
-          line-height: 20px;
-          font-weight: 400;
-          letter-spacing: -0.28px;
-          color: #52525b;
+        @media (max-width: 899px) {
+          .svc-faq { grid-template-columns: minmax(0, 1fr); gap: 24px; }
         }
 
         /* CTA */
@@ -405,8 +398,6 @@ function ServiceDetailPage() {
           .svc-detail-section { padding: 120px 16px 48px; }
           .svc-detail-title { font-size: 36px; line-height: 36px; letter-spacing: -1.8px; }
           .svc-detail-row { grid-template-columns: 1fr; gap: 32px; }
-          .svc-faq-panel { border-radius: 40px; padding: 24px 12px 12px; }
-          .svc-faq-item { border-radius: 24px; padding: 16px; }
           .svc-related-section { padding: 48px 16px; }
           .svc-related-heading { font-size: 32px; line-height: 36px; letter-spacing: -1.6px; }
           .svc-related-grid { grid-template-columns: 1fr; }
@@ -478,19 +469,13 @@ function ServiceDetail({ detail }: ServiceDetailProps) {
               <p className="svc-para">{detail.approachBody}</p>
             </div>
 
-            {/* FAQ panel */}
-            <div className="svc-faq-panel">
-              <div className="svc-faq-intro">
-                <h2 className="svc-h-major">FAQs</h2>
+            {/* FAQ — same accordion as the homepage */}
+            <div className="svc-faq">
+              <div className="svc-faq-head">
+                <span className="section-label">FAQ</span>
+                <h2 className="svc-faq-heading">Questions about {detail.name}</h2>
               </div>
-              <div className="svc-faq-list">
-                {detail.faqs.map((faq) => (
-                  <div className="svc-faq-item" key={faq.question}>
-                    <h3 className="svc-faq-q">{faq.question}</h3>
-                    <p className="svc-faq-a">{faq.answer}</p>
-                  </div>
-                ))}
-              </div>
+              <FaqAccordion items={detail.faqs} idPrefix={detail.slug} />
             </div>
 
             {/* CTA */}

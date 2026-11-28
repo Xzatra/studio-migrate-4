@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Plus } from "lucide-react";
 import { RollingLink } from "@/components/rolling-button";
+import { FaqAccordion } from "@/components/faq-accordion";
 
 /*
  * FAQs section (Section 10).
@@ -78,57 +78,7 @@ const faqsConfig = {
   ] as Faq[],
 };
 
-function FaqItem({ item, isOpen, onToggle }: { item: Faq; isOpen: boolean; onToggle: () => void }) {
-  return (
-    <div className="faq-item">
-      {/* Inner text card: question + expandable answer */}
-      <div className="faq-inner">
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={isOpen}
-          aria-controls={`faq-panel-${item.id}`}
-          id={`faq-trigger-${item.id}`}
-          className="faq-question-btn"
-        >
-          <span className="faq-question">{item.question}</span>
-        </button>
-
-        {/* Answer: animated height via grid-rows trick, inside the inner card */}
-        <div
-          id={`faq-panel-${item.id}`}
-          role="region"
-          aria-labelledby={`faq-trigger-${item.id}`}
-          className="faq-panel"
-          style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
-        >
-          <div className="faq-panel-overflow">
-            <p className="faq-answer">{item.answer}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Separate 40px circular toggle on the right */}
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        aria-controls={`faq-panel-${item.id}`}
-        aria-label={`${isOpen ? "Collapse" : "Expand"} answer to: ${item.question}`}
-        className="faq-toggle"
-      >
-        <Plus
-          className="faq-toggle-icon"
-          style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}
-        />
-      </button>
-    </div>
-  );
-}
-
 export function Faqs() {
-  // Open the second item initially (index 1).
-  const [openId, setOpenId] = useState<string | null>(faqsConfig.items[1]?.id ?? null);
   const sectionRef = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
   const [inView, setInView] = useState(false);
@@ -179,16 +129,12 @@ export function Faqs() {
         </div>
 
         {/* ── Right column: accordion ── */}
-        <div className={`faq-accordion faq-reveal${inView ? " is-visible" : ""}`}>
-          {faqsConfig.items.map((item) => (
-            <FaqItem
-              key={item.id}
-              item={item}
-              isOpen={openId === item.id}
-              onToggle={() => setOpenId(openId === item.id ? null : item.id)}
-            />
-          ))}
-        </div>
+        <FaqAccordion
+          items={faqsConfig.items}
+          idPrefix="home"
+          defaultOpenIndex={1}
+          className={`faq-reveal${inView ? " is-visible" : ""}`}
+        />
       </div>
 
       {/* ── Component-scoped styles ── */}
@@ -279,107 +225,6 @@ export function Faqs() {
           color: #52525b;
         }
 
-        /* Outer item: #F4F4F5, padding 8px, radius 32px, flex row, align center, gap 12px */
-        .faq-item {
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          gap: 12px;
-          padding: 8px;
-          background: #f4f4f5;
-          border-radius: 32px;
-          box-sizing: border-box;
-        }
-
-        /* Inner text card: flex 1, min-width 0, #FAFAFA, radius 24px, padding 16px, inner shadow */
-        .faq-inner {
-          flex: 1 1 auto;
-          min-width: 0;
-          background: #fafafa;
-          border-radius: 24px;
-          padding: 16px;
-          box-sizing: border-box;
-          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Question button (full width, no default styling) */
-        .faq-question-btn {
-          display: block;
-          width: 100%;
-          text-align: left;
-          background: transparent;
-          border: none;
-          padding: 0;
-          margin: 0;
-          cursor: pointer;
-          font: inherit;
-          color: inherit;
-          border-radius: 16px;
-        }
-        .faq-question-btn:focus-visible {
-          outline: none;
-          box-shadow: 0 0 0 2px #fff, 0 0 0 4px #27272a;
-        }
-
-        /* Question: 16px/20px, weight 500, -0.32px, #09090B */
-        .faq-question {
-          display: block;
-          font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-          font-size: 16px;
-          line-height: 20px;
-          font-weight: 500;
-          letter-spacing: -0.32px;
-          color: #09090b;
-        }
-
-        /* Answer panel: grid-rows trick for smooth height animation */
-        .faq-panel {
-          display: grid;
-          transition: grid-template-rows 250ms ease-out;
-        }
-        .faq-panel-overflow {
-          overflow: hidden;
-        }
-        /* Answer: 14px/20px, weight 400, -0.28px, #52525B; 2px gap from question */
-        .faq-answer {
-          margin: 2px 0 0 0;
-          font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-          font-size: 14px;
-          line-height: 20px;
-          font-weight: 400;
-          letter-spacing: -0.28px;
-          color: #52525b;
-        }
-
-        /* Right toggle: 40px square, circular, transparent background, dark plus icon */
-        .faq-toggle {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 40px;
-          height: 40px;
-          flex-shrink: 0;
-          border-radius: 9999px;
-          background: transparent;
-          border: none;
-          padding: 0;
-          margin: 0;
-          cursor: pointer;
-          color: #09090b;
-          transition: background-color 200ms ease;
-        }
-        .faq-toggle:hover {
-          background-color: rgba(21, 21, 21, 0.05);
-        }
-        .faq-toggle:focus-visible {
-          outline: none;
-          box-shadow: 0 0 0 2px #fff, 0 0 0 4px #27272a;
-        }
-        .faq-toggle-icon {
-          width: 18px;
-          height: 18px;
-          transition: transform 250ms ease-out;
-        }
 
         /* ── Entrance reveal (content visible by default) ──
          * Hidden starting state applies ONLY when faq-ready is present. */
@@ -414,12 +259,6 @@ export function Faqs() {
             opacity: 1;
             transform: none;
             animation: none;
-          }
-          .faq-panel {
-            transition: none;
-          }
-          .faq-toggle-icon {
-            transition: none;
           }
         }
 

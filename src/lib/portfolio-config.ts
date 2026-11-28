@@ -53,7 +53,7 @@ export const portfolioConfig = {
   },
   assets: {
     bannerCover:
-      "https://framerusercontent.com/images/ubrRaYuPmc4s7JzmFRvMIs1i68.png?width=922&height=500", // Reference warm abstract cover
+      "https://vibe.filesafe.space/1795791264450580097/assets/26d75608-832d-428e-9e7d-8f89c514203c.png", // Dark workflow-network cover with brand-yellow light
     avatar:
       "https://vibe.filesafe.space/1794496492347241952/attachments/7f2e158c-eda4-42c1-9b94-e2ffcad82fff.png", // Khuram Shahzad portrait
     portraitAlt: "Khuram Shahzad, GoHighLevel specialist",

@@ -110,7 +110,7 @@ function HomepageSectionOne() {
             headline group and image strip. Mobile/tablet: content-driven height + 32px gaps.
             Subsequent sections (Featured Projects, etc.) flow below the hero.
           */}
-          <main className="flex-1 min-w-0 flex flex-col gap-[clamp(24px,5vw,72px)] border-t border-[#E4E4E7] lg:border-t-0 lg:border-l lg:border-[#E4E4E7]">
+          <main className="flex-1 min-w-0 flex flex-col gap-[clamp(24px,5vw,72px)] lg:border-l lg:border-[#E4E4E7]">
             {/* Hero block: headline group at top; the logo strip sits a
                 controlled distance below the CTA and Projects appears soon
                 after. Tablet/mobile use content-driven natural spacing. */}

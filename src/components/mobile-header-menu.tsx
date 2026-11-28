@@ -149,7 +149,13 @@ export function MobileHeaderAndMenu() {
       style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
     >
       {/* Compact black menu bar, pinned to the bottom while the page scrolls */}
-      <div className="mx-auto max-w-[640px] flex items-center justify-between p-1.5 sm:p-2 bg-[#151515] text-white rounded-[20px] sm:rounded-[24px] shadow-[0_10px_30px_-8px_rgba(0,0,0,0.45)]">
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        aria-label="Open navigation menu"
+        aria-expanded={isOpen}
+        className="w-full mx-auto max-w-[640px] flex items-center justify-between p-1.5 sm:p-2 bg-[#151515] text-white text-left rounded-[20px] sm:rounded-[24px] shadow-[0_4px_12px_-6px_rgba(0,0,0,0.25)] active:scale-[0.99] transition-transform outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)]"
+      >
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 px-1">
           <Avatar size={36} />
           <div className="flex items-center gap-2 truncate min-w-0">
@@ -170,15 +176,13 @@ export function MobileHeaderAndMenu() {
           </div>
         </div>
 
-        <button
-          onClick={() => setIsOpen(true)}
-          aria-label="Open navigation menu"
-          aria-expanded={isOpen}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all text-white outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)] shrink-0"
+        <span
+          aria-hidden="true"
+          className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 text-white shrink-0"
         >
           <Menu className="w-4 h-4" />
-        </button>
-      </div>
+        </span>
+      </button>
 
       {/* Expanded black rounded panel overlay */}
       {isOpen && (

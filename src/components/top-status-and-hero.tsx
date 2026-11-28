@@ -101,8 +101,8 @@ export function CentralHero() {
       <h1
         className="font-medium text-neutral-950 mx-auto"
         style={{
-          fontSize: "clamp(30px, 7vw, 64px)",
-          lineHeight: "clamp(34px, 7vw, 64px)",
+          fontSize: "clamp(25px, 7vw, 64px)",
+          lineHeight: "clamp(32px, 7vw, 64px)",
           letterSpacing: "-0.052em",
         }}
       >
@@ -110,10 +110,10 @@ export function CentralHero() {
         <span className="block" style={{ marginBottom: "10px" }}>
           <span className="inline-block">{person.heroHeadingLine1}</span>
         </span>
-        <span className="flex items-center justify-center gap-2 sm:gap-4 flex-wrap">
+        <span className="flex items-center justify-center gap-2 sm:gap-4 flex-nowrap whitespace-nowrap">
           {/* KS logo tile within the headline composition */}
           <span
-            className="relative inline-flex items-center justify-center w-9 h-9 sm:w-[48px] sm:h-[48px] lg:w-[56px] lg:h-[56px] rounded-[8px] sm:rounded-[9px] lg:rounded-[10px] bg-[#27272A] align-middle shrink-0 overflow-hidden"
+            className="relative inline-flex items-center justify-center w-8 h-8 sm:w-[48px] sm:h-[48px] lg:w-[56px] lg:h-[56px] rounded-[8px] sm:rounded-[9px] lg:rounded-[10px] bg-[#27272A] align-middle shrink-0 overflow-hidden"
             style={{
               boxShadow: "0 4px 10px -4px rgba(0,0,0,0.5), 0 8px 14px -2px rgba(0,0,0,0.25)",
             }}
@@ -129,7 +129,7 @@ export function CentralHero() {
               }}
             />
             {/* Logo sits above the overlay so its white stays clean, 28px for legible geometry */}
-            <KSLogo variant="white" className="relative z-10" style={{ width: 28, height: 28 }} />
+            <KSLogo variant="white" className="relative z-10 w-5 h-5 sm:w-7 sm:h-7" />
           </span>
           <span>{person.heroHeadingLine2}</span>
         </span>
@@ -137,11 +137,11 @@ export function CentralHero() {
 
       {/* Supporting paragraph, centered, max ~620px, readable gray */}
       <p
-        className="mt-6 sm:mt-8 text-center text-[#52525B]"
+        className="mt-5 sm:mt-8 text-center text-[#52525B]"
         style={{
           maxWidth: "620px",
-          fontSize: "clamp(15px, 1.8vw, 18px)",
-          lineHeight: "1.6",
+          fontSize: "clamp(13.5px, 1.8vw, 18px)",
+          lineHeight: "1.55",
           fontWeight: 400,
           letterSpacing: "-0.01em",
         }}

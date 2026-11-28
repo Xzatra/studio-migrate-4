@@ -77,7 +77,7 @@ export function AnimatedImageStrip() {
 
       {/* Marquee viewport, compact, centered. A horizontal mask fades the
           center logos to full visibility and gradually fades both edges. */}
-      <div className="relative w-full overflow-hidden flex items-center h-[34px] sm:h-[42px] lg:h-[48px] trust-strip-mask">
+      <div className="relative w-full overflow-hidden flex items-center h-[44px] sm:h-[46px] lg:h-[48px] trust-strip-mask">
         {/* Marquee track: two identical groups animating 0 -> -50% for seamless looping */}
         <div className="flex w-max animate-marquee-strip hover:[animation-play-state:paused]">
           {renderGroup("g1", false)}
@@ -97,7 +97,7 @@ function LogoItem({ src, name, ariaHidden }: { src: string; name: string; ariaHi
       <img
         src={src}
         alt={ariaHidden ? "" : name}
-        className="block h-[26px] sm:h-[34px] lg:h-[40px] w-auto max-w-none object-contain pointer-events-none grayscale opacity-80"
+        className="block h-[36px] sm:h-[38px] lg:h-[40px] w-auto max-w-none object-contain pointer-events-none grayscale opacity-80"
         loading="lazy"
         decoding="async"
         draggable={false}

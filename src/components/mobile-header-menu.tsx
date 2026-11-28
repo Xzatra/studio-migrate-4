@@ -144,9 +144,12 @@ export function MobileHeaderAndMenu() {
     );
 
   return (
-    <div className="lg:hidden sticky top-0 z-30 bg-white w-full px-2 sm:px-3 pt-2 sm:pt-3 pb-1">
-      {/* Compact black header pill, pinned to the top while the main content scrolls */}
-      <div className="flex items-center justify-between p-1.5 sm:p-2 bg-[#151515] text-white rounded-[20px] sm:rounded-[24px]">
+    <div
+      className="lg:hidden fixed inset-x-0 bottom-0 z-40 px-3 sm:px-5 pt-2"
+      style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
+    >
+      {/* Compact black menu bar, pinned to the bottom while the page scrolls */}
+      <div className="mx-auto max-w-[640px] flex items-center justify-between p-1.5 sm:p-2 bg-[#151515] text-white rounded-[20px] sm:rounded-[24px] shadow-[0_10px_30px_-8px_rgba(0,0,0,0.45)]">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 px-1">
           <Avatar size={36} />
           <div className="flex items-center gap-2 truncate min-w-0">
@@ -188,10 +191,13 @@ export function MobileHeaderAndMenu() {
           {/* click-outside backdrop */}
           <div className="absolute inset-0" onClick={() => setIsOpen(false)} aria-hidden="true" />
 
-          {/* Wide #151515 rounded panel near the top with 12px side margins */}
+          {/* Wide #151515 rounded panel anchored to the bottom, opening upwards */}
           <div
-            className="absolute left-3 right-3 top-3 bg-[#151515] text-white rounded-[24px] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
-            style={{ maxHeight: "calc(100dvh - 24px)" }}
+            className="absolute left-3 right-3 sm:left-5 sm:right-5 mx-auto max-w-[640px] bg-[#151515] text-white rounded-[24px] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-300 ease-out"
+            style={{
+              bottom: "max(12px, env(safe-area-inset-bottom))",
+              maxHeight: "calc(100dvh - 24px)",
+            }}
           >
             {/* Upper header: profile + close button */}
             <div className="flex items-center justify-between p-4 border-b border-white/10">

@@ -32,7 +32,7 @@ export function TopStatusBar() {
         </a>
 
         {/* Availability pill: "New work" (hidden on mobile) • green dot • "Available" */}
-        <div className="flex items-center gap-1.5 sm:gap-3 h-8 sm:h-[44px] lg:h-[48px] px-2.5 sm:px-4 rounded-[12px] sm:rounded-[14px] lg:rounded-[16px] bg-[rgba(21,21,21,0.05)] text-[12px] sm:text-[15px] lg:text-[16px] leading-[20px] tracking-[-0.32px] whitespace-nowrap shrink-0">
+        <div className="hidden sm:flex items-center gap-1.5 sm:gap-3 h-8 sm:h-[44px] lg:h-[48px] px-2.5 sm:px-4 rounded-[12px] sm:rounded-[14px] lg:rounded-[16px] bg-[rgba(21,21,21,0.05)] text-[12px] sm:text-[15px] lg:text-[16px] leading-[20px] tracking-[-0.32px] whitespace-nowrap shrink-0">
           <span className="hidden sm:inline font-medium text-neutral-900">
             {person.statusAnnouncement}
           </span>

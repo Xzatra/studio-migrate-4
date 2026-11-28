@@ -1227,3 +1227,10 @@
 .rlb-btn:hover .rlb-char.rlb-char {
   transform: none;
 }
+
+/* Mobile/tablet: leave room for the fixed bottom menu bar */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Mail, User, Phone, ArrowUpRight, ChevronDown } from "lucide-react";
+import { Mail, User, Phone, ArrowUpRight } from "lucide-react";
+import { GoalDropdown } from "@/components/goal-dropdown";
 
 /*
  * Contact form, shared by the homepage footer and the /contact page.
@@ -146,33 +147,16 @@ export function ContactForm({
           </div>
 
           <div className="cf-field-wrap">
-            <label htmlFor="contact-goal" className="sr-only">
+            <span id="contact-goal-label" className="sr-only">
               What is your primary goal for scheduling this call? (required)
-            </label>
-            <div className="cf-input-wrap">
-              <select
-                id="contact-goal"
-                name="goal"
-                value={values.goal}
-                onChange={(e) => set("goal")(e.target.value)}
-                aria-required="true"
-                aria-invalid={!!errors.goal}
-                aria-describedby={errors.goal ? "contact-goal-error" : undefined}
-                className={`cf-input cf-select${values.goal ? "" : " is-empty"}`}
-              >
-                <option value="" disabled>
-                  What is your primary goal for this call?
-                </option>
-                {contactGoals.map((goal) => (
-                  <option key={goal} value={goal}>
-                    {goal}
-                  </option>
-                ))}
-              </select>
-              <span aria-hidden="true" className="cf-input-icon">
-                <ChevronDown className="cf-glyph" />
-              </span>
-            </div>
+            </span>
+            <GoalDropdown
+              options={contactGoals}
+              value={values.goal}
+              onChange={set("goal")}
+              invalid={!!errors.goal}
+              describedBy={errors.goal ? "contact-goal-error" : undefined}
+            />
             {errors.goal && (
               <p id="contact-goal-error" className="cf-error">
                 {errors.goal}

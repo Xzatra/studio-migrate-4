@@ -1,47 +1,104 @@
 /*
- * Subtle "haptic" feedback for buttons: a very short, quiet tick via Web Audio
- * plus a 10ms vibration on devices that support it (Android). Skipped when the
- * user prefers reduced motion. Call installHaptics() once from a useEffect.
+ * Subtle "haptic" feedback: a soft two-layer click on press (short tonal tick
+ * + tiny noise transient), a lighter tick on release, and a 10ms vibration on
+ * devices that support it (Android). Covers buttons, CTAs, nav links, social
+ * icons and cards. Skipped when the user prefers reduced motion.
+ * Call installHaptics() once from a useEffect.
  */
 let ctx: AudioContext | null = null;
+let noise: AudioBuffer | null = null;
 
-function tick() {
+function getCtx() {
+  const AC =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AC) return null;
+  ctx ??= new AC();
+  if (ctx.state === "suspended") void ctx.resume();
+  if (!noise) {
+    noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.02), ctx.sampleRate);
+    const d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+  }
+  return ctx;
+}
+
+function tone(from: number, to: number, vol: number, dur: number, type: OscillatorType) {
+  const c = getCtx();
+  if (!c) return;
+  const t = c.currentTime;
+  const osc = c.createOscillator();
+  const gain = c.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(from, t);
+  osc.frequency.exponentialRampToValueAtTime(to, t + dur * 0.6);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(vol, t + 0.003);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(gain).connect(c.destination);
+  osc.start(t);
+  osc.stop(t + dur + 0.01);
+}
+
+function click(vol: number) {
+  const c = getCtx();
+  if (!c || !noise) return;
+  const src = c.createBufferSource();
+  src.buffer = noise;
+  const filter = c.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.value = 3200;
+  filter.Q.value = 0.8;
+  const gain = c.createGain();
+  gain.gain.value = vol;
+  src.connect(filter).connect(gain).connect(c.destination);
+  src.start();
+}
+
+function press(strong: boolean) {
   try {
-    const AC =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AC) return;
-    ctx ??= new AC();
-    if (ctx.state === "suspended") void ctx.resume();
-    const t = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(1400, t);
-    osc.frequency.exponentialRampToValueAtTime(600, t + 0.03);
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.06, t + 0.004);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(t);
-    osc.stop(t + 0.06);
+    click(strong ? 0.35 : 0.22);
+    tone(strong ? 520 : 900, strong ? 260 : 480, strong ? 0.07 : 0.045, 0.06, "sine");
   } catch {
     /* audio unavailable — ignore */
   }
 }
 
-const SELECTOR =
-  "button, [role='button'], .btn-yellow, .btn-dark, .rlb-btn, .bp-roll-btn, .cf-submit, .ba-cta, .academy-cta-primary, .svc-detail-cta, .work-detail-cta, .hero-cta-shine, [data-haptic]";
+function release() {
+  try {
+    tone(1500, 1100, 0.025, 0.035, "triangle");
+  } catch {
+    /* ignore */
+  }
+}
+
+const PRIMARY =
+  ".btn-yellow, .btn-dark, .hero-cta-shine, .cf-submit, .ba-cta, [data-haptic='strong']";
+const SELECTOR = `button, [role='button'], a[href], .rlb-btn, .bp-roll-btn, .academy-cta-primary, .svc-detail-cta, .work-detail-cta, .svc-card, [data-haptic], ${PRIMARY}`;
 
 export function installHaptics() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let pressed: Element | null = null;
+
   const onDown = (e: PointerEvent) => {
     if (reduce.matches || e.button !== 0) return;
     const el = (e.target as Element | null)?.closest(SELECTOR);
     if (!el || el.closest("[data-no-haptic]") || el.hasAttribute("disabled")) return;
-    tick();
+    pressed = el;
+    press(Boolean(el.closest(PRIMARY)));
     if ("vibrate" in navigator) navigator.vibrate?.(10);
   };
+  const onUp = () => {
+    if (pressed) release();
+    pressed = null;
+  };
+
   document.addEventListener("pointerdown", onDown, { passive: true });
-  return () => document.removeEventListener("pointerdown", onDown);
+  document.addEventListener("pointerup", onUp, { passive: true });
+  document.addEventListener("pointercancel", onUp, { passive: true });
+  return () => {
+    document.removeEventListener("pointerdown", onDown);
+    document.removeEventListener("pointerup", onUp);
+    document.removeEventListener("pointercancel", onUp);
+  };
 }

@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -12,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportVibeError } from "../lib/vibe-error-reporting";
 import { installHaptics } from "../lib/haptics";
+import { installReveal } from "../lib/reveal";
 
 function NotFoundComponent() {
   return (
@@ -139,12 +141,25 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => installHaptics(), []);
+  useEffect(() => {
+    let cleanup = () => {};
+    const id = requestAnimationFrame(() => {
+      cleanup = installReveal();
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      cleanup();
+    };
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div key={pathname} className="page-enter">
+        <Outlet />
+      </div>
     </QueryClientProvider>
   );
 }

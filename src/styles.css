@@ -804,3 +804,96 @@
     background-size: 140px auto;
   }
 }
+
+/* ── Site-wide motion ──
+ * Page fade on route change (opacity only, so fixed overlays keep working),
+ * scroll reveals for sections and cards, and tactile press states.
+ * Everything is disabled for prefers-reduced-motion.
+ */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.page-enter {
+  animation: page-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.reveal-ready [data-reveal="item"]:not(.is-revealed) {
+  transform: translateY(22px) scale(0.98);
+}
+.reveal-ready [data-reveal] {
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms;
+}
+
+/* Tactile press: buttons and CTAs sink slightly when pressed */
+.btn-dark,
+.rlb-btn,
+.bp-roll-btn,
+.cf-submit,
+.ba-cta,
+.academy-cta-primary,
+.svc-detail-cta,
+.work-detail-cta,
+.hero-cta-shine {
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+@media (hover: hover) {
+  .btn-dark:hover,
+  .hero-cta-shine:hover,
+  .cf-submit:hover,
+  .ba-cta:hover,
+  .academy-cta-primary:hover,
+  .svc-detail-cta:hover,
+  .work-detail-cta:hover {
+    transform: translateY(-1px);
+  }
+}
+.btn-dark:active,
+.rlb-btn:active,
+.bp-roll-btn:active,
+.cf-submit:active,
+.ba-cta:active,
+.academy-cta-primary:active,
+.svc-detail-cta:active,
+.work-detail-cta:active,
+.hero-cta-shine:active {
+  transform: translateY(1px) scale(0.97);
+}
+.svc-card:active,
+.pc-card:active {
+  transform: scale(0.985);
+  transition: transform 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal]:not(.is-revealed) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .btn-dark:active,
+  .hero-cta-shine:active,
+  .svc-card:active,
+  .pc-card:active {
+    transform: none;
+  }
+}

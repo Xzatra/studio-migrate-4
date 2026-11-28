@@ -412,10 +412,10 @@ export function BookingCalendar() {
                           {on && (
                             <button
                               type="button"
-                              className="bk-next"
+                              className="btn-yellow bk-next"
                               onClick={() => setStep("details")}
                             >
-                              Next <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                              Next <ArrowUpRight aria-hidden="true" />
                             </button>
                           )}
                         </div>
@@ -430,96 +430,128 @@ export function BookingCalendar() {
       </div>
 
       <style>{`
+        /* Outer card: same #F4F4F5 surface + large radius as the site's cards */
         .bk-shell {
-          display: grid; grid-template-columns: 1fr;
-          border-radius: clamp(24px, 3vw, 40px);
-          background: var(--background);
-          border: 1px solid var(--divider);
-          overflow: hidden;
-          box-shadow: 0 30px 60px -40px oklch(0.14 0 0 / 0.35);
+          display: grid; grid-template-columns: 1fr; gap: 8px;
+          padding: 8px;
+          border-radius: clamp(28px, 5vw, 56px);
+          background: var(--surface-outer);
         }
         @media (min-width: 900px) { .bk-shell { grid-template-columns: 300px 1fr; } }
+
+        /* Dark panel: matches the sidebar finish (near-black + top light) */
         .bk-summary {
+          position: relative; isolation: isolate; overflow: hidden;
           display: flex; flex-direction: column;
-          padding: clamp(24px, 3vw, 36px);
-          background: var(--sidebar-bg); color: var(--background);
-          background-image: radial-gradient(120% 60% at 0% 0%, color-mix(in oklab, var(--brand-yellow) 18%, transparent) 0%, transparent 60%);
+          padding: clamp(24px, 3vw, 32px);
+          border-radius: clamp(22px, 4.4vw, 48px);
+          background-color: var(--sidebar-bg); color: var(--sidebar-text);
+          box-shadow: inset 0 3px 1px oklch(1 0 0 / 0.06), 0 20px 40px -24px oklch(0 0 0 / 0.5);
         }
+        .bk-summary::before {
+          content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+          background: radial-gradient(72% 60% at 22.5% 0%, oklch(1 0 0 / 0.12) 0%, oklch(1 0 0 / 0) 100%);
+        }
+
+        /* Icon tiles: same dark tile + top light as process/toolkit icons */
         .bk-chip {
           display: inline-flex; align-items: center; justify-content: center;
-          width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
-          background: oklch(1 0 0 / 0.08); color: var(--brand-yellow);
+          width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+          background-color: var(--control-dark); color: var(--sidebar-text);
+          background-image: radial-gradient(75% 50% at 27.7% 7.9%, oklch(1 0 0 / 0.2) 0%, oklch(1 0 0 / 0) 100%);
+          box-shadow: inset 0 2px 1px oklch(1 0 0 / 0.1);
         }
         .bk-step { display: block; height: 3px; border-radius: 3px; background: oklch(1 0 0 / 0.15); transition: background-color 300ms ease; }
         .bk-step.is-on { background: var(--brand-yellow); }
-        .bk-main { padding: clamp(20px, 3vw, 36px); min-width: 0; }
+
+        /* Light panel: white inner card on the gray surface */
+        .bk-main {
+          padding: clamp(20px, 3vw, 36px); min-width: 0;
+          border-radius: clamp(22px, 4.4vw, 48px);
+          background: var(--background);
+          box-shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 12px 32px -20px oklch(0 0 0 / 0.18);
+        }
         .bk-pick { display: grid; gap: 28px; grid-template-columns: 1fr; }
-        @media (min-width: 1180px) { .bk-pick { grid-template-columns: minmax(0, 1fr) 220px; } }
+        @media (min-width: 1180px) { .bk-pick { grid-template-columns: minmax(0, 1fr) 240px; } }
         .bk-times { border-top: 1px dashed var(--divider); padding-top: 24px; }
         @media (min-width: 1180px) { .bk-times { border-top: 0; padding-top: 0; border-left: 1px dashed var(--divider); padding-left: 24px; } }
         .bk-slot-list { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
         @media (min-width: 640px) { .bk-slot-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-        @media (min-width: 1180px) { .bk-slot-list { grid-template-columns: 1fr; max-height: 340px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; } }
+        @media (min-width: 1180px) { .bk-slot-list { grid-template-columns: 1fr; max-height: 360px; overflow-y: auto; padding: 2px 4px 2px 2px; scrollbar-width: thin; } }
+
+        /* Month arrows: site dark button finish */
         .bk-nav {
           display: inline-flex; align-items: center; justify-content: center;
-          width: 36px; height: 36px; border-radius: 9999px;
-          background: var(--surface-outer); color: var(--text-primary);
-          transition: background-color 200ms ease, opacity 200ms ease;
+          width: 36px; height: 36px; border-radius: 10px;
+          background-color: var(--control-dark); color: var(--background);
+          background-image: var(--btn-shine);
+          box-shadow: inset 0 3px 1px oklch(1 0 0 / 0.1), 0 6px 14px -8px oklch(0 0 0 / 0.45);
+          transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, opacity 200ms ease;
         }
-        .bk-nav:not(:disabled):hover { background: var(--divider); }
-        .bk-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+        .bk-nav:not(:disabled):hover { transform: translateY(-1px); box-shadow: inset 0 3px 1px oklch(1 0 0 / 0.1), 0 10px 20px -10px oklch(0 0 0 / 0.55); }
+        .bk-nav:not(:disabled):active { transform: translateY(1px) scale(0.96); }
+        .bk-nav:disabled { opacity: 0.3; cursor: not-allowed; box-shadow: none; }
+
         .bk-day {
           position: relative; aspect-ratio: 1 / 1; max-height: 52px; width: 100%;
           display: flex; align-items: center; justify-content: center;
-          border-radius: 9999px; font-size: 15px; font-weight: 500;
+          border-radius: 14px; font-size: 15px; font-weight: 500;
           color: var(--text-muted);
-          transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+          transition: background-color 220ms ease, color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
         }
         .bk-day:disabled { cursor: default; }
         .bk-day.is-open { color: var(--text-primary); background: var(--surface-outer); }
-        .bk-day.is-open:hover { background: var(--divider); transform: scale(1.04); }
+        .bk-day.is-open:hover { background: var(--divider); transform: translateY(-1px); }
         .bk-day.is-today::after {
           content: ""; position: absolute; bottom: 6px; left: 50%; width: 4px; height: 4px;
-          margin-left: -2px; border-radius: 9999px; background: currentColor; opacity: 0.6;
+          margin-left: -2px; border-radius: 9999px; background: var(--brand-yellow);
         }
         .bk-day.is-active, .bk-day.is-active:hover {
-          background: var(--text-primary); color: var(--background); transform: none;
-          box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand-yellow) 70%, transparent);
+          background-color: var(--control-dark); color: var(--background); transform: none;
+          background-image: var(--btn-shine);
+          box-shadow: inset 0 3px 1px oklch(1 0 0 / 0.1), 0 8px 18px -10px oklch(0 0 0 / 0.55);
         }
+
         .bk-slot {
-          flex: 1; height: 44px; border-radius: 12px;
-          background: var(--background); color: var(--text-primary);
-          border: 1px solid var(--divider);
+          flex: 1; height: 44px; border-radius: 14px;
+          background: var(--surface-inner); color: var(--text-primary);
+          box-shadow: inset 0 0 0 1px var(--divider);
           font-size: 14px; font-weight: 500; letter-spacing: -0.28px;
-          transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+          transition: background-color 220ms ease, color 220ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .bk-slot:hover { border-color: var(--text-primary); }
-        .bk-slot.is-active { background: var(--control-dark); color: var(--background); border-color: var(--control-dark); }
-        .bk-next {
-          flex: 1; height: 44px; border-radius: 12px;
-          display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-          background: var(--brand-yellow); color: var(--yellow-ink);
-          font-size: 14px; font-weight: 500;
-          animation: bk-in 220ms ease both;
+        .bk-slot:hover { background: var(--background); box-shadow: inset 0 0 0 1px var(--text-primary); }
+        .bk-slot:active { transform: scale(0.97); }
+        .bk-slot.is-active {
+          background-color: var(--control-dark); color: var(--background);
+          background-image: var(--btn-shine);
+          box-shadow: inset 0 3px 1px oklch(1 0 0 / 0.1), 0 6px 14px -8px oklch(0 0 0 / 0.45);
         }
+        .bk-next.bk-next { flex: 1; width: auto; padding: 0 12px; animation: bk-in 220ms ease both; }
+
         .bk-back {
           display: inline-flex; align-items: center; gap: 6px;
-          font-size: 14px; color: var(--text-secondary);
-          transition: color 200ms ease;
+          height: 36px; padding: 0 14px; border-radius: 10px;
+          font-size: 14px; color: var(--text-primary);
+          background: var(--surface-outer);
+          transition: background-color 200ms ease;
         }
-        .bk-back:hover { color: var(--text-primary); }
-        .bk-day:focus-visible, .bk-slot:focus-visible, .bk-nav:focus-visible, .bk-next:focus-visible, .bk-back:focus-visible {
+        .bk-back:hover { background: var(--divider); }
+        .bk-day:focus-visible, .bk-slot:focus-visible, .bk-nav:focus-visible, .bk-back:focus-visible {
           outline: 2px solid var(--control-dark); outline-offset: 2px;
         }
         .bk-input {
           width: 100%; min-height: 48px; padding: 0 16px;
-          border-radius: 12px; background: var(--surface-inner);
-          border: 1px solid var(--divider); color: var(--text-primary);
+          border-radius: 14px; background: var(--surface-outer);
+          border: 1px solid transparent; color: var(--text-primary);
           font-size: 14px; letter-spacing: -0.28px; outline: none;
-          transition: border-color 200ms ease, background-color 200ms ease;
+          transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
         }
         .bk-input::placeholder { color: var(--text-muted); }
-        .bk-input:focus-visible { border-color: var(--control-dark); background: var(--background); }
+        .bk-input:hover { background: var(--surface-inner); border-color: var(--divider); }
+        .bk-input:focus-visible {
+          border-color: var(--control-dark); background: var(--background);
+          box-shadow: 0 0 0 4px oklch(0 0 0 / 0.04);
+        }
         .bk-fade { animation: bk-in 280ms ease both; }
         @keyframes bk-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .bk-fade, .bk-next { animation: none; } }

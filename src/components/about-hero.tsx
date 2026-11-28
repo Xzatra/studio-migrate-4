@@ -40,7 +40,7 @@ function FitWordmark({ text }: { text: string }) {
   );
 }
 
-/* Website & funnel designs from the KDM Growth portfolio (kdmgrowth.com/portfolio). */
+/* A curated set of website & funnel designs from the KDM Growth portfolio (kdmgrowth.com/portfolio). */
 const orbitSlots = [
   "https://framerusercontent.com/images/PReuRYxGuvAkwMGfcl37EAhy0.png",
   "https://framerusercontent.com/images/Fkkc592SzslFKGzp1QmcWWOz4.png",
@@ -52,17 +52,10 @@ const orbitSlots = [
   "https://framerusercontent.com/images/ZziRPFg7ubSAxdIxWvcQJJZCLnM.png",
   "https://framerusercontent.com/images/XC8p4EzL15LL5tsbPykavhmj4Ic.png",
   "https://framerusercontent.com/images/64oMc66JTgjhz2F6ISCuexsdtTI.png",
-  "https://framerusercontent.com/images/0xPeLKTJhq5y7yfTL5hGivIbdB4.jpg",
   "https://framerusercontent.com/images/08yd5GU2S1cWjBqoqHCmpvx54.png",
-  "https://framerusercontent.com/images/AnFy2SNg2KChhwVFLVlXp9VjO3o.jpg",
   "https://framerusercontent.com/images/Df630ZVPm4PIHBdsLb398OnZU4I.png",
-  "https://framerusercontent.com/images/MAkZQ4RbB7KrJw0X9eCRE58Qdkg.png",
-  "https://framerusercontent.com/images/3g4MsQQ6RKDgtFgmwizdWrUn4.jpg",
-  "https://framerusercontent.com/images/aAZxdp8xccvEz9uG6iHXr4epc.jpg",
-  "https://framerusercontent.com/images/UNi3tY3rJmAdv6kBEKljCOQdw0.jpg",
-  "https://framerusercontent.com/images/VmQzFWdUDhnZfXGG2WnOcW2s4.png",
-  "https://framerusercontent.com/images/gFAtoV77FciykLahesoIUX1zO4.jpg",
 ];
+const ORBIT_STEP = 360 / orbitSlots.length;
 
 const heroConfig = {
   heading: "I help businesses turn scattered leads into connected GoHighLevel systems.",
@@ -80,7 +73,7 @@ export function AboutHero() {
             <span
               key={i}
               className="about-orbit-thumb"
-              style={{ "--angle": `${i * 18}deg` } as React.CSSProperties}
+              style={{ "--angle": `${i * ORBIT_STEP}deg` } as React.CSSProperties}
             >
               <img src={`${src}?scale-down-to=512`} alt="" loading="lazy" decoding="async" />
             </span>
@@ -111,32 +104,31 @@ export function AboutHero() {
         @keyframes about-orbit-rotate { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg); } }
         .about-orbit-thumb {
           position: absolute; left: calc(50% + 50% * sin(var(--angle))); top: calc(50% - 50% * cos(var(--angle)));
-          width: 12%; aspect-ratio: 3 / 4; transform: translate(-50%, -50%) rotate(var(--angle));
-          border-radius: 14px; overflow: hidden; background: #f4f4f5;
+          width: 15%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%) rotate(var(--angle));
+          border-radius: 18px; overflow: hidden; background: #f4f4f5;
           border: 1px solid #e4e4e7;
-          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
         }
         .about-orbit-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
         .about-orbit-center {
           position: absolute; left: 50%; top: 51%; transform: translate(-50%, -50%);
-          width: min(420px, 44%); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+          width: min(560px, 54%); display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
         }
-        .about-hero-heading { margin: 0; font-family: ${SATOSHI}; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.48px; color: #09090b; }
-        .about-hero-desc { margin: 0; max-width: 300px; font-family: ${SATOSHI}; font-size: 14px; line-height: 20px; color: #52525b; }
+        .about-hero-heading { margin: 0; font-family: ${SATOSHI}; font-size: clamp(26px, 3.4cqw, 40px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #09090b; text-wrap: balance; }
+        .about-hero-desc { margin: 0; max-width: 420px; font-family: ${SATOSHI}; font-size: clamp(16px, 1.6cqw, 19px); line-height: 1.5; color: #52525b; text-wrap: pretty; }
         .about-wordmark { margin-top: -3cqw; width: 100%; text-align: center; line-height: 0.82; overflow: hidden; }
         .about-wordmark span {
           display: inline-block; font-family: ${SATOSHI}; font-weight: 500; font-size: 15.5cqw; letter-spacing: -0.055em;
           line-height: 0.82; padding-bottom: 0.04em; color: var(--color-text-primary); white-space: nowrap;
         }
-        @media (max-width: 1199px) { .about-hero-heading { font-size: 20px; } }
         @media (max-width: 809px) {
           .about-hero { padding: 16px 12px 16px; }
           .about-orbit-stage { aspect-ratio: 1 / 1.15; }
-          .about-orbit-ring { width: 88%; top: 12%; }
-          .about-orbit-thumb { width: 14%; border-radius: 8px; }
-          .about-orbit-center { width: 62%; top: 50%; gap: 10px; }
-          .about-hero-heading { font-size: 17px; }
-          .about-hero-desc { font-size: 13px; line-height: 18px; }
+          .about-orbit-ring { width: 86%; top: 12%; }
+          .about-orbit-thumb { width: 17%; border-radius: 10px; }
+          .about-orbit-center { width: 64%; top: 50%; gap: 10px; }
+          .about-hero-heading { font-size: clamp(18px, 5cqw, 24px); }
+          .about-hero-desc { font-size: 14px; line-height: 20px; }
           .about-wordmark { margin-top: 4px; }
         }
         @media (prefers-reduced-motion: reduce) { .about-orbit-ring { animation: none; } }

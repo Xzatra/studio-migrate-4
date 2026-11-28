@@ -104,9 +104,8 @@ export function CentralHero() {
           with the content width (cqw), and the logo tile is sized in em, so the
           composition looks identical on mobile, tablet and desktop. */}
       <h1
-        className="font-medium text-neutral-950 mx-auto"
+        className="font-medium text-neutral-950 mx-auto text-[clamp(22px,7.6cqw,40px)] sm:text-[clamp(18px,5.8cqw,64px)]"
         style={{
-          fontSize: "clamp(18px, 5.8cqw, 64px)",
           lineHeight: 1.1,
           letterSpacing: "-0.052em",
         }}

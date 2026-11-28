@@ -18,12 +18,14 @@ export function HlsVideoPlayer({
   poster,
   captionsSrc,
   className,
+  autoPlay,
 }: {
   src: string;
   isHls?: boolean | undefined;
   poster?: string | undefined;
   captionsSrc?: string | undefined;
   className?: string | undefined;
+  autoPlay?: boolean | undefined;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [error, setError] = useState<string | null>(null);
@@ -32,15 +34,21 @@ export function HlsVideoPlayer({
     const video = videoRef.current;
     if (!video) return;
 
+    const tryPlay = () => {
+      if (autoPlay) video.play().catch(() => {});
+    };
+
     if (!isHls || !src) {
       // Direct MP4.
       video.src = src;
+      tryPlay();
       return;
     }
 
     // Native HLS (Safari/iOS) — just set the source.
     if (video.canPlayType("application/vnd.apple.mpegurl")) {
       video.src = src;
+      tryPlay();
       return;
     }
 
@@ -56,7 +64,9 @@ export function HlsVideoPlayer({
           return;
         }
         hls = new HlsCtor({ enableWorker: true });
+        hls.loadSource(src);
         hls.attachMedia(videoRef.current);
+        hls.on(HlsCtor.Events.MANIFEST_PARSED, tryPlay);
         hls.on(HlsCtor.Events.ERROR, (_event, data) => {
           if (data.fatal) {
             setError("This video could not be loaded. Please try again.");
@@ -71,7 +81,7 @@ export function HlsVideoPlayer({
       disposed = true;
       hls?.destroy();
     };
-  }, [src, isHls]);
+  }, [src, isHls, autoPlay]);
 
   return (
     <>

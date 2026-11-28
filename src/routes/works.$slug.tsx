@@ -399,9 +399,9 @@ function WorksProjectPage() {
         .work-live-btn { margin-top: 20px; }
         .work-ba { display: flex; flex-direction: column; gap: 20px; }
         .work-ba-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .work-ba-card { margin: 0; background: var(--surface-outer); border-radius: 40px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-        .work-ba-label { padding: 6px 12px 0; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.28px; color: var(--text-secondary); text-transform: uppercase; }
-        .work-ba-frame { height: 520px; overflow-y: auto; border-radius: 28px; background: var(--surface-inner); scrollbar-width: thin; }
+        .work-ba-card { margin: 0; background: var(--surface-outer); border-radius: 40px; padding: 12px; display: flex; flex-direction: column; }
+        .work-ba-frame { height: 520px; overflow-y: auto; border-radius: 28px; background: var(--surface-inner); scrollbar-width: none; -ms-overflow-style: none; }
+        .work-ba-frame::-webkit-scrollbar { display: none; }
         .work-ba-frame img { display: block; width: 100%; height: auto; }
         @media (max-width: 809px) {
           .work-ba-grid { grid-template-columns: 1fr; }
@@ -596,9 +596,6 @@ function ProjectDetail({ project }: ProjectDetailProps) {
                 <div className="work-ba-grid">
                   {(["before", "after"] as const).map((key) => (
                     <figure className="work-ba-card" key={key}>
-                      <figcaption className="work-ba-label">
-                        {key === "before" ? "Before" : "After"}
-                      </figcaption>
                       <AutoScrollFrame
                         src={project.beforeAfter![key]}
                         alt={`${project.name} website ${key} the redesign`}

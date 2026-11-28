@@ -237,11 +237,11 @@ export function ContactFooter({
         }
         .cf-form-flush { margin-top: 0; }
 
-        /* Two-column field grid (stacks on mobile) */
+        /* One field per row */
         .cf-grid {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 16px;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 20px;
         }
 
         /* Visible field labels */

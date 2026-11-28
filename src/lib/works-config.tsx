@@ -60,16 +60,20 @@ export const worksCategories: { label: "All" | WorkCategory; icon: string }[] = 
 ];
 
 // Shared supporting images (reused across detail pages).
-const SUPPORT_HALF = "https://framerusercontent.com/images/WxKTgKfcnediuf8YNEHRuBuFY.png";
-const SUPPORT_FULL = "https://framerusercontent.com/images/BRDOxqN8qK0pxwtQYv0o2emPDoc.png";
-const SUPPORT_SQUARE = "https://framerusercontent.com/images/qNBOdqYBak7ceVHLGpSbzz3mAU.png";
+const SUPPORT_HALF =
+  "https://framerusercontent.com/images/WxKTgKfcnediuf8YNEHRuBuFY.png?scale-down-to=1600";
+const SUPPORT_FULL =
+  "https://framerusercontent.com/images/BRDOxqN8qK0pxwtQYv0o2emPDoc.png?scale-down-to=1600";
+const SUPPORT_SQUARE =
+  "https://framerusercontent.com/images/qNBOdqYBak7ceVHLGpSbzz3mAU.png?scale-down-to=1600";
 
 export const worksProjects: WorkProject[] = [
   {
     slug: "mfa-underwriting",
     name: "MFA Underwriting",
     subtitle: "GoHighLevel migration",
-    image: "https://framerusercontent.com/images/gndTsdzIVdEAfbNrUWjADjDXuuk.jpg",
+    image:
+      "https://framerusercontent.com/images/gndTsdzIVdEAfbNrUWjADjDXuuk.jpg?scale-down-to=1600",
     alt: "MFA Underwriting website migrated into a connected GoHighLevel system",
     category: "CRM & Automation",
     description:
@@ -130,7 +134,7 @@ export const worksProjects: WorkProject[] = [
     slug: "lakeshore-rv-park",
     name: "Lakeshore RV Park",
     subtitle: "Website, funnels and acquisition",
-    image: "https://framerusercontent.com/images/MnSNCnBiB0TrnLj3V0MNXzRq2s.jpg",
+    image: "https://framerusercontent.com/images/MnSNCnBiB0TrnLj3V0MNXzRq2s.jpg?scale-down-to=1600",
     alt: "Lakeshore RV Park mobile website, funnels and local search campaign",
     category: "Funnels & Websites",
     description:
@@ -189,7 +193,7 @@ export const worksProjects: WorkProject[] = [
     slug: "in-home-trainer",
     name: "In Home Trainer",
     subtitle: "Ads, funnels and AI follow-up",
-    image: "https://framerusercontent.com/images/f0dzufQ0gHJHWvW20YPPRnzln4.jpg",
+    image: "https://framerusercontent.com/images/f0dzufQ0gHJHWvW20YPPRnzln4.jpg?scale-down-to=1600",
     alt: "In Home Trainer Meta Ads, qualification funnel and AI agent for lead follow-up",
     category: "Ads & Lead Gen",
     description:

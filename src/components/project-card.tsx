@@ -39,7 +39,13 @@ export function ProjectCard({ project, revealDelay, className }: ProjectCardProp
       aria-label={`${project.name}, view project`}
     >
       <div className="pc-card-media">
-        <img src={project.image} alt={project.alt} loading="lazy" className="pc-card-img" />
+        <img
+          src={project.image}
+          alt={project.alt}
+          loading="lazy"
+          decoding="async"
+          className="pc-card-img"
+        />
       </div>
       <div className="pc-card-badge">
         <span className="pc-card-name">{project.name}</span>

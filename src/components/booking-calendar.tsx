@@ -158,6 +158,7 @@ export function BookingCalendar() {
             width={48}
             height={48}
             loading="lazy"
+            decoding="async"
             className="h-12 w-12 rounded-full object-cover ring-2 ring-[var(--brand-yellow)]"
           />
           <div className="min-w-0">
@@ -502,10 +503,7 @@ export function BookingCalendar() {
         .bk-day:disabled { cursor: default; }
         .bk-day.is-open { color: var(--text-primary); background: var(--surface-outer); }
         .bk-day.is-open:hover { background: var(--divider); transform: translateY(-1px); }
-        .bk-day.is-today::after {
-          content: ""; position: absolute; bottom: 6px; left: 50%; width: 4px; height: 4px;
-          margin-left: -2px; border-radius: 9999px; background: var(--brand-yellow);
-        }
+        .bk-day.is-today:not(.is-active) { box-shadow: inset 0 0 0 1px var(--divider); font-weight: 600; }
         .bk-day.is-active, .bk-day.is-active:hover {
           background-color: var(--control-dark); color: var(--background); transform: none;
           background-image: var(--btn-shine);

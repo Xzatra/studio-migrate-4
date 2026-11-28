@@ -167,7 +167,12 @@ function ArticleDetail({ article, related }: ArticleDetailProps) {
 
           {/* Cover image */}
           <div className="ba-cover">
-            <img src={article.image} alt={`${article.title} cover image`} loading="eager" />
+            <img
+              src={article.image}
+              alt={`${article.title} cover image`}
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
 
           {/* Heading group (centred 624px) */}
@@ -279,7 +284,12 @@ function ArticleDetail({ article, related }: ArticleDetailProps) {
                 aria-label={r.title}
               >
                 <span className="ba-card-thumb">
-                  <img src={r.image} alt={`${r.title} cover image`} loading="lazy" />
+                  <img
+                    src={r.image}
+                    alt={`${r.title} cover image`}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </span>
                 <span className="ba-card-text">
                   <span className="ba-card-title">{r.title}</span>

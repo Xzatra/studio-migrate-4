@@ -503,7 +503,7 @@ function AutoScrollFrame({ src, alt }: { src: string; alt: string }) {
       onWheel={stop}
       onTouchStart={stop}
     >
-      <img src={src} alt={alt} loading="lazy" />
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
     </div>
   );
 }
@@ -523,7 +523,7 @@ function ProjectDetail({ project }: ProjectDetailProps) {
 
           {/* 1. Hero image */}
           <div className="work-detail-hero">
-            <img src={project.image} alt={project.alt} loading="eager" />
+            <img src={project.image} alt={project.alt} loading="eager" fetchPriority="high" />
           </div>
 
           {/* 2. Project title */}
@@ -620,7 +620,7 @@ function ProjectDetail({ project }: ProjectDetailProps) {
                 <div className="work-ads-grid">
                   {project.adsResults.map((img) => (
                     <div className="work-ads-card" key={img.src}>
-                      <img src={img.src} alt={img.alt} loading="lazy" />
+                      <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
                     </div>
                   ))}
                 </div>
@@ -635,7 +635,13 @@ function ProjectDetail({ project }: ProjectDetailProps) {
                   ))}
                 </blockquote>
                 <figcaption className="work-quote-foot">
-                  <img src={project.testimonial.avatar} alt="" className="work-quote-avatar" />
+                  <img
+                    src={project.testimonial.avatar}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="work-quote-avatar"
+                  />
                   <span className="work-quote-name">{project.testimonial.name}</span>
                   <span className="work-quote-stars" aria-label="5 out of 5 stars">
                     {[0, 1, 2, 3, 4].map((i) => (

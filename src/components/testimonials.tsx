@@ -171,7 +171,13 @@ function VideoTile({
             onClick={onPlay}
             aria-label={`Play ${item.authorName}'s video testimonial`}
           >
-            <img src={item.poster} alt="" loading="lazy" className="vt-poster-img" />
+            <img
+              src={item.poster}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="vt-poster-img"
+            />
             <span className="vt-play" aria-hidden="true">
               <Play className="vt-play-icon" strokeWidth={1.5} />
             </span>

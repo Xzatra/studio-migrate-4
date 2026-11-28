@@ -100,6 +100,7 @@ export function BlogPreview() {
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
+                  decoding="async"
                   className="bp-thumb-img"
                 />
               </span>

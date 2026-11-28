@@ -117,9 +117,12 @@ export function ProfileSidebar() {
           {assets.bannerCover ? (
             <img
               src={assets.bannerCover}
-              alt="Khuram Shahzad cover"
+              alt=""
+              aria-hidden="true"
               className="w-full h-full object-cover select-none"
               loading="eager"
+              decoding="async"
+              fetchPriority="high"
             />
           ) : (
             <div className="w-full h-full sidebar-cover" aria-hidden="true" />
@@ -152,6 +155,9 @@ export function ProfileSidebar() {
                 <img
                   src={assets.avatar}
                   alt={assets.portraitAlt}
+                  width={76}
+                  height={76}
+                  decoding="async"
                   className="w-full h-full object-cover"
                   style={{ objectPosition: "50% 25%" }}
                 />

@@ -10,8 +10,7 @@ import { Check, ArrowUpRight } from "lucide-react";
 const SATOSHI = '"Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
 const philosophyAboutConfig = {
-  image:
-    "https://framerusercontent.com/images/nAvnJCSVsBuAhYXIcZ74X4IUml0.png?width=3346&height=2266",
+  image: "https://framerusercontent.com/images/nAvnJCSVsBuAhYXIcZ74X4IUml0.png?scale-down-to=2048",
   label: "My Approach",
   heading: "Start with the customer journey.",
   paragraphs: [
@@ -34,6 +33,7 @@ export function AboutPhilosophy() {
           src={philosophyAboutConfig.image}
           alt="Dark studio backdrop used as the approach panel cover"
           loading="lazy"
+          decoding="async"
           className="about-philosophy-bg"
         />
         <div aria-hidden="true" className="about-philosophy-overlay" />

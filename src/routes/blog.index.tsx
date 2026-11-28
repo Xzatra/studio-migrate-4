@@ -75,6 +75,7 @@ function BlogPage() {
                           src={article.image}
                           alt={`${article.title} cover image`}
                           loading="lazy"
+                          decoding="async"
                           className="blp-thumb-img"
                         />
                       </span>

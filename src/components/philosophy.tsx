@@ -66,6 +66,7 @@ export function Philosophy() {
           src={philosophyConfig.image}
           alt={philosophyConfig.imageAlt}
           loading="lazy"
+          decoding="async"
           className="philosophy-bg"
         />
         {/* Full-panel black overlay at 20% opacity */}

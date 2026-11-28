@@ -99,6 +99,7 @@ function LogoItem({ src, name, ariaHidden }: { src: string; name: string; ariaHi
         alt={ariaHidden ? "" : name}
         className="block h-[26px] sm:h-[34px] lg:h-[40px] w-auto max-w-none object-contain pointer-events-none grayscale opacity-80"
         loading="lazy"
+        decoding="async"
         draggable={false}
       />
     </span>

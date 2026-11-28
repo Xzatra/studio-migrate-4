@@ -60,6 +60,7 @@ export function TopStatusBar() {
               alt={badge.name}
               className={`${heightClass} w-auto max-w-none object-contain shrink-0 transition-transform duration-200 hover:scale-105`}
               loading="lazy"
+              decoding="async"
             />
           );
 

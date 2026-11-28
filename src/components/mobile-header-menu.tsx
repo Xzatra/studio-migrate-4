@@ -128,6 +128,8 @@ export function MobileHeaderAndMenu() {
         <img
           src={assets.avatar}
           alt={assets.portraitAlt}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover"
           style={{ objectPosition: "50% 25%" }}
         />

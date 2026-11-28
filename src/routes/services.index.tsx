@@ -69,7 +69,7 @@ function ServicesPage() {
                   padding: "clamp(40px, 6vw, 64px) clamp(16px, 3vw, 24px) clamp(48px, 8vw, 80px)",
                 }}
               >
-                <div className="flex flex-col gap-4 max-w-[640px] animate-section-rise">
+                <div className="flex flex-col items-center text-center gap-4 max-w-[640px] mx-auto animate-section-rise">
                   <h1
                     id="services-page-heading"
                     className="svc-title min-w-0"

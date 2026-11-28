@@ -115,6 +115,8 @@ export function LegalPage({ config }: { config: LegalPageConfig }) {
         .legal-hero-reveal {
           display: flex;
           flex-direction: column;
+          align-items: center;
+          text-align: center;
           gap: 16px;
           opacity: 1;
           transform: none;

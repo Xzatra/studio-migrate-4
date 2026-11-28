@@ -79,7 +79,7 @@ function BookPage() {
               <div className="mx-auto w-full" style={{ maxWidth: "1000px" }}>
                 {/* Label */}
                 <span
-                  className="inline-flex items-center text-white"
+                  className="flex w-fit mx-auto items-center text-white"
                   style={{
                     height: "36px",
                     padding: "8px 14px",
@@ -98,7 +98,7 @@ function BookPage() {
                 {/* Heading */}
                 <h1
                   id="book-heading"
-                  className="mt-3 mb-0"
+                  className="mt-3 mb-0 mx-auto text-center"
                   style={{
                     fontFamily: "Satoshi, sans-serif",
                     fontSize: "clamp(32px, 5vw, 48px)",
@@ -114,7 +114,7 @@ function BookPage() {
 
                 {/* Supporting copy */}
                 <p
-                  className="mt-6 mb-0"
+                  className="mt-6 mb-0 mx-auto text-center"
                   style={{
                     fontFamily: "Satoshi, sans-serif",
                     fontSize: "16px",

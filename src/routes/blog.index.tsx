@@ -121,7 +121,7 @@ function BlogPage() {
           font-weight: 500;
           letter-spacing: -3.2px;
           color: #09090b;
-          text-align: left;
+          text-align: center;
         }
 
         /* Grid — two equal columns, 16px gap, 48px below heading */

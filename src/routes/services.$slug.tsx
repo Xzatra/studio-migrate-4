@@ -125,7 +125,7 @@ function ServiceDetailPage() {
         .svc-detail-label {
           display: inline-flex;
           align-items: center;
-          align-self: flex-start;
+          align-self: center;
           height: 36px;
           padding: 8px 14px;
           border-radius: 50px;
@@ -147,17 +147,21 @@ function ServiceDetailPage() {
           font-weight: 500;
           letter-spacing: -3.2px;
           color: #09090b;
+          text-align: center;
+          text-wrap: balance;
         }
 
         /* Tagline */
         .svc-detail-tagline {
-          margin: 0;
+          margin: -32px auto 0;
+          max-width: 640px;
           font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           font-size: 18px;
           line-height: 23.4px;
           font-weight: 400;
           letter-spacing: -0.36px;
           color: #52525b;
+          text-align: center;
         }
 
         /* Body */

@@ -136,7 +136,8 @@ function WorksPage() {
           font-weight: 500;
           letter-spacing: -3.2px;
           color: #09090b;
-          text-align: left;
+          text-align: center;
+          align-items: center;
         }
         .works-line { display: block; }
 
@@ -144,6 +145,7 @@ function WorksPage() {
         .works-cats {
           display: flex;
           flex-wrap: wrap;
+          justify-content: center;
           gap: 8px;
           margin-top: 48px;
         }

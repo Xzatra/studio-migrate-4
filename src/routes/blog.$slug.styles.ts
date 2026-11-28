@@ -66,7 +66,7 @@ export const blogArticleStyles = `
     margin-inline: auto;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     box-sizing: border-box;
   }
   .ba-meta {
@@ -97,7 +97,7 @@ export const blogArticleStyles = `
     font-weight: 500;
     letter-spacing: -2.4px;
     color: #09090b;
-    text-align: left;
+    text-align: center;
   }
 
   /* ── Article body (max-width 624px, centred) ── */

@@ -151,6 +151,7 @@ function WorksProjectPage() {
           font-weight: 500;
           letter-spacing: -3.2px;
           color: #09090b;
+          text-align: center;
         }
 
         /* Body — first row two equal columns, 40px gap */

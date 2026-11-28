@@ -173,7 +173,8 @@ function AcademyPage() {
 
         /* ── Hero ── */
         .academy-hero { padding: 80px 24px 0; }
-        .academy-hero .academy-inner { display: flex; flex-direction: column; align-items: flex-start; }
+        .academy-hero .academy-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .academy-hero-h1 { text-wrap: balance; }
         .academy-hero-h1 { margin: 12px 0 0; max-width: 720px; font-family: ${SATOSHI}; font-size: clamp(32px, 4.2vw, 48px); line-height: clamp(34.67px, 4.6vw, 52px); font-weight: 500; letter-spacing: -0.05em; color: #09090b; }
         .academy-hero-sub { margin: 24px 0 0; max-width: 620px; font-family: ${SATOSHI}; font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: -0.32px; color: #52525b; }
 

@@ -115,7 +115,7 @@ export function FeaturedProjects() {
       <style>{`
         .fp-section {
           width: 100%;
-          padding: 80px 24px;
+          padding: clamp(64px, 9vw, 128px) 24px;
           background: #ffffff;
           box-sizing: border-box;
         }
@@ -249,7 +249,7 @@ export function FeaturedProjects() {
         /* ── Mobile (<810px) ── */
         @media (max-width: 809px) {
           .fp-section {
-            padding: 48px 16px;
+            padding: 64px 16px;
           }
           .fp-heading {
             font-size: 32px;

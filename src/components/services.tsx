@@ -12,7 +12,7 @@ export function Services() {
     <section
       id="services"
       className="w-full border-t border-[var(--color-divider)] bg-white px-4 sm:px-6"
-      style={{ paddingTop: "clamp(48px, 8vw, 80px)", paddingBottom: "clamp(48px, 8vw, 80px)" }}
+      style={{ paddingTop: "clamp(64px, 9vw, 128px)", paddingBottom: "clamp(64px, 9vw, 128px)" }}
       aria-labelledby="services-heading"
     >
       <div

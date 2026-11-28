@@ -123,7 +123,7 @@ export function Process() {
     <section
       id="process"
       className="w-full border-t border-[var(--color-divider)] bg-white process-section px-4 sm:px-6"
-      style={{ paddingTop: "clamp(48px, 6vw, 80px)", paddingBottom: "clamp(48px, 6vw, 80px)" }}
+      style={{ paddingTop: "clamp(64px, 9vw, 128px)", paddingBottom: "clamp(64px, 9vw, 128px)" }}
       aria-labelledby="process-heading"
     >
       <div

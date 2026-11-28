@@ -1234,3 +1234,11 @@
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
+
+/* Mobile: every paragraph is 12px site-wide (overrides inline sizes) */
+@media (max-width: 639px) {
+  p {
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+  }
+}

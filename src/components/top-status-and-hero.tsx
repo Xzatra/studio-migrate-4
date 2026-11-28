@@ -129,7 +129,7 @@ export function CentralHero() {
               }}
             />
             {/* Logo sits above the overlay so its white stays clean, 28px for legible geometry */}
-            <KSLogo variant="white" className="relative z-10 w-5 h-5 sm:w-7 sm:h-7" />
+            <KSLogo variant="white" className="relative z-10 w-4 h-4 sm:w-[22px] sm:h-[22px]" />
           </span>
           <span>{person.heroHeadingLine2}</span>
         </span>

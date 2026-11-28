@@ -79,7 +79,7 @@ function BookPage() {
               <div className="mx-auto w-full" style={{ maxWidth: "1000px" }}>
                 {/* Label */}
                 <span
-                  className="flex w-fit mx-auto items-center text-white"
+                  className="book-label-pill flex w-fit mx-auto items-center text-white"
                   style={{
                     height: "36px",
                     padding: "8px 14px",

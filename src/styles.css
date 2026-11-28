@@ -1242,3 +1242,22 @@
     line-height: 1.6 !important;
   }
 }
+
+/* Mobile: compact section label pills site-wide */
+@media (max-width: 639px) {
+  .section-label,
+  .fp-pill,
+  .philosophy-label,
+  .ct-pill,
+  .svc-detail-label,
+  .svc-related-label,
+  .work-related-label,
+  .ba-related-label,
+  .book-label-pill {
+    height: 26px !important;
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+    line-height: 16px !important;
+    letter-spacing: -0.2px !important;
+  }
+}

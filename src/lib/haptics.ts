@@ -1,8 +1,8 @@
 /*
  * Subtle "haptic" feedback: a soft two-layer click on press (short tonal tick
  * + tiny noise transient), a lighter tick on release, and a 10ms vibration on
- * devices that support it (Android). Covers buttons, CTAs, nav links, social
- * icons and cards. Skipped when the user prefers reduced motion.
+ * devices that support it (Android). Main CTA buttons only.
+ * Skipped when the user prefers reduced motion.
  * Call installHaptics() once from a useEffect.
  */
 let ctx: AudioContext | null = null;
@@ -72,9 +72,10 @@ function release() {
   }
 }
 
-const PRIMARY =
-  ".btn-yellow, .btn-dark, .hero-cta-shine, .cf-submit, .ba-cta, [data-haptic='strong']";
-const SELECTOR = `button, [role='button'], a[href], .rlb-btn, .bp-roll-btn, .academy-cta-primary, .svc-detail-cta, .work-detail-cta, .svc-card, [data-haptic], ${PRIMARY}`;
+/* Sound only on the main call-to-action buttons — not on nav links, cards,
+   icons or other clickable elements. Booking (yellow) gets the stronger tone. */
+const STRONG = ".btn-yellow, .hero-cta-shine, [data-haptic='strong']";
+const SELECTOR = `.btn-dark, .cf-submit, .ba-cta, .rlb-btn, .bp-roll-btn, .academy-cta-primary, .academy-cta-secondary, .svc-detail-cta, .work-detail-cta, [data-haptic], ${STRONG}`;
 
 export function installHaptics() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -85,7 +86,7 @@ export function installHaptics() {
     const el = (e.target as Element | null)?.closest(SELECTOR);
     if (!el || el.closest("[data-no-haptic]") || el.hasAttribute("disabled")) return;
     pressed = el;
-    press(Boolean(el.closest(PRIMARY)));
+    press(Boolean(el.closest(STRONG)));
     if ("vibrate" in navigator) navigator.vibrate?.(10);
   };
   const onUp = () => {

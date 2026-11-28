@@ -129,47 +129,22 @@ function BookPage() {
                   slowing you down. We’ll use the call to identify a practical next step.
                 </p>
 
-                {/* Calendar embed card */}
-                <div
-                  className="mt-12 flex flex-col"
-                  style={{
-                    background: "#F4F4F5",
-                    borderRadius: "56px",
-                    padding: "32px",
-                  }}
-                >
-                  {/* "Choose a time" heading */}
-                  <h2
-                    className="mb-0"
-                    style={{
-                      fontFamily: "Satoshi, sans-serif",
-                      fontSize: "24px",
-                      lineHeight: "28px",
-                      fontWeight: 500,
-                      letterSpacing: "-0.72px",
-                      color: "#09090B",
-                    }}
-                  >
-                    Choose a time
-                  </h2>
-
-                  {/* Live booking calendar (Discovery Call) */}
-                  <div className="mt-6 w-full">
-                    <BookingCalendar />
-                  </div>
-                  <p className="mt-4 mb-0 px-2 text-[13px] leading-5 text-text-secondary">
-                    Having trouble?{" "}
-                    <a
-                      href={person.externalBookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 underline text-text-primary hover:opacity-70"
-                    >
-                      Open the booking page in a new tab
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  </p>
+                {/* Live booking calendar (Discovery Call) */}
+                <div className="mt-12 w-full">
+                  <BookingCalendar />
                 </div>
+                <p className="mt-4 mb-0 px-2 text-[13px] leading-5 text-text-secondary">
+                  Having trouble?{" "}
+                  <a
+                    href={person.externalBookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 underline text-text-primary hover:opacity-70"
+                  >
+                    Open the booking page in a new tab
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </p>
 
                 {/* Prefer to email? */}
                 <p

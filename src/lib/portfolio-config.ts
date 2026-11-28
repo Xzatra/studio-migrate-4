@@ -53,7 +53,7 @@ export const portfolioConfig = {
   },
   assets: {
     bannerCover:
-      "https://vibe.filesafe.space/1795791264450580097/assets/26d75608-832d-428e-9e7d-8f89c514203c.png", // Dark workflow-network cover with brand-yellow light
+      "https://vibe.filesafe.space/1795791264450580097/assets/7506c42a-6546-48dd-9b68-6ad8e94b9e69.png", // Grainy yellow-to-charcoal mesh gradient (Framer-style cover)
     avatar:
       "https://vibe.filesafe.space/1794496492347241952/attachments/7f2e158c-eda4-42c1-9b94-e2ffcad82fff.png", // Khuram Shahzad portrait
     portraitAlt: "Khuram Shahzad, GoHighLevel specialist",

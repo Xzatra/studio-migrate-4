@@ -55,8 +55,16 @@ function click(vol: number) {
   src.start();
 }
 
-function press(strong: boolean) {
+type Level = "strong" | "normal" | "soft";
+
+function press(level: Level) {
   try {
+    if (level === "soft") {
+      click(0.12);
+      tone(1200, 700, 0.025, 0.04, "sine");
+      return;
+    }
+    const strong = level === "strong";
     click(strong ? 0.35 : 0.22);
     tone(strong ? 520 : 900, strong ? 260 : 480, strong ? 0.07 : 0.045, 0.06, "sine");
   } catch {
@@ -72,10 +80,13 @@ function release() {
   }
 }
 
-/* Sound only on the main call-to-action buttons — not on nav links, cards,
-   icons or other clickable elements. Booking (yellow) gets the stronger tone. */
+/* Sound on the main call-to-action buttons and the site navigation (sidebar +
+   mobile menu) — not on cards, icons or other clickable elements.
+   Booking (yellow) gets the stronger tone; nav links get a lighter tick. */
 const STRONG = ".btn-yellow, .hero-cta-shine, [data-haptic='strong']";
-const SELECTOR = `.btn-dark, .cf-submit, .ba-cta, .rlb-btn, .bp-roll-btn, .academy-cta-primary, .academy-cta-secondary, .svc-detail-cta, .work-detail-cta, [data-haptic], ${STRONG}`;
+const NAV =
+  "nav[aria-label='Main Navigation'] a, nav[aria-label='Mobile navigation'] a, [data-haptic='soft']";
+const SELECTOR = `.btn-dark, .cf-submit, .ba-cta, .rlb-btn, .bp-roll-btn, .academy-cta-primary, .academy-cta-secondary, .svc-detail-cta, .work-detail-cta, [data-haptic], ${STRONG}, ${NAV}`;
 
 export function installHaptics() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -86,8 +97,9 @@ export function installHaptics() {
     const el = (e.target as Element | null)?.closest(SELECTOR);
     if (!el || el.closest("[data-no-haptic]") || el.hasAttribute("disabled")) return;
     pressed = el;
-    press(Boolean(el.closest(STRONG)));
-    if ("vibrate" in navigator) navigator.vibrate?.(10);
+    const level: Level = el.closest(STRONG) ? "strong" : el.matches(NAV) ? "soft" : "normal";
+    press(level);
+    if ("vibrate" in navigator) navigator.vibrate?.(level === "soft" ? 6 : 10);
   };
   const onUp = () => {
     if (pressed) release();

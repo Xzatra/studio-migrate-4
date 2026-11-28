@@ -226,13 +226,13 @@ export function ContactFooter({
           color: #52525b;
         }
 
-        /* Form: 35px gap from subtitle group, 20px vertical rhythm */
+        /* Form: 35px gap from subtitle group, tight 10px rhythm (template) */
         .cf-form {
           width: 100%;
           margin-top: 35px;
           display: flex;
           flex-direction: column;
-          gap: 20px;
+          gap: 10px;
           text-align: left;
         }
         .cf-form-flush { margin-top: 0; }
@@ -241,7 +241,7 @@ export function ContactFooter({
         .cf-grid {
           display: grid;
           grid-template-columns: minmax(0, 1fr);
-          gap: 20px;
+          gap: 10px;
         }
 
         /* Visible field labels */
@@ -408,7 +408,7 @@ export function ContactFooter({
         .cf-submit {
           width: 100%;
           height: 48px;
-          margin-top: 4px;
+          margin-top: 0;
           border: none;
           border-radius: 10px;
           background: #27272a;

@@ -17,9 +17,8 @@ const contactConfig = {
   monogram:
     "https://vibe.filesafe.space/1794496492347241952/assets/b2acf3e0-e1fd-489b-8bdf-79d2455b2f88.png",
   email: contactFormConfig.email,
-  // Phone block hidden for now, no confirmed number. Re-enable by adding
-  // `phone: "..."` and rendering the right-side link in cf-contact-row.
-  phone: "",
+  // KDM Growth LLC's published business phone (kdmgrowth.com footer).
+  phone: "+1 (817) 382-3272",
   footerLinks: {
     groups: [
       {

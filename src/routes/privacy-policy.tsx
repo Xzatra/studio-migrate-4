@@ -32,7 +32,9 @@ export const Route = createFileRoute("/privacy-policy")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://khuramshahzad.com/privacy-policy" },
     ],
+    links: [{ rel: "canonical", href: "https://khuramshahzad.com/privacy-policy" }],
   }),
   component: PrivacyPolicyPage,
 });

@@ -37,7 +37,9 @@ export const Route = createFileRoute("/book")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://khuramshahzad.com/book" },
     ],
+    links: [{ rel: "canonical", href: "https://khuramshahzad.com/book" }],
   }),
   component: BookPage,
 });

@@ -33,6 +33,22 @@ export const Route = createFileRoute("/blog/$slug/")({
           : []),
       ],
       links: [{ rel: "canonical", href: `${SITE_ORIGIN}/blog/${params.slug}` }],
+      scripts: article
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                headline: article.title,
+                description: article.excerpt,
+                image: article.image,
+                url: `${SITE_ORIGIN}/blog/${params.slug}`,
+                author: { "@type": "Person", name: "Khuram Shahzad", url: `${SITE_ORIGIN}/` },
+              }),
+            },
+          ]
+        : [],
     };
   },
   component: BlogArticlePage,

@@ -28,6 +28,7 @@ export const Route = createFileRoute("/works/$slug")({
             ]
           : []),
       ],
+      links: [{ rel: "canonical", href: `https://khuramshahzad.com/works/${params.slug}` }],
     };
   },
   component: WorksProjectPage,

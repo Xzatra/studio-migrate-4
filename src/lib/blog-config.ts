@@ -46,7 +46,7 @@ export const blogArticles: Article[] = [
     category: "GoHighLevel",
     date: "",
     image:
-      "https://framerusercontent.com/images/2KFfldefcWc4Uzmw8KuE96b7WeA.jpg?width=320&height=480",
+      "https://vibe.filesafe.space/1795791264450580097/assets/f2dcba5d-3abb-445c-9827-8ae6629bee9c.png",
     readTime: "5 min read",
     intro:
       "GoHighLevel is a CRM and marketing platform built for service businesses and agencies. At its simplest, it is one place to keep contacts, see where each enquiry is in a pipeline, send messages, and run the follow-up that turns a lead into a booking — instead of stitching those across five separate tools.",
@@ -99,7 +99,7 @@ export const blogArticles: Article[] = [
     category: "CRM Setup",
     date: "",
     image:
-      "https://framerusercontent.com/images/ljxqudRei6WYOg60HV8YsyX0ooI.jpg?width=362&height=480",
+      "https://vibe.filesafe.space/1795791264450580097/assets/a32f1c83-e79d-4714-88d1-eaa0ad7765b3.png",
     readTime: "6 min read",
     intro:
       "A good CRM setup isn't measured by how many features you turned on. It's measured by whether every enquiry has a clear owner and a visible next step. This is the build order I follow so the system stays usable past the first week.",
@@ -152,7 +152,7 @@ export const blogArticles: Article[] = [
     category: "Automation",
     date: "",
     image:
-      "https://framerusercontent.com/images/vpwt8sWbWadWuxwcptOKbil2Y.jpg?width=362&height=480",
+      "https://vibe.filesafe.space/1795791264450580097/assets/9142a26f-a62a-4841-9c4b-84b0bd1ef028.png",
     readTime: "7 min read",
     intro:
       "Follow-up automation fails for predictable reasons: it messages the wrong lead, at the wrong time, or long after the conversation has moved on. The fix isn't more automation — it's a short plan made before you build anything.",
@@ -201,7 +201,8 @@ export const blogArticles: Article[] = [
       "Where AI agents actually help in a CRM — FAQs, qualification, booking guidance — and where a human should take over.",
     category: "AI",
     date: "",
-    image: "https://framerusercontent.com/images/2zvtLFJDbvMcIXfxUj8J51Afc70.jpg",
+    image:
+      "https://vibe.filesafe.space/1795791264450580097/assets/ebe92ad5-d8fd-4aa4-9cf3-50a14ff142ac.png",
     readTime: "6 min read",
     intro:
       "An AI agent in GoHighLevel is useful for the repetitive first stretch of a conversation — answering the same questions, qualifying fit, and guiding a lead toward booking. It is not a replacement for the human who closes. The question isn't what AI can do, but what it should do without breaking trust.",
@@ -250,7 +251,8 @@ export const blogArticles: Article[] = [
       "Funnels and websites do different jobs. A decision example, and how forms, tracking, and CRM connection change the answer.",
     category: "Funnels & Websites",
     date: "",
-    image: "https://framerusercontent.com/images/IAB5X43PAS41gNBdR2nT5SJTXC8.jpg",
+    image:
+      "https://vibe.filesafe.space/1795791264450580097/assets/744d1fc9-1b70-4bf9-a109-afc996059a0f.png",
     readTime: "6 min read",
     intro:
       "A website builds trust over time. A funnel captures a specific intent right now. They are not the same page, and building one when you needed the other is why so much traffic arrives and leaves without a next step.",
@@ -298,7 +300,8 @@ export const blogArticles: Article[] = [
       "Ads only produce leads when the follow-up is connected. Campaign-to-form tracking, attribution, ownership, and why lead quality matters more than cost per lead.",
     category: "Ads & CRM",
     date: "",
-    image: "https://framerusercontent.com/images/nTLCxQbunb2rYMQZEEAoObHq4DU.jpg",
+    image:
+      "https://vibe.filesafe.space/1795791264450580097/assets/994c6f2d-0fc1-4ccb-bd11-a695a2c68be8.png",
     readTime: "7 min read",
     intro:
       "A lead from a paid ad is only as valuable as the follow-up that catches it. If the ad sends traffic to a form that emails someone, you've paid for a lead the system will lose. Connecting the ad to the CRM is what turns spend into booked work.",

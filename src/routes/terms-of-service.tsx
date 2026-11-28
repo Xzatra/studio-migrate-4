@@ -33,7 +33,9 @@ export const Route = createFileRoute("/terms-of-service")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://khuramshahzad.com/terms-of-service" },
     ],
+    links: [{ rel: "canonical", href: "https://khuramshahzad.com/terms-of-service" }],
   }),
   component: TermsOfServicePage,
 });

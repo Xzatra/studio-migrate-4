@@ -31,7 +31,9 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://khuramshahzad.com/" },
     ],
+    links: [{ rel: "canonical", href: "https://khuramshahzad.com/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -39,6 +41,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Khuram Shahzad",
+          url: "https://khuramshahzad.com/",
           jobTitle: "GoHighLevel Specialist & AI Automation Expert",
           description:
             "GoHighLevel CRM setup, follow-up automation, AI agents and funnels for small businesses.",
@@ -57,7 +60,6 @@ export const Route = createFileRoute("/")({
             "https://www.linkedin.com/in/iamkhurams/",
             "https://www.facebook.com/iamkhuramshahzad/",
             "https://www.instagram.com/iamkhurams/",
-            "https://www.youtube.com/@iamkhuramshahzad",
           ],
         }),
       },

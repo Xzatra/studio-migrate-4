@@ -31,18 +31,7 @@ export function Testimonials() {
   const current = items[active] ?? items[0];
 
   const sectionElRef = useRef<HTMLElement>(null);
-  const thumbsRef = useRef<HTMLDivElement>(null);
   const section = useInViewLocal();
-
-  // Scroll the selected thumbnail into view whenever it changes.
-  useEffect(() => {
-    const row = thumbsRef.current;
-    if (!row) return;
-    const btn = row.querySelector<HTMLElement>(`[data-thumb-index="${active}"]`);
-    if (btn) {
-      btn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
-    }
-  }, [active]);
 
   const goPrev = () => setActive((i) => (i - 1 + count) % count);
   const goNext = () => setActive((i) => (i + 1) % count);
@@ -89,17 +78,39 @@ export function Testimonials() {
             ref={section.ref}
             className={`vt-compose vt-reveal${section.inView ? " is-visible" : ""}`}
           >
-            <VideoCard
-              key={current.id}
-              item={current}
-              onPrev={goPrev}
-              onNext={goNext}
-              count={count}
-              active={active}
-              onSelect={setActive}
-              items={items}
-              thumbsRef={thumbsRef}
-            />
+            <VideoCard key={current.id} item={current} onPrev={goPrev} onNext={goNext} />
+
+            {/* Grid of all testimonials — selecting one loads it in the card above */}
+            <div className="vt-grid" role="list" aria-label="All video testimonials">
+              {items.map((it, i) => (
+                <button
+                  key={it.id}
+                  type="button"
+                  role="listitem"
+                  aria-pressed={i === active}
+                  aria-label={`Show ${it.authorName}'s review`}
+                  onClick={() => setActive(i)}
+                  className={`vt-tile${i === active ? " vt-tile-selected" : ""}`}
+                >
+                  <span className="vt-tile-media">
+                    <img
+                      src={it.poster}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      className="vt-tile-img"
+                    />
+                    <span aria-hidden="true" className="vt-thumb-play">
+                      <Play className="vt-play-icon" strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                  </span>
+                  <span className="vt-tile-meta">
+                    <span className="vt-tile-num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="vt-tile-name">{it.authorName}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         ) : null}
       </div>
@@ -179,6 +190,49 @@ export function Testimonials() {
         }
         .vt-play-icon { width: 16px; height: 16px; color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5)); }
 
+        /* ── Testimonial grid ── */
+        .vt-grid {
+          display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 16px; margin-top: 32px;
+        }
+        .vt-tile {
+          display: flex; flex-direction: column; gap: 10px; padding: 8px;
+          border: 0; margin: 0; text-align: left; cursor: pointer;
+          background: #fafafa; border-radius: 20px; min-width: 0;
+          transition: background 200ms ease, box-shadow 200ms ease;
+        }
+        .vt-tile:hover { background: #f4f4f5; }
+        .vt-tile-selected { background: #f4f4f5; box-shadow: inset 0 0 0 1.5px #09090b; }
+        .vt-tile:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #09090b; }
+        .vt-tile-media {
+          position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
+          border-radius: 14px; overflow: hidden; background: #000;
+        }
+        .vt-tile-img {
+          display: block; width: 100%; height: 100%; object-fit: cover;
+          filter: grayscale(1); transition: filter 200ms ease, transform 300ms ease;
+        }
+        .vt-tile:hover .vt-tile-img, .vt-tile-selected .vt-tile-img { filter: grayscale(0); }
+        .vt-tile:hover .vt-tile-img { transform: scale(1.04); }
+        .vt-tile-meta { display: flex; align-items: baseline; gap: 8px; padding: 0 4px 2px; min-width: 0; }
+        .vt-tile-num {
+          font-family: "Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+          font-size: 12px; line-height: 16px; font-weight: 500; color: #a1a1aa;
+          font-variant-numeric: tabular-nums; flex-shrink: 0;
+        }
+        .vt-tile-selected .vt-tile-num { color: #09090b; }
+        .vt-tile-name {
+          font-family: "Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+          font-size: 14px; line-height: 18px; font-weight: 500; color: #09090b;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+        }
+        @media (max-width: 1199px) { .vt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 809px) {
+          .vt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+          .vt-tile { border-radius: 16px; }
+          .vt-tile-media { border-radius: 10px; }
+        }
+
         /* ── Video player ── */
         .vt-video {
           position: relative; width: 100%; aspect-ratio: 16 / 9;
@@ -245,55 +299,13 @@ function VideoCard({
   item,
   onPrev,
   onNext,
-  count,
-  active,
-  onSelect,
-  items,
-  thumbsRef,
 }: {
   item: Testimonial;
   onPrev: () => void;
   onNext: () => void;
-  count: number;
-  active: number;
-  onSelect: (i: number) => void;
-  items: Testimonial[];
-  thumbsRef: React.RefObject<HTMLDivElement | null>;
 }) {
   return (
     <div className="vt-card">
-      {/* Scrollable thumbnail navigation — all 10 items */}
-      <div ref={thumbsRef} className="vt-thumbs" role="list" aria-label="Testimonial reviews">
-        {items.map((it, i) => (
-          <button
-            key={it.id}
-            type="button"
-            role="listitem"
-            data-thumb-index={i}
-            aria-pressed={i === active}
-            aria-label={`Show ${it.authorName}'s review`}
-            aria-current={i === active ? "true" : undefined}
-            onClick={() => onSelect(i)}
-            className={`vt-thumb${i === active ? " vt-thumb-selected" : " vt-thumb-other"}`}
-          >
-            {it.poster ? (
-              <img
-                src={it.poster}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                className="vt-thumb-img"
-              />
-            ) : (
-              <span className="vt-thumb-img" />
-            )}
-            <span aria-hidden="true" className="vt-thumb-play">
-              <Play className="vt-play-icon" strokeWidth={1.5} aria-hidden="true" />
-            </span>
-          </button>
-        ))}
-      </div>
-
       {/* Responsive 16/9 video — plays only when clicked; remounts per item */}
       <div className="vt-video">
         <HlsVideoPlayer

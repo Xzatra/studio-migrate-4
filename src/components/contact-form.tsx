@@ -87,8 +87,8 @@ export function ContactForm({
     Icon: typeof User,
   ) => (
     <div className="cf-field-wrap">
-      <label htmlFor={`contact-${key}`} className="cf-label">
-        {label} <span aria-hidden="true">*</span>
+      <label htmlFor={`contact-${key}`} className="sr-only">
+        {label} (required)
       </label>
       <div className="cf-input-wrap">
         <input
@@ -98,7 +98,7 @@ export function ContactForm({
           autoComplete={autoComplete}
           value={values[key]}
           onChange={(e) => set(key)(e.target.value)}
-          placeholder={`Enter your ${label.toLowerCase()}`}
+          placeholder={label}
           aria-required="true"
           aria-invalid={!!errors[key]}
           aria-describedby={errors[key] ? `contact-${key}-error` : undefined}
@@ -146,8 +146,8 @@ export function ContactForm({
           </div>
 
           <div className="cf-field-wrap">
-            <label htmlFor="contact-goal" className="cf-label">
-              What is your primary goal for scheduling this call? <span aria-hidden="true">*</span>
+            <label htmlFor="contact-goal" className="sr-only">
+              What is your primary goal for scheduling this call? (required)
             </label>
             <div className="cf-input-wrap">
               <select
@@ -161,7 +161,7 @@ export function ContactForm({
                 className={`cf-input cf-select${values.goal ? "" : " is-empty"}`}
               >
                 <option value="" disabled>
-                  Select an option
+                  What is your primary goal for this call?
                 </option>
                 {contactGoals.map((goal) => (
                   <option key={goal} value={goal}>

@@ -476,7 +476,7 @@ function AutoScrollFrame({ src, alt }: { src: string; alt: string }) {
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     stop();
-    const speed = 450; // px per second
+    const speed = 300; // px per second
     let last = performance.now();
     const step = (now: number) => {
       const max = el.scrollHeight - el.clientHeight;

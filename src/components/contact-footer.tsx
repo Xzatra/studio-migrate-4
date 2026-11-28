@@ -355,6 +355,16 @@ export function ContactFooter({
         .cf-input::placeholder {
           color: #a1a1aa;
         }
+        .cf-select {
+          appearance: none;
+          -webkit-appearance: none;
+          cursor: pointer;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .cf-select.is-empty { color: #a1a1aa; }
+        .cf-select option { color: #09090b; }
         .cf-input:focus-visible {
           border-color: #27272a;
         }

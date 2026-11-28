@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, User, Phone, ArrowUpRight } from "lucide-react";
+import { Mail, User, Phone, ArrowUpRight, ChevronDown } from "lucide-react";
 
 /*
  * Contact form, shared by the homepage footer and the /contact page.
@@ -87,8 +87,8 @@ export function ContactForm({
     Icon: typeof User,
   ) => (
     <div className="cf-field-wrap">
-      <label htmlFor={`contact-${key}`} className="cf-label">
-        {label} <span aria-hidden="true">*</span>
+      <label htmlFor={`contact-${key}`} className="sr-only">
+        {label} (required)
       </label>
       <div className="cf-input-wrap">
         <input
@@ -145,40 +145,40 @@ export function ContactForm({
             {textField("email", "Email", "email", "email", Mail)}
           </div>
 
-          <fieldset
-            className="cf-fieldset"
-            aria-invalid={!!errors.goal}
-            aria-describedby={errors.goal ? "contact-goal-error" : undefined}
-          >
-            <legend className="cf-label">
-              What is your primary goal for scheduling this call? <span aria-hidden="true">*</span>
-            </legend>
-            <div className="cf-radios">
-              {contactGoals.map((goal, i) => (
-                <label
-                  key={goal}
-                  className={`cf-radio${values.goal === goal ? " is-checked" : ""}`}
-                >
-                  <input
-                    type="radio"
-                    name="goal"
-                    value={goal}
-                    checked={values.goal === goal}
-                    onChange={() => set("goal")(goal)}
-                    required={i === 0}
-                    className="cf-radio-input"
-                  />
-                  <span aria-hidden="true" className="cf-radio-mark" />
-                  <span>{goal}</span>
-                </label>
-              ))}
+          <div className="cf-field-wrap">
+            <label htmlFor="contact-goal" className="sr-only">
+              What is your primary goal for scheduling this call? (required)
+            </label>
+            <div className="cf-input-wrap">
+              <select
+                id="contact-goal"
+                name="goal"
+                value={values.goal}
+                onChange={(e) => set("goal")(e.target.value)}
+                aria-required="true"
+                aria-invalid={!!errors.goal}
+                aria-describedby={errors.goal ? "contact-goal-error" : undefined}
+                className={`cf-input cf-select${values.goal ? "" : " is-empty"}`}
+              >
+                <option value="" disabled>
+                  What is your primary goal for this call?
+                </option>
+                {contactGoals.map((goal) => (
+                  <option key={goal} value={goal}>
+                    {goal}
+                  </option>
+                ))}
+              </select>
+              <span aria-hidden="true" className="cf-input-icon">
+                <ChevronDown className="cf-glyph" />
+              </span>
             </div>
             {errors.goal && (
               <p id="contact-goal-error" className="cf-error">
                 {errors.goal}
               </p>
             )}
-          </fieldset>
+          </div>
 
           <button type="submit" disabled={status === "submitting"} className="cf-submit">
             {status === "submitting" ? "Submitting…" : "Let’s Discuss Your Business Needs"}

@@ -14,6 +14,9 @@ export const portfolioConfig = {
     // Hero copy (kept separate from the sidebar role badge)
     heroIntroduction: "Hi, I’m Khuram Shahzad",
     heroHeadingLine1: "GoHighLevel Partner, Specialist",
+    // Line 1 split so the KS logo tile sits right before "Specialist"
+    heroHeadingLead: "GoHighLevel Partner,",
+    heroHeadingTail: "Specialist",
     heroHeadingLine2: "& AI Automation Expert",
     heroParagraph:
       "I help small businesses set up their CRM, follow-up automations and AI agents, so every lead gets a fast reply, a clear next step and a booked call, without your team chasing it by hand.",

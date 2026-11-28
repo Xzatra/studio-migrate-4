@@ -106,33 +106,33 @@ export function CentralHero() {
           letterSpacing: "-0.052em",
         }}
       >
-        {/* Main two-line heading */}
+        {/* Line 1: "<Brand> Partner," + [logo] "Specialist" (logo stays glued to
+            "Specialist"; on narrow screens that pair wraps as one unit). */}
         <span className="block" style={{ marginBottom: "10px" }}>
-          <span className="inline-block">{person.heroHeadingLine1}</span>
-        </span>
-        <span className="flex items-center justify-center gap-2 sm:gap-4 flex-nowrap whitespace-nowrap">
-          {/* KS logo tile within the headline composition */}
-          <span
-            className="relative inline-flex items-center justify-center w-8 h-8 sm:w-[48px] sm:h-[48px] lg:w-[56px] lg:h-[56px] rounded-[8px] sm:rounded-[9px] lg:rounded-[10px] bg-[#27272A] align-middle shrink-0 overflow-hidden"
-            style={{
-              boxShadow: "0 4px 10px -4px rgba(0,0,0,0.5), 0 8px 14px -2px rgba(0,0,0,0.25)",
-            }}
-          >
-            {/* Decorative highlight overlay, same radius, pointer-events none */}
+          <span className="inline-block">{person.heroHeadingLead}</span>{" "}
+          <span className="inline-flex items-center gap-2 sm:gap-3 whitespace-nowrap align-middle">
             <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
+              className="relative inline-flex items-center justify-center w-8 h-8 sm:w-[48px] sm:h-[48px] lg:w-[56px] lg:h-[56px] rounded-[8px] sm:rounded-[9px] lg:rounded-[10px] bg-control-dark shrink-0 overflow-hidden"
               style={{
-                borderRadius: "inherit",
-                backgroundImage:
-                  "radial-gradient(75% 50% at 27.7% 7.9%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%)",
+                boxShadow:
+                  "0 4px 10px -4px oklch(0 0 0 / 0.5), 0 8px 14px -2px oklch(0 0 0 / 0.25)",
               }}
-            />
-            {/* Logo sits above the overlay so its white stays clean, 28px for legible geometry */}
-            <KSLogo variant="white" className="relative z-10 w-4 h-4 sm:w-[22px] sm:h-[22px]" />
+              aria-hidden="true"
+            >
+              <span
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  borderRadius: "inherit",
+                  backgroundImage:
+                    "radial-gradient(75% 50% at 27.7% 7.9%, oklch(1 0 0 / 0.2) 0%, oklch(1 0 0 / 0) 100%)",
+                }}
+              />
+              <KSLogo variant="white" className="relative z-10 w-4 h-4 sm:w-[22px] sm:h-[22px]" />
+            </span>
+            <span>{person.heroHeadingTail}</span>
           </span>
-          <span>{person.heroHeadingLine2}</span>
         </span>
+        <span className="block">{person.heroHeadingLine2}</span>
       </h1>
 
       {/* Supporting paragraph, centered, max ~620px, readable gray */}

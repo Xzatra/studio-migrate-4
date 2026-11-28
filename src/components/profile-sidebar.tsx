@@ -111,7 +111,7 @@ export function ProfileSidebar() {
       aria-label="Profile and Navigation Sidebar"
     >
       {/* Top profile region: cover + overlapping avatar/name (209px) */}
-      <div className="relative shrink-0" style={{ height: "209px" }}>
+      <div className="relative shrink-0" style={{ height: "191px" }}>
         {/* Cover: real image if supplied, else black-to-charcoal gradient with subtle yellow accent */}
         <div className="relative w-full overflow-hidden rounded-[24px]" style={{ height: "157px" }}>
           {assets.bannerCover ? (
@@ -135,7 +135,7 @@ export function ProfileSidebar() {
         <div
           className="absolute left-0 right-0 flex items-center"
           style={{
-            top: "127px",
+            top: "109px",
             height: "82px",
             paddingLeft: "16px",
             paddingRight: "16px",

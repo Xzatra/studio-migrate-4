@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { RollingLink } from "@/components/rolling-button";
 import { FaqAccordion } from "@/components/faq-accordion";
 
 /*
@@ -120,11 +119,6 @@ export function Faqs() {
             <h2 id="faq-heading" className="faq-intro">
               {faqsConfig.intro}
             </h2>
-          </div>
-
-          <div className={`faq-email-group faq-reveal${inView ? " is-visible" : ""}`}>
-            <p className="faq-email-prompt">{faqsConfig.emailPrompt}</p>
-            <RollingLink label={faqsConfig.emailLabel} href={faqsConfig.emailHref} />
           </div>
         </div>
 

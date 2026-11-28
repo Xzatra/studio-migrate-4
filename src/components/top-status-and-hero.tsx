@@ -53,8 +53,8 @@ export function TopStatusBar() {
           // Per-badge visible-artwork heights. Index 0 = certified admin, 1 = Google Partner.
           const isGhl = i === 0;
           const heightClass = isGhl
-            ? "h-[30px] sm:h-[56px] lg:h-[72px]"
-            : "h-[20px] sm:h-[44px] lg:h-[56px]";
+            ? "h-[42px] sm:h-[56px] lg:h-[72px]"
+            : "h-[30px] sm:h-[44px] lg:h-[56px]";
 
           const content = (
             <img

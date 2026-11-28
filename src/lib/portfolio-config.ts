@@ -13,7 +13,7 @@ export const portfolioConfig = {
     role: "GHL Specialist",
     // Hero copy (kept separate from the sidebar role badge)
     heroIntroduction: "Hi, I’m Khuram Shahzad",
-    heroHeadingLine1: "GoHighLevel Specialist",
+    heroHeadingLine1: "GoHighLevel Partner, Specialist",
     heroHeadingLine2: "& AI Automation Expert",
     heroParagraph:
       "I help small businesses set up their CRM, follow-up automations and AI agents, so every lead gets a fast reply, a clear next step and a booked call, without your team chasing it by hand.",

@@ -1018,21 +1018,31 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* Soft, feathered band — many stops so the edges never look hard */
   background: linear-gradient(
-    110deg,
-    oklch(1 0 0 / 0) 30%,
-    oklch(1 0 0 / 0.28) 50%,
-    oklch(1 0 0 / 0) 70%
+    105deg,
+    oklch(1 0 0 / 0) 15%,
+    oklch(1 0 0 / 0.06) 32%,
+    oklch(1 0 0 / 0.16) 44%,
+    oklch(1 0 0 / 0.22) 50%,
+    oklch(1 0 0 / 0.16) 56%,
+    oklch(1 0 0 / 0.06) 68%,
+    oklch(1 0 0 / 0) 85%
   );
-  transform: translateX(-110%);
-  transition: transform 650ms var(--btn-ease);
+  transform: translate3d(-130%, 0, 0);
+  /* Instant, invisible reset when the pointer leaves (band is off-screen) */
+  transition: transform 0s linear 0s;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .academy-cta-secondary::after {
   background: linear-gradient(
-    110deg,
-    oklch(0 0 0 / 0) 30%,
-    oklch(0 0 0 / 0.05) 50%,
-    oklch(0 0 0 / 0) 70%
+    105deg,
+    oklch(0 0 0 / 0) 15%,
+    oklch(0 0 0 / 0.02) 32%,
+    oklch(0 0 0 / 0.045) 50%,
+    oklch(0 0 0 / 0.02) 68%,
+    oklch(0 0 0 / 0) 85%
   );
 }
 
@@ -1111,7 +1121,8 @@
       .work-detail-cta,
       .hero-cta-shine
     ):hover::after {
-    transform: translateX(110%);
+    transform: translate3d(130%, 0, 0);
+    transition: transform 1100ms cubic-bezier(0.45, 0, 0.15, 1) 40ms;
   }
   :is(
       .btn-dark,

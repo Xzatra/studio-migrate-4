@@ -20,7 +20,6 @@ const categoryTiles = [
   { label: "CRM & Automation", icon: "Workflow" },
   { label: "Funnels & Websites", icon: "Monitor" },
   { label: "Ads & Lead Gen", icon: "Target" },
-  { label: "Training", icon: "GraduationCap" },
 ];
 
 function CategoryIcon({ name }: { name: string }) {

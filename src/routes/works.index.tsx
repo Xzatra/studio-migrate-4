@@ -10,7 +10,6 @@ import {
   worksCategories,
   WorksCategoryIcon,
   worksFilterTabs,
-  type WorkCategory,
 } from "@/lib/works-config";
 
 export const Route = createFileRoute("/works/")({
@@ -75,32 +74,26 @@ function WorksPage() {
                   <span className="works-line">&amp; ads projects</span>
                 </h1>
 
-                {/* Filter tabs — presentational category filters */}
-                <div className="works-tabs" role="tablist" aria-label="Filter work by category">
-                  {worksFilterTabs.map((tab) => (
-                    <button
-                      key={tab}
-                      role="tab"
-                      type="button"
-                      aria-selected={active === tab}
-                      className={`works-tab${active === tab ? " works-tab-active" : ""}`}
-                      onClick={() => setActive(tab)}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Category strip — presentation labels */}
-                <div className="works-cats" role="list" aria-label="Project categories">
-                  {worksCategories.map((cat) => (
-                    <div key={cat.label} className="works-cat-item" role="listitem">
-                      <span className="works-cat-tile">
-                        <WorksCategoryIcon name={cat.icon} />
-                      </span>
-                      <span className="works-cat-label">{cat.label}</span>
-                    </div>
-                  ))}
+                {/* Category filter — single icon strip, as in the template */}
+                <div className="works-cats" role="tablist" aria-label="Filter work by category">
+                  {worksCategories.map((cat) => {
+                    const isActive = active === cat.label;
+                    return (
+                      <button
+                        key={cat.label}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`works-cat-item${isActive ? " works-cat-active" : ""}`}
+                        onClick={() => setActive(cat.label)}
+                      >
+                        <span className="works-cat-tile">
+                          <WorksCategoryIcon name={cat.icon} />
+                        </span>
+                        <span className="works-cat-label">{cat.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {/* Gallery — two equal columns, square cards */}
@@ -147,45 +140,11 @@ function WorksPage() {
         }
         .works-line { display: block; }
 
-        /* Filter tabs */
-        .works-tabs {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-          margin-top: 48px;
-        }
-        .works-tab {
-          height: 40px;
-          padding: 0 16px;
-          border: none;
-          border-radius: 100px;
-          background: #f4f4f5;
-          color: #52525b;
-          font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-          font-size: 14px;
-          line-height: 20px;
-          font-weight: 500;
-          letter-spacing: -0.28px;
-          cursor: pointer;
-          transition: background 200ms ease, color 200ms ease;
-          white-space: nowrap;
-        }
-        .works-tab:hover { background: #e4e4e7; color: #09090b; }
-        .works-tab:focus-visible {
-          outline: none;
-          box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #27272a;
-        }
-        .works-tab-active {
-          background: #09090b;
-          color: #ffffff;
-        }
-        .works-tab-active:hover { background: #09090b; color: #ffffff; }
-
-        /* Category strip — 48px row height, reuses the homepage icon treatment */
+        /* Category filter strip */
         .works-cats {
           display: flex;
           flex-wrap: wrap;
-          gap: 16px;
+          gap: 8px;
           margin-top: 48px;
         }
         .works-cat-item {
@@ -194,7 +153,20 @@ function WorksPage() {
           gap: 10px;
           height: 48px;
           min-width: 0;
+          padding: 0 16px 0 8px;
+          border: none;
+          border-radius: 16px;
+          background: transparent;
+          cursor: pointer;
+          font: inherit;
+          transition: background-color 200ms ease;
         }
+        .works-cat-item:hover { background: #fafafa; }
+        .works-cat-item:focus-visible {
+          outline: none;
+          box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #27272a;
+        }
+        .works-cat-active, .works-cat-active:hover { background: #f4f4f5; }
         .works-cat-tile {
           display: flex;
           align-items: center;
@@ -205,16 +177,21 @@ function WorksPage() {
           background: #fafafa;
           color: #09090b;
           flex-shrink: 0;
+          transition: background-color 200ms ease;
         }
+        .works-cat-active .works-cat-tile { background: #ffffff; }
         .works-cat-label {
           font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           font-size: 16px;
           line-height: 20px;
           font-weight: 500;
           letter-spacing: -0.32px;
-          color: #09090b;
+          color: #71717a;
           white-space: nowrap;
+          transition: color 200ms ease;
         }
+        .works-cat-item:hover .works-cat-label,
+        .works-cat-active .works-cat-label { color: #09090b; }
 
         /* Gallery — two equal columns, 16px gap, square cards (shared ProjectCard) */
         .works-grid {
@@ -233,9 +210,9 @@ function WorksPage() {
         @media (max-width: 809px) {
           .works-section { padding: 120px 16px 48px; }
           .works-heading { font-size: 36px; line-height: 36px; letter-spacing: -1.8px; }
-          .works-tabs { margin-top: 32px; gap: 6px; }
-          .works-tab { height: 36px; padding: 0 12px; font-size: 13px; }
-          .works-cats { margin-top: 36px; gap: 12px; }
+          .works-cats { margin-top: 32px; gap: 4px; }
+          .works-cat-item { height: 44px; padding: 0 12px 0 6px; }
+          .works-cat-label { font-size: 14px; }
           .works-grid { grid-template-columns: 1fr; margin-top: 32px; }
         }
       `}</style>

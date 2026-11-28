@@ -6,8 +6,7 @@ import type { ReactNode } from "react";
  * Cards 4–6 use neutral typographic covers until real screenshots are added.
  */
 
-export type WorkCategory =
-  "CRM & Automation" | "Funnels & Websites" | "Ads & Lead Gen" | "Training";
+export type WorkCategory = "CRM & Automation" | "Funnels & Websites" | "Ads & Lead Gen";
 
 export type WorkProject = {
   slug: string;
@@ -44,36 +43,21 @@ export type WorkProject = {
   beforeAfter?: { before: string; after: string };
 };
 
-// Filter tabs on /works — presentation filters, not fake interactions.
+// Filter options on /works ("All" plus each category).
 export const worksFilterTabs: ("All" | WorkCategory)[] = [
   "All",
   "CRM & Automation",
   "Funnels & Websites",
   "Ads & Lead Gen",
-  "Training",
 ];
 
-// Category strip labels (kept for the homepage Featured Projects strip).
-export const worksCategories = [
+// Category filter items with icons (template-style strip).
+export const worksCategories: { label: "All" | WorkCategory; icon: string }[] = [
+  { label: "All", icon: "Layers" },
   { label: "CRM & Automation", icon: "Workflow" },
   { label: "Funnels & Websites", icon: "Monitor" },
   { label: "Ads & Lead Gen", icon: "Target" },
-  { label: "Training", icon: "GraduationCap" },
 ];
-
-// Neutral typographic cover for projects without a real screenshot yet.
-// Rendered as a data-URI SVG so the card still shows a clean cover.
-function typographicCover(label: string, sub: string): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
-    <rect width="800" height="800" fill="#09090B"/>
-    <g fill="#27272A">
-      <circle cx="400" cy="400" r="220" />
-    </g>
-    <text x="400" y="392" text-anchor="middle" font-family="Inter, sans-serif" font-size="40" font-weight="600" fill="#FFFFFF" letter-spacing="-1">${label}</text>
-    <text x="400" y="430" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="400" fill="#A1A1AA">${sub}</text>
-  </svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
 
 // Shared supporting images (reused across detail pages).
 const SUPPORT_HALF = "https://framerusercontent.com/images/WxKTgKfcnediuf8YNEHRuBuFY.png";
@@ -357,47 +341,6 @@ export const worksProjects: WorkProject[] = [
       { label: "Capture", value: "Every lead recorded" },
       { label: "Local reach", value: "SEO-tuned site" },
       { label: "Quotes", value: "Timely follow-up" },
-    ],
-  },
-  {
-    slug: "ghl-growth-success-academy",
-    name: "GHL Growth Success Academy",
-    subtitle: "Training and client readiness",
-    image: typographicCover("GHL Growth Success Academy", "Training"),
-    alt: "GHL Growth Success Academy live training, assignments, templates and community",
-    category: "Training",
-    description:
-      "A hands-on training program for turning platform skills into client-ready work — live classes, assignments, templates and community.",
-    client: "Own Venture",
-    year: "2025",
-    industry: "Education and training",
-    scope: "Live training, assignments, templates and community",
-    services: ["Training", "Assignments", "Templates", "Community"],
-    challenge:
-      "Learners pick up individual features but struggle to turn them into a full system a real client will accept and use.",
-    work: "I run live classes that build a real client-style system week by week, with assignments, templates and community feedback along the way.",
-    outcome:
-      "Learners leave with a working system and a repeatable process — not just feature knowledge, but the path from first build to client handover.",
-    highlights: [
-      {
-        title: "Live, build-along classes",
-        body: "Each week walks through part of a real client-style system, so learners build understanding by doing rather than memorising features.",
-      },
-      {
-        title: "Assignments and feedback",
-        body: "Weekly assignments are based on realistic client scenarios, with notes on what to tighten before moving on.",
-      },
-      {
-        title: "Templates and community",
-        body: "Reusable templates and a community give learners something to start from and people to ask when a build gets stuck.",
-      },
-    ],
-    fullImage: SUPPORT_FULL,
-    detailImage: SUPPORT_SQUARE,
-    results: [
-      { label: "Outcome", value: "Client-ready systems" },
-      { label: "Format", value: "Live weekly classes" },
-      { label: "Support", value: "Templates & community" },
     ],
   },
 ];

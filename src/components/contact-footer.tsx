@@ -47,20 +47,30 @@ const contactConfig = {
   },
 };
 
-export function ContactFooter({ forceH1 = false }: { forceH1?: boolean } = {}) {
+export function ContactFooter({
+  forceH1 = false,
+  hideCta = false,
+}: { forceH1?: boolean; hideCta?: boolean } = {}) {
   return (
-    <section id="contact" className="cf-section" aria-labelledby="contact-heading">
+    <section
+      id={hideCta ? undefined : "contact"}
+      className="cf-section"
+      aria-labelledby={hideCta ? undefined : "contact-heading"}
+      aria-label={hideCta ? "Footer" : undefined}
+    >
       <div className="cf-stack">
         {/* ── Contact CTA panel ── */}
-        <div className="cf-cta-panel">
-          {/* Monogram: ~55px, links to homepage, KS white variant on dark tile */}
-          <a href="/" className="cf-monogram" aria-label="Back to homepage">
-            <KSLogo variant="white" style={{ width: 32, height: 32 }} />
-          </a>
+        {!hideCta && (
+          <div className="cf-cta-panel">
+            {/* Monogram: ~55px, links to homepage, KS white variant on dark tile */}
+            <a href="/" className="cf-monogram" aria-label="Back to homepage">
+              <KSLogo variant="white" style={{ width: 32, height: 32 }} />
+            </a>
 
-          {/* Nested form panel (extracted, see contact-form.tsx) */}
-          <ContactForm forceH1={forceH1} />
-        </div>
+            {/* Nested form panel (extracted, see contact-form.tsx) */}
+            <ContactForm forceH1={forceH1} />
+          </div>
+        )}
 
         {/* ── Lower contact + navigation panel ── */}
         <div className="cf-lower-panel">
@@ -180,10 +190,10 @@ export function ContactFooter({ forceH1 = false }: { forceH1?: boolean } = {}) {
           box-sizing: border-box;
         }
 
-        /* Centre content in max-width 460px */
+        /* Centre content in max-width 600px */
         .cf-form-content {
           width: 100%;
-          max-width: 460px;
+          max-width: 600px;
           margin-inline: auto;
           display: flex;
           flex-direction: column;
@@ -216,19 +226,103 @@ export function ContactFooter({ forceH1 = false }: { forceH1?: boolean } = {}) {
           color: #52525b;
         }
 
-        /* Form: max-width 460px, 35px gap from subtitle group, 10px vertical gap */
+        /* Form: 35px gap from subtitle group, 20px vertical rhythm */
         .cf-form {
           width: 100%;
-          max-width: 460px;
           margin-top: 35px;
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: 20px;
+          text-align: left;
+        }
+        .cf-form-flush { margin-top: 0; }
+
+        /* Two-column field grid (stacks on mobile) */
+        .cf-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
         }
 
-        /* Field wrapper (input + error) */
+        /* Visible field labels */
+        .cf-label {
+          display: block;
+          padding: 0;
+          margin-bottom: 8px;
+          font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          font-size: 14px;
+          line-height: 20px;
+          font-weight: 500;
+          letter-spacing: -0.28px;
+          color: #09090b;
+        }
+        .cf-label span { color: #71717a; }
+        .cf-field-wrap .cf-label { margin-bottom: 4px; }
+
+        /* Primary-goal radio group */
+        .cf-fieldset {
+          margin: 0;
+          padding: 0;
+          border: 0;
+          min-width: 0;
+        }
+        .cf-radios {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .cf-radio {
+          position: relative;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 12px 14px;
+          border-radius: 10px;
+          background: #ffffff;
+          border: 1px solid #e4e4e7;
+          cursor: pointer;
+          font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          font-size: 14px;
+          line-height: 20px;
+          letter-spacing: -0.28px;
+          color: #3f3f46;
+          transition: border-color 200ms ease, background-color 200ms ease;
+        }
+        .cf-radio:hover { border-color: #a1a1aa; }
+        .cf-radio.is-checked {
+          border-color: #27272a;
+          background: #f4f4f5;
+          color: #09090b;
+        }
+        .cf-radio-input {
+          position: absolute;
+          opacity: 0;
+          width: 1px;
+          height: 1px;
+          pointer-events: none;
+        }
+        .cf-radio-mark {
+          flex-shrink: 0;
+          width: 18px;
+          height: 18px;
+          border-radius: 9999px;
+          border: 1.5px solid #a1a1aa;
+          background: #ffffff;
+          transition: border 200ms ease;
+        }
+        .cf-radio.is-checked .cf-radio-mark {
+          border: 5px solid #27272a;
+        }
+        .cf-radio-input:focus-visible + .cf-radio-mark {
+          outline: 2px solid #27272a;
+          outline-offset: 2px;
+        }
+        .cf-fieldset[aria-invalid="true"] .cf-radio { border-color: #fca5a5; }
+
+        /* Field wrapper (label + input + error) */
         .cf-field-wrap {
           width: 100%;
+          min-width: 0;
           display: flex;
           flex-direction: column;
           gap: 4px;
@@ -300,10 +394,11 @@ export function ContactFooter({ forceH1 = false }: { forceH1?: boolean } = {}) {
           color: #ef4444;
         }
 
-        /* Submit button: full-width, 40px, #27272A, white text, radius 10px */
+        /* Submit button: full-width, #27272A, white text, radius 10px */
         .cf-submit {
           width: 100%;
-          height: 40px;
+          height: 48px;
+          margin-top: 4px;
           border: none;
           border-radius: 10px;
           background: #27272a;
@@ -517,6 +612,11 @@ export function ContactFooter({ forceH1 = false }: { forceH1?: boolean } = {}) {
           .cf-heading {
             font-size: 32px;
             line-height: 34.67px;
+          }
+          .cf-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .cf-heading {
             letter-spacing: -1.6px;
           }
           .cf-contact-link {

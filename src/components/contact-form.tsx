@@ -1,59 +1,74 @@
 import { useState } from "react";
-import { Mail, User, ArrowUpRight } from "lucide-react";
+import { Mail, User, Phone, ArrowUpRight } from "lucide-react";
 
 /*
  * Contact form, shared by the homepage footer and the /contact page.
  *
- * The form is NOT connected to a real submission endpoint yet. The GHL form
- * ID hook below is a single obvious integration point: when supplied, wire
- * the submission to the matching GHL form. Until then the form never shows
- * a false success message.
+ * Fields mirror the KDM Growth discovery form: first/last name, phone, email
+ * and a required "primary goal" choice.
+ *
+ * The form is NOT connected to a real submission endpoint yet. The form ID /
+ * endpoint hook below is the single integration point. Until it is supplied
+ * the form never shows a false success message.
  */
 
 export const contactFormConfig = {
   email: "support@kdmgrowth.com",
-  // GHL form integration hook, paste the GHL form ID / submission endpoint
-  // here when supplied. Leave empty to keep the form local-only.
+  // Form integration hook, paste the form ID / submission endpoint here when
+  // supplied. Leave empty to keep the form local-only.
   ghlFormId: "",
   submitEndpoint: "",
 };
 
-export function ContactForm({ forceH1 = false }: { forceH1?: boolean } = {}) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
+export const contactGoals = [
+  "Explore business services offered by KDM Growth.",
+  "Seek advice or consultation for specific business needs.",
+  "Learn how to use GoHighLevel for personal use.",
+];
+
+type Fields = { firstName: string; lastName: string; phone: string; email: string; goal: string };
+type Errors = Partial<Record<keyof Fields, string>>;
+
+const empty: Fields = { firstName: "", lastName: "", phone: "", email: "", goal: "" };
+
+export function ContactForm({
+  forceH1 = false,
+  showHeading = true,
+}: { forceH1?: boolean; showHeading?: boolean } = {}) {
+  const [values, setValues] = useState<Fields>(empty);
+  const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  const set = (key: keyof Fields) => (v: string) => setValues((s) => ({ ...s, [key]: v }));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const nextErrors: { name?: string; email?: string } = {};
-    if (!name.trim()) nextErrors.name = "Please enter your name.";
-    if (!email.trim()) {
-      nextErrors.email = "Please enter your email.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = "Please enter a valid email address.";
-    }
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    const next: Errors = {};
+    if (!values.firstName.trim()) next.firstName = "Please enter your first name.";
+    if (!values.lastName.trim()) next.lastName = "Please enter your last name.";
+    if (!values.phone.trim()) next.phone = "Please enter your phone number.";
+    else if (!/^[+()\d\s.-]{7,20}$/.test(values.phone.trim()))
+      next.phone = "Please enter a valid phone number.";
+    if (!values.email.trim()) next.email = "Please enter your email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
+      next.email = "Please enter a valid email address.";
+    if (!values.goal) next.goal = "Please choose a goal.";
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
 
     setStatus("submitting");
     if (!contactFormConfig.submitEndpoint) {
-      setTimeout(() => {
-        setName("");
-        setEmail("");
-        setStatus("error");
-      }, 400);
+      setTimeout(() => setStatus("error"), 400);
       return;
     }
     fetch(contactFormConfig.submitEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email }),
+      body: JSON.stringify(values),
     })
       .then((res) => {
         if (!res.ok) throw new Error("Submission failed");
-        setName("");
-        setEmail("");
+        setValues(empty);
         setStatus("success");
       })
       .catch(() => setStatus("error"));
@@ -62,92 +77,111 @@ export function ContactForm({ forceH1 = false }: { forceH1?: boolean } = {}) {
   const heading = "Let’s build a system that works.";
   const headingHead = heading.split("build")[0] + "build";
   const headingTail = heading.split("build")[1] ?? "";
+  const HeadingTag = forceH1 ? "h1" : "h2";
+
+  const textField = (
+    key: "firstName" | "lastName" | "phone" | "email",
+    label: string,
+    type: string,
+    autoComplete: string,
+    Icon: typeof User,
+  ) => (
+    <div className="cf-field-wrap">
+      <label htmlFor={`contact-${key}`} className="cf-label">
+        {label} <span aria-hidden="true">*</span>
+      </label>
+      <div className="cf-input-wrap">
+        <input
+          id={`contact-${key}`}
+          name={key}
+          type={type}
+          autoComplete={autoComplete}
+          value={values[key]}
+          onChange={(e) => set(key)(e.target.value)}
+          placeholder={label}
+          aria-required="true"
+          aria-invalid={!!errors[key]}
+          aria-describedby={errors[key] ? `contact-${key}-error` : undefined}
+          className="cf-input"
+        />
+        <span aria-hidden="true" className="cf-input-icon">
+          <Icon className="cf-glyph" />
+        </span>
+      </div>
+      {errors[key] && (
+        <p id={`contact-${key}-error`} className="cf-error">
+          {errors[key]}
+        </p>
+      )}
+    </div>
+  );
 
   return (
     <div className="cf-form-panel">
       <div className="cf-form-content">
-        {/* Heading, desktop line break after "build" */}
-        {forceH1 ? (
-          <h1 id="contact-heading" className="cf-heading">
-            {headingHead}
-            <br className="cf-br" />
-            {headingTail}
-          </h1>
-        ) : (
-          <h2 id="contact-heading" className="cf-heading">
-            {headingHead}
-            <br className="cf-br" />
-            {headingTail}
-          </h2>
+        {showHeading && (
+          <>
+            <HeadingTag id="contact-heading" className="cf-heading">
+              {headingHead}
+              <br className="cf-br" />
+              {headingTail}
+            </HeadingTag>
+            <p className="cf-subtitle">
+              Tell me what you need to improve in GoHighLevel, lead follow-up, funnels, or AI
+              automation.
+            </p>
+          </>
         )}
 
-        {/* 24px gap to subtitle */}
-        <p className="cf-subtitle">
-          Tell me what you need to improve in GoHighLevel, lead follow-up, funnels, or AI
-          automation.
-        </p>
-
-        {/* 35px gap to form */}
-        <form onSubmit={handleSubmit} noValidate className="cf-form">
-          {/* Name field */}
-          <div className="cf-field-wrap">
-            <label htmlFor="contact-name" className="sr-only">
-              Name
-            </label>
-            <div className="cf-input-wrap">
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Enter your name"
-                aria-invalid={!!errors.name}
-                aria-describedby={errors.name ? "contact-name-error" : undefined}
-                className="cf-input"
-              />
-              <span aria-hidden="true" className="cf-input-icon">
-                <User className="cf-glyph" />
-              </span>
-            </div>
-            {errors.name && (
-              <p id="contact-name-error" className="cf-error">
-                {errors.name}
-              </p>
-            )}
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className={`cf-form${showHeading ? "" : " cf-form-flush"}`}
+        >
+          <div className="cf-grid">
+            {textField("firstName", "First Name", "text", "given-name", User)}
+            {textField("lastName", "Last Name", "text", "family-name", User)}
+            {textField("phone", "Phone", "tel", "tel", Phone)}
+            {textField("email", "Email", "email", "email", Mail)}
           </div>
 
-          {/* Email field */}
-          <div className="cf-field-wrap">
-            <label htmlFor="contact-email" className="sr-only">
-              Email
-            </label>
-            <div className="cf-input-wrap">
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your e-mail"
-                aria-invalid={!!errors.email}
-                aria-describedby={errors.email ? "contact-email-error" : undefined}
-                className="cf-input"
-              />
-              <span aria-hidden="true" className="cf-input-icon">
-                <Mail className="cf-glyph" />
-              </span>
+          <fieldset
+            className="cf-fieldset"
+            aria-invalid={!!errors.goal}
+            aria-describedby={errors.goal ? "contact-goal-error" : undefined}
+          >
+            <legend className="cf-label">
+              What is your primary goal for scheduling this call? <span aria-hidden="true">*</span>
+            </legend>
+            <div className="cf-radios">
+              {contactGoals.map((goal, i) => (
+                <label
+                  key={goal}
+                  className={`cf-radio${values.goal === goal ? " is-checked" : ""}`}
+                >
+                  <input
+                    type="radio"
+                    name="goal"
+                    value={goal}
+                    checked={values.goal === goal}
+                    onChange={() => set("goal")(goal)}
+                    required={i === 0}
+                    className="cf-radio-input"
+                  />
+                  <span aria-hidden="true" className="cf-radio-mark" />
+                  <span>{goal}</span>
+                </label>
+              ))}
             </div>
-            {errors.email && (
-              <p id="contact-email-error" className="cf-error">
-                {errors.email}
+            {errors.goal && (
+              <p id="contact-goal-error" className="cf-error">
+                {errors.goal}
               </p>
             )}
-          </div>
+          </fieldset>
 
-          {/* Submit button: full-width, 40px, #27272A */}
           <button type="submit" disabled={status === "submitting"} className="cf-submit">
-            {status === "submitting" ? "Submitting…" : "Submit"}
+            {status === "submitting" ? "Submitting…" : "Let’s Discuss Your Business Needs"}
             {status !== "submitting" && <ArrowUpRight aria-hidden="true" />}
           </button>
 

@@ -9,7 +9,7 @@ import { blogArticles, blogConfig } from "@/lib/blog-config";
  * list of the first three article cards and a "View All Posts" button with a
  * rolling-letter hover effect.
  *
- * Article data is shared from src/lib/blog-config.ts — the same records power
+ * Article data is shared from src/lib/blog-config.ts, the same records power
  * the /blog listing and /blog/$slug detail pages. Links point to real
  * /blog/$slug routes.
  */
@@ -132,7 +132,7 @@ export function BlogPreview() {
           box-sizing: border-box;
         }
 
-        /* Centred inner container — max-width 624px */
+        /* Centred inner container, max-width 624px */
         .bp-inner {
           width: 100%;
           max-width: 624px;

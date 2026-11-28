@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
- * About Experience — a wider 1000px timeline (distinct from the homepage's
+ * About Experience, a wider 1000px timeline (distinct from the homepage's
  * 624px card). Desktop rows: marker left, practice area middle, description
  * right. 48px dashed connectors aligned to the marker column. Four truthful
  * practice areas (no fictional employers or dates). Includes a compact

@@ -14,7 +14,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
  * expandable answer; the 40px circular toggle sits separately on the right.
  * The plus icon rotates 45deg when open.
  *
- * Answers are short editable demo text — not real business commitments.
+ * Answers are short editable demo text, not real business commitments.
  */
 
 type Faq = {

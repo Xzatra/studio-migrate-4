@@ -10,5 +10,5 @@ export const Route = createFileRoute("/testimonials")({
   beforeLoad: () => {
     throw redirect({ to: "/", hash: "testimonials" });
   },
-  // No component — redirect is handled in beforeLoad.
+  // No component, redirect is handled in beforeLoad.
 });

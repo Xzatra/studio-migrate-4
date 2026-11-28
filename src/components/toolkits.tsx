@@ -15,7 +15,7 @@ import { useEffect, useRef, useState } from "react";
  *    and measured shadows: 0 4px 4px -2px rgba(0,0,0,0.33), 0 8px 8px -3px rgba(0,0,0,0.30).
  *  - Name (18px/23.4px, weight 500, #09090B) and Description (14px/20px, weight 400, #52525B).
  *  - Percentage pill (40px height, radius 50px, rgba(21,21,21,0.05), backdrop-filter blur(5px)).
- *  - Informational only — no fake links, hover scaling, dark hover states, progress tracks.
+ *  - Informational only, no fake links, hover scaling, dark hover states, progress tracks.
  *  - Restrained 600ms entrance: label, intro, and grid reveal. Content visible by default.
  */
 
@@ -86,7 +86,7 @@ const toolkitsConfig = {
  * Brand marks (32px artwork centred inside the 56px tile).
  * Official vector paths are sourced from the Simple Icons brand set
  * (Google Ads, Meta, Zapier, Figma) rendered on the dark tile.
- * "AI Agents" is a capability, not a company — a simple neutral mark is used.
+ * "AI Agents" is a capability, not a company, a simple neutral mark is used.
  * GoHighLevel uses its official three-arrow mark with true brand colours.
  */
 function ToolLogo({ icon }: { icon: Tool["icon"] }) {
@@ -282,7 +282,7 @@ export function Toolkits() {
           box-sizing: border-box;
         }
 
-        /* Centred inner container — max-width 1000px */
+        /* Centred inner container, max-width 1000px */
         .tk-inner {
           width: 100%;
           max-width: 1000px;

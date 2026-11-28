@@ -8,7 +8,7 @@ import {
 import { HlsVideoPlayer } from "@/components/hls-video-player";
 
 /*
- * Testimonials section (homepage) — grid of all video testimonials.
+ * Testimonials section (homepage), grid of all video testimonials.
  * Every video sits in its own card. Clicking a card's poster plays that
  * video in place (no autoplay on load). Only one video plays at a time.
  */

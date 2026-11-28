@@ -4,12 +4,12 @@ import { ContactForm, contactFormConfig } from "@/components/contact-form";
 /*
  * Contact CTA + Footer section (Section 11).
  *
- * Wider footer layout (24px side insets inside the main column) — NOT forced
+ * Wider footer layout (24px side insets inside the main column), NOT forced
  * into the 1000px section wrapper. Two stacked panels with a 24px vertical gap:
  *  1. Contact CTA panel: monogram + nested form panel (ContactForm).
  *  2. Lower contact + navigation panel: email/phone row, then nav groups + legal.
  *
- * The form is NOT connected to a real submission endpoint yet — see
+ * The form is NOT connected to a real submission endpoint yet, see
  * contact-form.tsx. Do not display false success when nothing is connected.
  */
 
@@ -17,7 +17,7 @@ const contactConfig = {
   monogram:
     "https://vibe.filesafe.space/1794496492347241952/assets/b2acf3e0-e1fd-489b-8bdf-79d2455b2f88.png",
   email: contactFormConfig.email,
-  // Phone block hidden for now — no confirmed number. Re-enable by adding
+  // Phone block hidden for now, no confirmed number. Re-enable by adding
   // `phone: "..."` and rendering the right-side link in cf-contact-row.
   phone: "",
   footerLinks: {
@@ -54,12 +54,12 @@ export function ContactFooter({ forceH1 = false }: { forceH1?: boolean } = {}) {
       <div className="cf-stack">
         {/* ── Contact CTA panel ── */}
         <div className="cf-cta-panel">
-          {/* Monogram: ~55px, links to homepage — KS white variant on dark tile */}
+          {/* Monogram: ~55px, links to homepage, KS white variant on dark tile */}
           <a href="/" className="cf-monogram" aria-label="Back to homepage">
             <KSLogo variant="white" style={{ width: 32, height: 32 }} />
           </a>
 
-          {/* Nested form panel (extracted — see contact-form.tsx) */}
+          {/* Nested form panel (extracted, see contact-form.tsx) */}
           <ContactForm forceH1={forceH1} />
         </div>
 

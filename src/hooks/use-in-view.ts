@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
- * useInView — fires once when the element enters the viewport.
+ * useInView, fires once when the element enters the viewport.
  * Used for the Process section's restrained scroll-triggered reveals.
  * Respects prefers-reduced-motion via the CSS classes (no JS gating needed).
  */

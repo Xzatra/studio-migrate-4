@@ -1,7 +1,7 @@
 import { useId, type CSSProperties } from "react";
 
 /*
- * KS logo — reusable inline SVG.
+ * KS logo, reusable inline SVG.
  *
  * Original 72×72 viewBox preserved exactly; geometry never altered.
  *
@@ -36,7 +36,7 @@ const PATHS = [
   "M26 20V45.6235L16 55.7534V46V30H9V46V62V62.8442L0 71.9609V46V20H26Z",
 ] as const;
 
-// Merged subpaths — same-colour neighbours combined to eliminate seams.
+// Merged subpaths, same-colour neighbours combined to eliminate seams.
 const BLACK_D = `${PATHS[0]} ${PATHS[1]}`;
 const YELLOW_D = `${PATHS[2]} ${PATHS[3]}`;
 const ALL_D = PATHS.join(" ");
@@ -101,7 +101,7 @@ export function KSLogo({ variant = "brand", className, style, withShadow = false
       </defs>
 
       {variant === "white" ? (
-        // One continuous silhouette — no seams.
+        // One continuous silhouette, no seams.
         <path d={ALL_D} fillRule="evenodd" clipRule="evenodd" fill={`url(#${whiteGradId})`} />
       ) : (
         <>

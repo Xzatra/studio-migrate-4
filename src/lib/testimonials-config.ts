@@ -1,4 +1,4 @@
-// Shared testimonials configuration — used by the homepage Testimonials
+// Shared testimonials configuration, used by the homepage Testimonials
 // section.
 //
 // Ten genuine video testimonials sourced from khuramshahzad.com. Each pair
@@ -168,7 +168,7 @@ export const videoTestimonials: Testimonial[] = [
   },
 ];
 
-// ── Written testimonials (PENDING — no fabricated content) ──
+// ── Written testimonials (PENDING, no fabricated content) ──
 export const writtenTestimonials: Testimonial[] = [];
 
 // All approved reviews, video first then written.
@@ -178,7 +178,7 @@ export const allTestimonials: Testimonial[] = [...videoTestimonials, ...writtenT
 export const homepageTestimonialSubset: Testimonial[] = videoTestimonials;
 
 /**
- * Distinct client review count — de-duplicated by `clientId` across both
+ * Distinct client review count, de-duplicated by `clientId` across both
  * video and written formats. Returns the verified total of currently-approved
  * reviews.
  */

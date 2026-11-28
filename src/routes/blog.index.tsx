@@ -8,13 +8,13 @@ import { blogArticles, blogConfig } from "@/lib/blog-config";
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Blog — Khuram Shahzad" },
+      { title: "Blog | Khuram Shahzad" },
       {
         name: "description",
         content:
           "Practical guides on GoHighLevel CRM setup, follow-up automation, AI agents and funnels for small businesses.",
       },
-      { property: "og:title", content: "Blog — Khuram Shahzad" },
+      { property: "og:title", content: "Blog | Khuram Shahzad" },
       {
         property: "og:description",
         content:
@@ -112,7 +112,7 @@ function BlogPage() {
           box-sizing: border-box;
         }
 
-        /* Heading — 64px/64px, weight 500, -3.2px, left-aligned */
+        /* Heading, 64px/64px, weight 500, -3.2px, left-aligned */
         .blp-heading {
           margin: 0;
           font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -124,7 +124,7 @@ function BlogPage() {
           text-align: center;
         }
 
-        /* Grid — two equal columns, 16px gap, 48px below heading */
+        /* Grid, two equal columns, 16px gap, 48px below heading */
         .blp-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -132,7 +132,7 @@ function BlogPage() {
           margin-top: 48px;
         }
 
-        /* Card — vertical: image above text */
+        /* Card, vertical: image above text */
         .blp-card {
           position: relative;
           display: flex;
@@ -164,7 +164,7 @@ function BlogPage() {
           }
         }
 
-        /* Thumbnail — 1.65/1, 48px radius, overflow hidden, object-fit cover */
+        /* Thumbnail, 1.65/1, 48px radius, overflow hidden, object-fit cover */
         .blp-thumb {
           display: block;
           width: 100%;
@@ -188,7 +188,7 @@ function BlogPage() {
           }
         }
 
-        /* Body — 12px gap below thumbnail, content padding 0 24px */
+        /* Body, 12px gap below thumbnail, content padding 0 24px */
         .blp-body {
           display: flex;
           flex-direction: column;
@@ -197,7 +197,7 @@ function BlogPage() {
           min-width: 0;
         }
 
-        /* Title — 18px/23.4px, weight 700, -0.36px, #09090B */
+        /* Title, 18px/23.4px, weight 700, -0.36px, #09090B */
         .blp-title {
           display: block;
           font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -209,7 +209,7 @@ function BlogPage() {
           margin: 0;
         }
 
-        /* Excerpt — 14px/20px, weight 400, #52525B */
+        /* Excerpt, 14px/20px, weight 400, #52525B */
         .blp-excerpt {
           display: block;
           font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -221,7 +221,7 @@ function BlogPage() {
           margin: 0;
         }
 
-        /* Metadata — category + date pills, 8px gap */
+        /* Metadata, category + date pills, 8px gap */
         .blp-meta {
           display: flex;
           flex-wrap: wrap;

@@ -9,7 +9,7 @@ import { ContactFooter } from "@/components/contact-footer";
  *
  * Reuses the shared shell (sticky LEFT sidebar, gutters, dotted texture,
  * responsive black header, top status bar) and renders the existing wide
- * ContactFooter component once — which contains both the contact CTA / form
+ * ContactFooter component once, which contains both the contact CTA / form
  * panel and the lower contact + navigation + legal panel. No second footer is
  * appended.
  *
@@ -21,13 +21,13 @@ import { ContactFooter } from "@/components/contact-footer";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Khuram Shahzad" },
+      { title: "Contact | Khuram Shahzad" },
       {
         name: "description",
         content:
           "Get in touch with Khuram Shahzad about GoHighLevel CRM setup, sales funnels, and AI automation.",
       },
-      { property: "og:title", content: "Contact — Khuram Shahzad" },
+      { property: "og:title", content: "Contact | Khuram Shahzad" },
       {
         property: "og:description",
         content:

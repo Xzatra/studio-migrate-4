@@ -16,14 +16,14 @@ export const Route = createFileRoute("/works/")({
   head: () => ({
     meta: [
       {
-        title: "Selected Work — Khuram Shahzad",
+        title: "Selected Work | Khuram Shahzad",
       },
       {
         name: "description",
         content:
           "CRM systems, funnels, websites, ad campaigns and training built by Khuram Shahzad for real businesses.",
       },
-      { property: "og:title", content: "Selected Work — Khuram Shahzad" },
+      { property: "og:title", content: "Selected Work | Khuram Shahzad" },
       {
         property: "og:description",
         content:
@@ -74,7 +74,7 @@ function WorksPage() {
                   <span className="works-line">&amp; ads projects</span>
                 </h1>
 
-                {/* Category filter — single icon strip, as in the template */}
+                {/* Category filter, single icon strip, as in the template */}
                 <div className="works-cats" role="tablist" aria-label="Filter work by category">
                   {worksCategories.map((cat) => {
                     const isActive = active === cat.label;
@@ -96,7 +96,7 @@ function WorksPage() {
                   })}
                 </div>
 
-                {/* Gallery — two equal columns, square cards */}
+                {/* Gallery, two equal columns, square cards */}
                 <div className="works-grid">
                   {filtered.map((project, index) => (
                     <ProjectCard key={project.slug} project={project} revealDelay={index * 60} />
@@ -124,7 +124,7 @@ function WorksPage() {
           min-width: 0;
         }
 
-        /* Heading — two lines, 4px gap, 64px/64px, weight 500, -3.2px, left-aligned */
+        /* Heading, two lines, 4px gap, 64px/64px, weight 500, -3.2px, left-aligned */
         .works-heading {
           margin: 0;
           display: flex;
@@ -195,7 +195,7 @@ function WorksPage() {
         .works-cat-item:hover .works-cat-label,
         .works-cat-active .works-cat-label { color: #09090b; }
 
-        /* Gallery — two equal columns, 16px gap, square cards (shared ProjectCard) */
+        /* Gallery, two equal columns, 16px gap, square cards (shared ProjectCard) */
         .works-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));

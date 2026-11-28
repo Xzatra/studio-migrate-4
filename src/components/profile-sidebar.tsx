@@ -13,7 +13,7 @@ import {
 import { KSLogo } from "@/components/ks-logo";
 
 /*
- * Profile sidebar — near-black #151515 panel, exact reference measurements.
+ * Profile sidebar, near-black #151515 panel, exact reference measurements.
  * Identity: Khuram Shahzad, GHL Specialist.
  * Yellow accent (#FFDA57): Book a Call button (black text) + small active-nav
  * indicator. Cover uses a black-to-charcoal gradient with a subtle yellow

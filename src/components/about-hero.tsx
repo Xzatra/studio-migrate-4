@@ -1,5 +1,5 @@
 /*
- * About hero — a rotating ring of square portfolio thumbnails (slight varied
+ * About hero, a rotating ring of square portfolio thumbnails (slight varied
  * tilts, layered shadows, lift on hover, pause on hover), a centred label +
  * heading + description + booking CTA inside the ring, and a full-width
  * oversized wordmark whose letters slide up one by one on load.

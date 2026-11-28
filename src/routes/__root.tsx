@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Khuram Shahzad — GoHighLevel Specialist & AI Automation Expert" },
+      { title: "Khuram Shahzad | GoHighLevel Specialist & AI Automation Expert" },
       {
         name: "description",
         content:
@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Khuram Shahzad" },
       {
         property: "og:title",
-        content: "Khuram Shahzad — GoHighLevel Specialist & AI Automation Expert",
+        content: "Khuram Shahzad | GoHighLevel Specialist & AI Automation Expert",
       },
       {
         property: "og:description",

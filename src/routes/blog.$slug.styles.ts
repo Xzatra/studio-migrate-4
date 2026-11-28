@@ -43,7 +43,7 @@ export const blogArticleStyles = `
   }
   .ba-back-icon { width: 16px; height: 16px; }
 
-  /* Cover image — full width, 516px desktop, 48px radius */
+  /* Cover image, full width, 516px desktop, 48px radius */
   .ba-cover {
     width: 100%;
     height: 516px;

@@ -4,7 +4,7 @@ import { useInView } from "@/hooks/use-in-view";
 import type { LegalPageConfig } from "@/lib/legal-config";
 
 /*
- * Reusable legal page template — Privacy Policy & Terms of Service.
+ * Reusable legal page template, Privacy Policy & Terms of Service.
  *
  * Uses the shared shell (sticky LEFT sidebar, gutters, dotted texture,
  * responsive black header, top status bar) which is provided by the
@@ -37,7 +37,7 @@ export function LegalPage({ config }: { config: LegalPageConfig }) {
               <span className="legal-crumb-current">{config.breadcrumb}</span>
             </nav>
 
-            {/* Title — one semantic H1 */}
+            {/* Title, one semantic H1 */}
             <h1 id="legal-title" className="legal-title">
               {config.title}
             </h1>
@@ -59,7 +59,7 @@ export function LegalPage({ config }: { config: LegalPageConfig }) {
                 <span className="legal-num-pill" aria-hidden="true">
                   {block.number}
                 </span>
-                {/* Block heading (h2 — one H1 above) */}
+                {/* Block heading (h2, one H1 above) */}
                 <h2 className="legal-block-heading">{block.heading}</h2>
               </div>
 

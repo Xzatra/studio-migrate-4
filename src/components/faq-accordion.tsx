@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 
 /*
- * Shared FAQ accordion — used by the homepage FAQ section and the service
+ * Shared FAQ accordion, used by the homepage FAQ section and the service
  * detail pages so both always look and behave the same.
  */
 

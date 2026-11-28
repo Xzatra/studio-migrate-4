@@ -68,7 +68,7 @@ function press(level: Level) {
     click(strong ? 0.35 : 0.22);
     tone(strong ? 520 : 900, strong ? 260 : 480, strong ? 0.07 : 0.045, 0.06, "sine");
   } catch {
-    /* audio unavailable — ignore */
+    /* audio unavailable, ignore */
   }
 }
 
@@ -81,7 +81,7 @@ function release() {
 }
 
 /* Sound on the main call-to-action buttons and the site navigation (sidebar +
-   mobile menu) — not on cards, icons or other clickable elements.
+   mobile menu), not on cards, icons or other clickable elements.
    Booking (yellow) gets the stronger tone; nav links get a lighter tick. */
 const STRONG = ".btn-yellow, .hero-cta-shine, [data-haptic='strong']";
 const NAV =

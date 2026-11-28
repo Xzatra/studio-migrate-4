@@ -15,7 +15,7 @@ const SITE_ORIGIN = "https://khuramshahzad.com";
 export const Route = createFileRoute("/blog/$slug/")({
   head: ({ params }) => {
     const article = blogArticleBySlug(params.slug);
-    const title = article ? `${article.title} — Khuram Shahzad` : "Article — Khuram Shahzad";
+    const title = article ? `${article.title} | Khuram Shahzad` : "Article | Khuram Shahzad";
     const description = article?.excerpt ?? "A practical GoHighLevel guide by Khuram Shahzad.";
     return {
       meta: [
@@ -122,7 +122,7 @@ type ArticleDetailProps = {
 function ArticleDetail({ article, related }: ArticleDetailProps) {
   const [copied, setCopied] = useState(false);
 
-  // Absolute canonical URL for this article — built server-side so the share
+  // Absolute canonical URL for this article, built server-side so the share
   // links are never empty. Used for both LinkedIn share and Copy Link.
   const absoluteUrl = `${SITE_ORIGIN}/blog/${article.slug}`;
 

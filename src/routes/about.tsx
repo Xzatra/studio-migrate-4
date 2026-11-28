@@ -10,13 +10,13 @@ import { AboutExperience } from "@/components/about-experience";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Khuram Shahzad — GoHighLevel Specialist & Founder of KDM Growth" },
+      { title: "About Khuram Shahzad | GoHighLevel Specialist & Founder of KDM Growth" },
       {
         name: "description",
         content:
           "I'm Khuram Shahzad, a GoHighLevel specialist and founder of KDM Growth. I build connected CRM systems, lead generation, automation, and training that help businesses follow through.",
       },
-      { property: "og:title", content: "About Khuram Shahzad — GoHighLevel Specialist" },
+      { property: "og:title", content: "About Khuram Shahzad | GoHighLevel Specialist" },
       {
         property: "og:description",
         content:

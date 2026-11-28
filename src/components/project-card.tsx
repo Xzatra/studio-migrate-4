@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { WorkProject } from "@/lib/works-config";
 
 /*
- * Shared project card — used by the homepage Featured Projects grid,
+ * Shared project card, used by the homepage Featured Projects grid,
  * the /works listing, and the related-works section on project detail pages.
  *
  * Behaviour:
@@ -36,7 +36,7 @@ export function ProjectCard({ project, revealDelay, className }: ProjectCardProp
           ? ({ "--pc-delay": `${revealDelay}ms` } as React.CSSProperties)
           : undefined
       }
-      aria-label={`${project.name} — view project`}
+      aria-label={`${project.name}, view project`}
     >
       <div className="pc-card-media">
         <img src={project.image} alt={project.alt} loading="lazy" className="pc-card-img" />

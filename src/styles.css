@@ -73,7 +73,7 @@
 :root {
   --radius: 1rem;
 
-  /* Neutral palette — no blue tint */
+  /* Neutral palette, no blue tint */
   --background: oklch(1 0 0); /* #FFFFFF */
   --foreground: oklch(0.145 0 0); /* near-black text */
 
@@ -121,7 +121,7 @@
   --gutter-bg: oklch(0.981 0 0); /* #F9F9F9 outer gutters */
   --main-frame: oklch(1 0 0); /* pure white */
 
-  /* Shared design-system palette (all subsequent sections) — exact hex targets */
+  /* Shared design-system palette (all subsequent sections), exact hex targets */
   --text-primary: oklch(0.1408 0.0044 285.82); /* #09090B */
   --text-secondary: oklch(0.4419 0.0146 285.79); /* #52525B */
   --text-muted: oklch(0.7118 0.0129 286.07); /* #A1A1AA */
@@ -130,7 +130,7 @@
   --control-dark: oklch(0.2739 0.0055 286.03); /* #27272A */
   --divider: oklch(0.9197 0.004 286.32); /* #E4E4E7 */
 
-  /* Brand yellow — used sparingly (~10% of the interface) */
+  /* Brand yellow, used sparingly (~10% of the interface) */
   --brand-yellow: #ffda57;
   --brand-yellow-deep: oklch(0.82 0.16 82);
   --yellow-ink: oklch(0.2 0.02 80);
@@ -304,7 +304,7 @@
   mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
 }
 
-/* Sidebar cover — black-to-charcoal gradient with a subtle brand-yellow accent.
+/* Sidebar cover, black-to-charcoal gradient with a subtle brand-yellow accent.
  * Used when no real cover image is supplied. Kept restrained; no face is stretched. */
 .sidebar-cover {
   background:
@@ -376,7 +376,7 @@
   }
 }
 
-/* Primary brand CTA: yellow with depth — top light, inner highlight, darker
+/* Primary brand CTA: yellow with depth, top light, inner highlight, darker
    lower edge and a soft lift shadow so it matches the dark buttons' finish. */
 @utility btn-yellow {
   display: inline-flex;
@@ -424,7 +424,7 @@
   }
 }
 
-/* Typography helpers — fluid where helpful, preserving the desktop calibration */
+/* Typography helpers, fluid where helpful, preserving the desktop calibration */
 @utility heading-main {
   font-size: clamp(30px, 4.2vw, 48px);
   line-height: clamp(34px, 4.6vw, 52px);
@@ -659,7 +659,7 @@
   }
 }
 
-/* Statistic gradient text — clipped to the text fill */
+/* Statistic gradient text, clipped to the text fill */
 .process-stat-figure {
   background-image: linear-gradient(109deg, #ffffff 43%, rgba(255, 255, 255, 0.7) 100%);
   -webkit-background-clip: text;
@@ -785,7 +785,7 @@
   }
 }
 
-/* Template "pixels texture" for the outer gutters — visible at every breakpoint */
+/* Template "pixels texture" for the outer gutters, visible at every breakpoint */
 .bg-dotted-texture {
   overflow: hidden;
 }
@@ -899,7 +899,7 @@
 }
 
 /* ───────────────────────────────────────────────────────────────────────────
-   Unified button system — every CTA on the site shares one shape, one finish
+   Unified button system, every CTA on the site shares one shape, one finish
    and one set of animations. Dark is the default; yellow (brand 10%) is used
    only for booking actions. Doubled selectors outrank component-scoped styles.
    ─────────────────────────────────────────────────────────────────────────── */
@@ -1018,7 +1018,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* Soft, feathered band — many stops so the edges never look hard */
+  /* Soft, feathered band, many stops so the edges never look hard */
   background: linear-gradient(
     105deg,
     oklch(1 0 0 / 0) 15%,

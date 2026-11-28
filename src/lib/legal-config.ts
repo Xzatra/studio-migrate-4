@@ -1,5 +1,5 @@
 /*
- * Legal page content — Privacy Policy & Terms of Service.
+ * Legal page content, Privacy Policy & Terms of Service.
  *
  * Based on the KDM Growth LLC terms published at kdmgrowth.com, adapted for
  * this website (strategy-call booking, contact form, GoHighLevel services).

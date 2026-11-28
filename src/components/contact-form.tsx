@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Mail, User } from "lucide-react";
 
 /*
- * Contact form — shared by the homepage footer and the /contact page.
+ * Contact form, shared by the homepage footer and the /contact page.
  *
  * The form is NOT connected to a real submission endpoint yet. The GHL form
  * ID hook below is a single obvious integration point: when supplied, wire
@@ -12,7 +12,7 @@ import { Mail, User } from "lucide-react";
 
 export const contactFormConfig = {
   email: "support@kdmgrowth.com",
-  // GHL form integration hook — paste the GHL form ID / submission endpoint
+  // GHL form integration hook, paste the GHL form ID / submission endpoint
   // here when supplied. Leave empty to keep the form local-only.
   ghlFormId: "",
   submitEndpoint: "",
@@ -66,7 +66,7 @@ export function ContactForm({ forceH1 = false }: { forceH1?: boolean } = {}) {
   return (
     <div className="cf-form-panel">
       <div className="cf-form-content">
-        {/* Heading — desktop line break after "build" */}
+        {/* Heading, desktop line break after "build" */}
         {forceH1 ? (
           <h1 id="contact-heading" className="cf-heading">
             {headingHead}
@@ -152,7 +152,7 @@ export function ContactForm({ forceH1 = false }: { forceH1?: boolean } = {}) {
 
           {status === "success" && (
             <p className="cf-status cf-status-success" role="status">
-              Thanks — your message has been sent.
+              Thanks, your message has been sent.
             </p>
           )}
           {status === "error" && (

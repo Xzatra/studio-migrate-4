@@ -75,7 +75,7 @@ export function AnimatedImageStrip() {
         <span className="flex-1 border-t border-dotted border-[#E4E4E7]" />
       </div>
 
-      {/* Marquee viewport — compact, centered. A horizontal mask fades the
+      {/* Marquee viewport, compact, centered. A horizontal mask fades the
           center logos to full visibility and gradually fades both edges. */}
       <div className="relative w-full overflow-hidden flex items-center h-[34px] sm:h-[42px] lg:h-[48px] trust-strip-mask">
         {/* Marquee track: two identical groups animating 0 -> -50% for seamless looping */}

@@ -123,34 +123,34 @@ function HomepageSectionOne() {
               </div>
             </div>
 
-            {/* Section 2: Featured Projects — inside the main content column */}
+            {/* Section 2: Featured Projects, inside the main content column */}
             <FeaturedProjects />
 
-            {/* Section 3: Services — inside the main content column */}
+            {/* Section 3: Services, inside the main content column */}
             <Services />
 
-            {/* Section 4: Process — inside the main content column */}
+            {/* Section 4: Process, inside the main content column */}
             <Process />
 
-            {/* Section 5: Experience — inside the main content column */}
+            {/* Section 5: Experience, inside the main content column */}
             <Experience />
 
-            {/* Section 6: Philosophy — inside the main content column */}
+            {/* Section 6: Philosophy, inside the main content column */}
             <Philosophy />
 
-            {/* Section 7: Testimonials — inside the main content column */}
+            {/* Section 7: Testimonials, inside the main content column */}
             <Testimonials />
 
-            {/* Section 8: Toolkits — inside the main content column */}
+            {/* Section 8: Toolkits, inside the main content column */}
             <Toolkits />
 
-            {/* Section 9: Blog Preview — inside the main content column */}
+            {/* Section 9: Blog Preview, inside the main content column */}
             <BlogPreview />
 
-            {/* Section 10: FAQs — inside the main content column */}
+            {/* Section 10: FAQs, inside the main content column */}
             <Faqs />
 
-            {/* Section 11: Contact CTA + Footer — inside the main content column */}
+            {/* Section 11: Contact CTA + Footer, inside the main content column */}
             <ContactFooter />
           </main>
         </div>

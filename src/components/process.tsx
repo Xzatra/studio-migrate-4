@@ -1,13 +1,13 @@
 import { useInView } from "@/hooks/use-in-view";
 
 /*
- * Process section (Section 4) — refined to match the reference.
+ * Process section (Section 4), refined to match the reference.
  * Built inside the existing main content column using the shared design system.
  *
  * Order: Process label → heading + description + "04 Steps" counter → four steps
  *        → dark statistics panel. Restrained scroll-triggered reveals.
  *
- * The stat figure uses the stated "100+ professionals trained" claim — kept in config
+ * The stat figure uses the stated "100+ professionals trained" claim, kept in config
  * and clearly flagged. Do not present it as a real client result.
  */
 
@@ -48,7 +48,7 @@ const steps: Step[] = [
 const processIntro =
   "I start with how your leads arrive and move through the business, then build the GoHighLevel setup around that real journey.";
 
-// Statistics panel content — uses Khuram's stated figure (100+ professionals
+// Statistics panel content, uses Khuram's stated figure (100+ professionals
 // trained). Do not replace with unverified template percentages.
 const statContent = {
   stat: "100+",
@@ -178,7 +178,7 @@ export function Process() {
               </p>
             </div>
 
-            {/* Right: "04 Steps" counter — aligned with the top of the heading */}
+            {/* Right: "04 Steps" counter, aligned with the top of the heading */}
             <span
               className="process-counter shrink-0 lg:text-right font-medium"
               style={{

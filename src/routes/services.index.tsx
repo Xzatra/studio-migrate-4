@@ -15,17 +15,17 @@ import { Check } from "lucide-react";
 export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
-      { title: "GoHighLevel Services — Khuram Shahzad" },
+      { title: "GoHighLevel Services | Khuram Shahzad" },
       {
         name: "description",
         content:
-          "GoHighLevel CRM setup, automation and AI agents, funnels and websites, and Google & Meta ads — connected so each enquiry has a clear next step.",
+          "GoHighLevel CRM setup, automation and AI agents, funnels and websites, and Google & Meta ads, connected so each enquiry has a clear next step.",
       },
-      { property: "og:title", content: "GoHighLevel Services — Khuram Shahzad" },
+      { property: "og:title", content: "GoHighLevel Services | Khuram Shahzad" },
       {
         property: "og:description",
         content:
-          "GoHighLevel CRM setup, automation and AI agents, funnels and websites, and Google & Meta ads — connected so each enquiry has a clear next step.",
+          "GoHighLevel CRM setup, automation and AI agents, funnels and websites, and Google & Meta ads, connected so each enquiry has a clear next step.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

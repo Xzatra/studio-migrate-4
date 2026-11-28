@@ -126,7 +126,7 @@ export function BookingCalendar() {
 
   return (
     <div className="bk-panel">
-      {/* Step 1 — day */}
+      {/* Step 1, day */}
       <div className="flex items-center justify-between gap-4">
         <p className="text-[14px] font-medium tracking-[-0.28px] text-text-primary">
           {new Date(windowStart).toLocaleDateString([], { month: "long", year: "numeric" })}
@@ -187,7 +187,7 @@ export function BookingCalendar() {
         })}
       </div>
 
-      {/* Step 2 — time */}
+      {/* Step 2, time */}
       <div className="mt-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[14px] font-medium tracking-[-0.28px] text-text-primary">
@@ -237,7 +237,7 @@ export function BookingCalendar() {
         </div>
       </div>
 
-      {/* Step 3 — details */}
+      {/* Step 3, details */}
       {selectedSlot && (
         <form onSubmit={onSubmit} className="mt-8 border-t border-dashed border-divider pt-8">
           <p className="text-[14px] text-text-secondary">

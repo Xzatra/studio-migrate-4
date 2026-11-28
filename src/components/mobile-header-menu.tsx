@@ -143,7 +143,7 @@ export function MobileHeaderAndMenu() {
 
   return (
     <div className="lg:hidden sticky top-0 z-30 bg-white w-full px-2 sm:px-3 pt-2 sm:pt-3 pb-1">
-      {/* Compact black header pill — pinned to the top while the main content scrolls */}
+      {/* Compact black header pill, pinned to the top while the main content scrolls */}
       <div className="flex items-center justify-between p-1.5 sm:p-2 bg-[#151515] text-white rounded-[20px] sm:rounded-[24px]">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 px-1">
           <Avatar size={36} />

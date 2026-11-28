@@ -8,7 +8,7 @@ import { portfolioConfig } from "@/lib/portfolio-config";
 import { BookingCalendar } from "@/components/booking-calendar";
 
 /*
- * /book — "Book a Strategy Call" page.
+ * /book, "Book a Strategy Call" page.
  *
  * Reuses the shared shell (sticky LEFT sidebar, gutters, dotted texture,
  * responsive black header, top status bar) and the shared footer once.
@@ -23,13 +23,13 @@ import { BookingCalendar } from "@/components/booking-calendar";
 export const Route = createFileRoute("/book")({
   head: () => ({
     meta: [
-      { title: "Book a Strategy Call — Khuram Shahzad" },
+      { title: "Book a Strategy Call | Khuram Shahzad" },
       {
         name: "description",
         content:
           "Book a strategy call with Khuram Shahzad to talk through your GoHighLevel setup, lead follow-up, funnels, and AI automation.",
       },
-      { property: "og:title", content: "Book a Strategy Call — Khuram Shahzad" },
+      { property: "og:title", content: "Book a Strategy Call | Khuram Shahzad" },
       {
         property: "og:description",
         content:

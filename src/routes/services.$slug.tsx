@@ -12,7 +12,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 export const Route = createFileRoute("/services/$slug")({
   head: ({ params }) => {
     const detail = getServiceDetail(params.slug);
-    const title = detail ? `${detail.name} — Khuram Shahzad` : "Service — Khuram Shahzad";
+    const title = detail ? `${detail.name} | Khuram Shahzad` : "Service | Khuram Shahzad";
     const description = detail?.tagline ?? "GoHighLevel services by Khuram Shahzad.";
     return {
       meta: [
@@ -138,7 +138,7 @@ function ServiceDetailPage() {
           letter-spacing: -0.28px;
         }
 
-        /* Title — 64px/64px, weight 500, -3.2px */
+        /* Title, 64px/64px, weight 500, -3.2px */
         .svc-detail-title {
           margin: 0;
           font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -244,7 +244,7 @@ function ServiceDetailPage() {
           padding-top: 6px;
         }
 
-        /* FAQ — mirrors the homepage FAQ layout */
+        /* FAQ, mirrors the homepage FAQ layout */
         .svc-faq {
           display: grid;
           grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -473,7 +473,7 @@ function ServiceDetail({ detail }: ServiceDetailProps) {
               <p className="svc-para">{detail.approachBody}</p>
             </div>
 
-            {/* FAQ — same accordion as the homepage */}
+            {/* FAQ, same accordion as the homepage */}
             <div className="svc-faq">
               <div className="svc-faq-head">
                 <span className="section-label">FAQ</span>

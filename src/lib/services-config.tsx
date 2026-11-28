@@ -3,7 +3,7 @@
  *  - the homepage Services section (two-column card grid), and
  *  - the /services page (four full-width stacked cards).
  *
- * No prices, "From" labels, "/project" suffixes, or per-card CTAs — booking
+ * No prices, "From" labels, "/project" suffixes, or per-card CTAs, booking
  * actions live in the shared sidebar / contact section only.
  *
  * Approved content for khuramshahzad.com.

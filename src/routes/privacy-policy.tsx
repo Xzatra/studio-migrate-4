@@ -7,25 +7,25 @@ import { LegalPage } from "@/components/legal-page";
 import { privacyPolicyConfig } from "@/lib/legal-config";
 
 /*
- * /privacy-policy — uses the shared shell (sticky LEFT sidebar, gutters,
+ * /privacy-policy, uses the shared shell (sticky LEFT sidebar, gutters,
  * dotted texture, responsive black header, top status bar) and the reusable
  * LegalPage template. Shared footer rendered once.
  *
  * NOTE: The policy content is editable draft text. No approved legal wording
- * has been supplied — review and replace before publishing.
+ * has been supplied, review and replace before publishing.
  */
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — Khuram Shahzad" },
+      { title: "Privacy Policy | Khuram Shahzad" },
       {
         name: "description",
         content:
-          "Privacy Policy for khuramshahzad.com — how information is collected, used, and protected.",
+          "Privacy Policy for khuramshahzad.com, how information is collected, used, and protected.",
       },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Privacy Policy — Khuram Shahzad" },
+      { property: "og:title", content: "Privacy Policy | Khuram Shahzad" },
       {
         property: "og:description",
         content: "How information is collected, used, and protected.",
@@ -64,7 +64,7 @@ function PrivacyPolicyPage() {
           <main className="flex-1 min-w-0 flex flex-col border-t border-[#E4E4E7] lg:border-t-0 lg:border-l lg:border-[#E4E4E7]">
             <TopStatusBar />
 
-            {/* Reusable legal page template — Privacy Policy */}
+            {/* Reusable legal page template, Privacy Policy */}
             <LegalPage config={privacyPolicyConfig} />
 
             {/* Shared footer */}

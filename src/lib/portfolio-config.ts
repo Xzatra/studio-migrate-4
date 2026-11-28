@@ -1,6 +1,6 @@
 // Central configuration for personal details, navigation, and assets
 //
-// IDENTITY: Khuram Shahzad — GoHighLevel Specialist & AI Automation Expert.
+// IDENTITY: Khuram Shahzad | GoHighLevel Specialist & AI Automation Expert.
 // Assets below are flagged placeholders until Khuram's uploaded portrait/cover
 // are supplied. `assets.avatar` is intentionally empty: the sidebar and hero
 // render a KS monogram fallback until the portrait URL is pasted here.
@@ -47,7 +47,7 @@ export const portfolioConfig = {
     },
     bookingCta: "Book a Call",
     bookingUrl: "/book", // Internal booking page (calendar embed pending)
-    // External live calendar — used as the fallback on the /book page until the
+    // External live calendar, used as the fallback on the /book page until the
     // native calendar embed is connected.
     externalBookingUrl: "https://khuramshahzad.com/book",
   },
@@ -74,10 +74,10 @@ export const portfolioConfig = {
     { name: "Instagram", url: "https://www.instagram.com/iamkhurams/", icon: "Instagram" },
     { name: "Facebook", url: "https://www.facebook.com/iamkhuramshahzad/", icon: "Facebook" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/iamkhurams/", icon: "LinkedIn" },
-    // YouTube — channel linked from the KDM Growth website footer.
+    // YouTube, channel linked from the KDM Growth website footer.
     { name: "YouTube", url: "https://www.youtube.com/@iamkhuramshahzad", icon: "YouTube" },
   ],
-  // Client logo trust strip — six distinct brand logos imported into site assets.
+  // Client logo trust strip, six distinct brand logos imported into site assets.
   // Repeats the set in the animation track to create a seamless loop.
   clientLogos: [
     {

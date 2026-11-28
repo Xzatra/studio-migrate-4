@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
- * HlsVideoPlayer — shared video player that plays both direct MP4 sources and
+ * HlsVideoPlayer, shared video player that plays both direct MP4 sources and
  * HLS master playlists (.m3u8). Uses hls.js when the browser does not support
  * HLS natively (Chrome/Firefox); falls back to native HLS on Safari.
  *
@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
  * video is stopped/paused when the `key` changes (caller swaps the element
  * via `key={item.id}` so this component remounts cleanly).
  *
- * Content stays visible by default — the poster frame shows before playback.
+ * Content stays visible by default, the poster frame shows before playback.
  */
 
 export function HlsVideoPlayer({
@@ -45,7 +45,7 @@ export function HlsVideoPlayer({
       return;
     }
 
-    // Native HLS (Safari/iOS) — just set the source.
+    // Native HLS (Safari/iOS), just set the source.
     if (video.canPlayType("application/vnd.apple.mpegurl")) {
       video.src = src;
       tryPlay();

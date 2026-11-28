@@ -16,7 +16,7 @@ import { useInView } from "@/hooks/use-in-view";
  * ready (the `philosophy-ready` class is added after mount). If JS or the
  * IntersectionObserver is unavailable, content stays fully visible.
  *
- * Copy is temporary demo content — kept in config and clearly flagged.
+ * Copy is temporary demo content, kept in config and clearly flagged.
  */
 
 const philosophyConfig = {
@@ -71,7 +71,7 @@ export function Philosophy() {
         {/* Full-panel black overlay at 20% opacity */}
         <div aria-hidden="true" className="philosophy-overlay" />
 
-        {/* Content layer — above the overlay. Vertical space-between. */}
+        {/* Content layer, above the overlay. Vertical space-between. */}
         <div className="philosophy-content">
           {/* White pill label near the panel top (upper-left) */}
           <span
@@ -91,7 +91,7 @@ export function Philosophy() {
             }`}
             style={{ animationDelay: "120ms" }}
           >
-            {/* Heading — word-by-word staggered reveal */}
+            {/* Heading, word-by-word staggered reveal */}
             <h2 id="philosophy-heading" ref={heading.ref} className="philosophy-heading">
               {headingWords.map((word, i) => (
                 <span
@@ -201,7 +201,7 @@ export function Philosophy() {
           white-space: nowrap;
         }
 
-        /* ── Lower content group — centred ── */
+        /* ── Lower content group, centred ── */
         .philosophy-lower {
           display: flex;
           flex-direction: column;
@@ -210,7 +210,7 @@ export function Philosophy() {
           width: 100%;
         }
 
-        /* Heading — centred */
+        /* Heading, centred */
         .philosophy-heading {
           margin: 0;
           color: #FFFFFF;

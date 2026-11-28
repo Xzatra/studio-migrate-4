@@ -7,26 +7,26 @@ import { LegalPage } from "@/components/legal-page";
 import { termsOfServiceConfig } from "@/lib/legal-config";
 
 /*
- * /terms-of-service — uses the shared shell (sticky LEFT sidebar, gutters,
+ * /terms-of-service, uses the shared shell (sticky LEFT sidebar, gutters,
  * dotted texture, responsive black header, top status bar) and the reusable
  * LegalPage template. Shared footer rendered once.
  *
  * NOTE: The terms content is editable draft text. No approved legal wording,
- * payment terms, or governing-law details have been supplied — review and
+ * payment terms, or governing-law details have been supplied, review and
  * replace before publishing.
  */
 
 export const Route = createFileRoute("/terms-of-service")({
   head: () => ({
     meta: [
-      { title: "Terms of Service — Khuram Shahzad" },
+      { title: "Terms of Service | Khuram Shahzad" },
       {
         name: "description",
         content:
-          "Terms of Service for khuramshahzad.com — the terms governing use of the website and services.",
+          "Terms of Service for khuramshahzad.com, the terms governing use of the website and services.",
       },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Terms of Service — Khuram Shahzad" },
+      { property: "og:title", content: "Terms of Service | Khuram Shahzad" },
       {
         property: "og:description",
         content: "The terms governing use of the website and services.",
@@ -65,7 +65,7 @@ function TermsOfServicePage() {
           <main className="flex-1 min-w-0 flex flex-col border-t border-[#E4E4E7] lg:border-t-0 lg:border-l lg:border-[#E4E4E7]">
             <TopStatusBar />
 
-            {/* Reusable legal page template — Terms of Service */}
+            {/* Reusable legal page template, Terms of Service */}
             <LegalPage config={termsOfServiceConfig} />
 
             {/* Shared footer */}

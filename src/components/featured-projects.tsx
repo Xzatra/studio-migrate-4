@@ -2,7 +2,7 @@ import { ProjectCard } from "@/components/project-card";
 import { worksProjects } from "@/lib/works-config";
 
 /*
- * Featured Projects section (Section 2 — homepage, immediately after the hero).
+ * Featured Projects section (Section 2, homepage, immediately after the hero).
  *
  * Reuses the shared worksProjects records (same six images, same slugs) so the
  * homepage cards open the real /works/$slug detail pages via the shared
@@ -126,7 +126,7 @@ export function FeaturedProjects() {
           min-width: 0;
         }
 
-        /* "Latest Projects" pill — dark gradient, 36px */
+        /* "Latest Projects" pill, dark gradient, 36px */
         .fp-pill {
           display: inline-flex;
           align-items: center;

@@ -14,7 +14,7 @@ import { useInView } from "@/hooks/use-in-view";
  *    vertically centred. Connectors are separate 48px dashed lines BETWEEN rows.
  *  - Centred "Let's Work Together" action below the inner panel.
  *
- * Roles are temporary template/demo content — kept in config and clearly
+ * Roles are temporary template/demo content, kept in config and clearly
  * flagged. Do not present them as verified employment history.
  */
 
@@ -235,7 +235,7 @@ export function Experience() {
           color: #71717A;
         }
 
-        /* Centre marker column — dot vertically centred, no margin-top */
+        /* Centre marker column, dot vertically centred, no margin-top */
         .experience-markercol {
           display: flex;
           align-items: center;

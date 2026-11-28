@@ -12,7 +12,7 @@ export function TopStatusBar() {
     <header className="w-full flex flex-wrap items-center justify-between gap-3 px-3 sm:px-4 lg:px-6 py-3 sm:py-4 lg:py-6 min-h-[64px] sm:min-h-[88px] lg:h-[112px]">
       {/* Left Rounded Capsule: Monogram + Handle + Availability in #F4F4F5 */}
       <div className="inline-flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 bg-[#F4F4F5] rounded-[18px] sm:rounded-[22px] lg:rounded-[24px] max-w-full">
-        {/* Monogram / brand logo — KS brand variant on its own white tile */}
+        {/* Monogram / brand logo, KS brand variant on its own white tile */}
         <a
           href="/"
           className="flex items-center justify-center w-9 h-9 sm:w-[44px] sm:h-[44px] lg:w-[48px] lg:h-[48px] rounded-[12px] sm:rounded-[14px] lg:rounded-[16px] overflow-hidden bg-white shrink-0 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-brand-yellow)]"
@@ -21,7 +21,7 @@ export function TopStatusBar() {
           <KSLogo variant="brand" withShadow style={{ width: 24, height: 24 }} />
         </a>
 
-        {/* Social handle pill — links to the real Instagram URL */}
+        {/* Social handle pill, links to the real Instagram URL */}
         <a
           href={person.socialUrl}
           target="_blank"
@@ -43,7 +43,7 @@ export function TopStatusBar() {
         </div>
       </div>
 
-      {/* Right Certification Badges — side by side, 20px gap, optically centered.
+      {/* Right Certification Badges, side by side, 20px gap, optically centered.
           GoHighLevel (Certified Admin) ~72px tall, Google Partner ~56px tall on desktop.
           Heights scale down on tablet/mobile to stay readable without crowding. */}
       <div className="flex items-center gap-5 shrink-0 ml-auto pr-1 sm:pr-2">
@@ -115,7 +115,7 @@ export function CentralHero() {
               boxShadow: "0 4px 10px -4px rgba(0,0,0,0.5), 0 8px 14px -2px rgba(0,0,0,0.25)",
             }}
           >
-            {/* Decorative highlight overlay — same radius, pointer-events none */}
+            {/* Decorative highlight overlay, same radius, pointer-events none */}
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
@@ -125,14 +125,14 @@ export function CentralHero() {
                   "radial-gradient(75% 50% at 27.7% 7.9%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%)",
               }}
             />
-            {/* Logo sits above the overlay so its white stays clean — 28px for legible geometry */}
+            {/* Logo sits above the overlay so its white stays clean, 28px for legible geometry */}
             <KSLogo variant="white" className="relative z-10" style={{ width: 28, height: 28 }} />
           </span>
           <span>{person.heroHeadingLine2}</span>
         </span>
       </h1>
 
-      {/* Supporting paragraph — centered, max ~620px, readable gray */}
+      {/* Supporting paragraph, centered, max ~620px, readable gray */}
       <p
         className="mt-6 sm:mt-8 text-center text-[#52525B]"
         style={{
@@ -146,13 +146,13 @@ export function CentralHero() {
         {person.heroParagraph}
       </p>
 
-      {/* Booking CTA pill — below the subheadline, centered, no logo/avatar */}
+      {/* Booking CTA pill, below the subheadline, centered, no logo/avatar */}
       <Link to={person.featuredProject.url} className="hero-cta-shine mt-5 sm:mt-6 lg:mt-8">
         <span>{person.featuredProject.text}</span>
         <ArrowUpRight aria-hidden="true" />
       </Link>
 
-      {/* Proof line — verified credentials only */}
+      {/* Proof line, verified credentials only */}
       <p className="mt-4 text-center text-[12px] sm:text-[13px] leading-[18px] font-medium tracking-[-0.01em] text-[#71717A]">
         Certified Admin · Google Partner · 15+ years in digital marketing · 100+ professionals
         trained

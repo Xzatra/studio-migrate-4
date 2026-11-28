@@ -11,7 +11,7 @@ import { useEffect, useRef } from "react";
 export const Route = createFileRoute("/works/$slug")({
   head: ({ params }) => {
     const project = worksProjects.find((p) => p.slug === params.slug);
-    const title = project ? `${project.name} — Khuram Shahzad` : "Project — Khuram Shahzad";
+    const title = project ? `${project.name} | Khuram Shahzad` : "Project | Khuram Shahzad";
     const description = project?.description ?? "Selected project by Khuram Shahzad.";
     return {
       meta: [
@@ -126,7 +126,7 @@ function WorksProjectPage() {
         }
         .work-detail-back-icon { width: 16px; height: 16px; }
 
-        /* Hero image — full width, 516px desktop, 48px radius, cover */
+        /* Hero image, full width, 516px desktop, 48px radius, cover */
         .work-detail-hero {
           width: 100%;
           height: 516px;
@@ -142,7 +142,7 @@ function WorksProjectPage() {
           object-position: 50% 50%;
         }
 
-        /* Title — 64px/64px, weight 500, -3.2px */
+        /* Title, 64px/64px, weight 500, -3.2px */
         .work-detail-title {
           margin: 0;
           font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -154,7 +154,7 @@ function WorksProjectPage() {
           text-align: center;
         }
 
-        /* Body — first row two equal columns, 40px gap */
+        /* Body, first row two equal columns, 40px gap */
         .work-detail-body {
           display: flex;
           flex-direction: column;
@@ -247,7 +247,7 @@ function WorksProjectPage() {
           color: #52525b;
         }
 
-        /* Full-width image — 1.97:1 */
+        /* Full-width image, 1.97:1 */
         .work-support-full {
           width: 100%;
           aspect-ratio: 1.97 / 1;
@@ -651,12 +651,12 @@ function ProjectDetail({ project }: ProjectDetailProps) {
               </figure>
             )}
 
-            {/* Results panel — qualitative observations only, no numerical metrics */}
+            {/* Results panel, qualitative observations only, no numerical metrics */}
             <div className="work-results">
               <div className="work-results-intro">
                 <h2 className="work-h-major">Outcome</h2>
                 <p className="work-para" style={{ marginTop: "12px" }}>
-                  What changed after the work — described qualitatively, not as measured figures.
+                  What changed after the work, described qualitatively, not as measured figures.
                 </p>
               </div>
               <div className="work-results-grid">

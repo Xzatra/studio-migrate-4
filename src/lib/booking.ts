@@ -1,4 +1,4 @@
-// Strategy-call booking helpers — live calendar availability + booking submit.
+// Strategy-call booking helpers, live calendar availability + booking submit.
 
 const BOOKING_API_URL = "https://backend.leadconnectorhq.com";
 const VIBE_API_URL = "https://backend.leadconnectorhq.com/vibe-ai";

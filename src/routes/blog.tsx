@@ -9,13 +9,13 @@ import { createFileRoute, Outlet } from "@tanstack/react-router";
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
-      { title: "Blog — Khuram Shahzad" },
+      { title: "Blog | Khuram Shahzad" },
       {
         name: "description",
         content:
           "Practical guides on GoHighLevel CRM setup, follow-up automation, AI agents and funnels for small businesses.",
       },
-      { property: "og:title", content: "Blog — Khuram Shahzad" },
+      { property: "og:title", content: "Blog | Khuram Shahzad" },
       {
         property: "og:description",
         content:

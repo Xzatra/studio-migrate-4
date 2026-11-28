@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 
 /*
- * About Philosophy panel — distinct from the homepage Philosophy section.
+ * About Philosophy panel, distinct from the homepage Philosophy section.
  * Image-backed panel (max-width 1000px) with a 480px-wide stack of two light
  * cards on the right. Intro card + body card (paragraphs, 80px gap, checklist,
  * "Talk With Me" button linking to /book). Khuram-specific content.

@@ -7,13 +7,13 @@ import { ContactFooter } from "@/components/contact-footer";
 import { ArrowUpRight, Plus } from "lucide-react";
 
 /*
- * /academy — GHL Growth Success Academy overview.
+ * /academy, GHL Growth Success Academy overview.
  *
  * Reuses the shared shell (sticky LEFT sidebar, gutters, dotted texture,
  * responsive black header, top status bar) and the shared footer once.
  *
  * This page guides visitors to the existing academy enrolment/waitlist site
- * (https://kdmgrowth.academy/) — it does NOT invent an on-site checkout,
+ * (https://kdmgrowth.academy/), it does NOT invent an on-site checkout,
  * specific class weekdays, pricing, or income guarantees.
  */
 
@@ -40,7 +40,7 @@ const buildCards: BuildCard[] = [
   {
     id: "crm-pipelines",
     title: "CRM & Pipelines",
-    desc: "Contacts, opportunities, and calendars — set up the way a real team uses them.",
+    desc: "Contacts, opportunities and calendars set up the way a real team uses them.",
   },
   {
     id: "funnels-websites",
@@ -84,7 +84,7 @@ const academyFaqs: AcademyFaq[] = [
     id: "prereqs",
     question: "Do I need experience before I start?",
     answer:
-      "No. We begin with the foundations — how contacts, pipelines and calendars fit together — so you can follow even if this is your first time inside the platform.",
+      "No. We begin with the foundations (how contacts, pipelines and calendars fit together), so you can follow even if this is your first time inside the platform.",
   },
   {
     id: "live",
@@ -105,7 +105,7 @@ export const Route = createFileRoute("/academy")({
     meta: [
       {
         title:
-          "GHL Growth Success Academy — Learn GoHighLevel by building real systems | Khuram Shahzad",
+          "GHL Growth Success Academy, Learn GoHighLevel by building real systems | Khuram Shahzad",
       },
       {
         name: "description",
@@ -114,7 +114,7 @@ export const Route = createFileRoute("/academy")({
       },
       {
         property: "og:title",
-        content: "GHL Growth Success Academy — Khuram Shahzad",
+        content: "GHL Growth Success Academy | Khuram Shahzad",
       },
       {
         property: "og:description",

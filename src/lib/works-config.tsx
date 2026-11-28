@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /*
  * Shared configuration for the /works listing + /works/$slug detail pages.
- * Real KDM Growth projects — Khuram Shahzad's actual client work.
+ * Real KDM Growth projects | Khuram Shahzad's actual client work.
  * Cards 4–6 use neutral typographic covers until real screenshots are added.
  */
 
@@ -29,7 +29,7 @@ export type WorkProject = {
   highlights: { title: string; body: string }[];
   fullImage: string;
   detailImage: string;
-  /** Qualitative observations only — no fabricated numerical metrics. */
+  /** Qualitative observations only, no fabricated numerical metrics. */
   results: { label: string; value: string }[];
   /** Project duration as published on kdmgrowth.com. */
   timeline?: string;
@@ -77,7 +77,7 @@ export const worksProjects: WorkProject[] = [
     client: "MFA Underwriting",
     year: "2025",
     industry: "Multifamily underwriting tool",
-    scope: "Web design, automation and CRM setup — WooCommerce-to-GoHighLevel migration",
+    scope: "Web design, automation and CRM setup: WooCommerce-to-GoHighLevel migration",
     services: ["Website", "CRM", "Workflows", "Payments"],
     challenge:
       "MFA Underwriting had a strong product, but the website lacked clear structure, so investors struggled to understand the offering and navigate key information. There was no defined user journey, lead capture was missing or inefficient, and no backend system managed or followed up with enquiries.",
@@ -141,14 +141,14 @@ export const worksProjects: WorkProject[] = [
     scope: "Web design, funnels, Google Ads, SEO and automation",
     services: ["Website", "Funnels", "Google Ads", "Local SEO"],
     challenge:
-      "The park had a basic, informational website with no clear conversion path, no structured funnel and marketing that was not fully optimized — leading to missed bookings and inefficient ad spend.",
+      "The park had a basic, informational website with no clear conversion path, no structured funnel and marketing that was not fully optimized, leading to missed bookings and inefficient ad spend.",
     work: "The whole system was redesigned conversion-first: a mobile-optimized website with dedicated funnels from discovery to booking, Google Ads restructured with better keyword and location targeting, and SEO improvements for local visibility.",
     outcome:
       "Guests navigate easily and take action without confusion. Marketing performance improved with better traffic quality and less wasted spend, giving the park a structured system for consistent bookings.",
     highlights: [
       {
         title: "Mobile-first site",
-        body: "The new site was designed for the way guests actually find an RV park — on a phone, looking for availability, sites and amenities.",
+        body: "The new site was designed for the way guests actually find an RV park: on a phone, looking for availability, sites and amenities.",
       },
       {
         title: "Funnels and search",
@@ -201,7 +201,7 @@ export const worksProjects: WorkProject[] = [
     services: ["Meta Ads", "Funnels", "AI Agent", "Automation"],
     challenge:
       "In Home Trainer needed a consistent flow of qualified leads, but targeting and conversion structure were missing. Lead handling depended on manual follow-up and a call center, which raised costs and slowed response times.",
-    work: "A lead-generation funnel was built to capture and qualify prospects, with Facebook and Instagram campaigns targeting adult children looking for fitness support for their parents. Workflows and an AI agent respond instantly, qualify leads and guide them to book — replacing the call center.",
+    work: "A lead-generation funnel was built to capture and qualify prospects, with Facebook and Instagram campaigns targeting adult children looking for fitness support for their parents. Workflows and an AI agent respond instantly, qualify leads and guide them to book, replacing the call center.",
     outcome:
       "A consistent, scalable lead flow with significantly lower operating costs. The AI agent improved response speed and engagement, lead quality rose with better targeting, and reliance on manual work dropped.",
     highlights: [
@@ -252,7 +252,7 @@ export const worksProjects: WorkProject[] = [
     alt: "Venice Podcast Studio booking and CRM system with Google Ads and Podyx integration",
     category: "CRM & Automation",
     description:
-      "A booking and CRM system for a podcast studio — Google Ads, landing pages, Podyx integration and CRM automation so each enquiry becomes a booked session.",
+      "A booking and CRM system for a podcast studio: Google Ads, landing pages, Podyx integration and CRM automation so each enquiry becomes a booked session.",
     client: "Venice Podcast Studio",
     year: "2025",
     industry: "Video podcast studio",
@@ -262,11 +262,11 @@ export const worksProjects: WorkProject[] = [
       "Paid traffic, landing pages, studio bookings and customer communication operated as separate processes. The studio needed a smoother path from first click to booked session and better visibility into repeat-booking opportunities.",
     work: "Google Search campaigns targeting Los Angeles creators feed dedicated landing pages. Podyx bookings sync to the CRM via Zapier, triggering booking intake, session prep, post-session follow-up, review requests, rebooking and inactive-client nurture.",
     outcome:
-      "An organized, scalable acquisition system — paid traffic → landing page → studio booking → CRM → follow-up → rebooking — so the team focuses on the studio while the system handles the repetitive journey.",
+      "An organized, scalable acquisition system: paid traffic → landing page → studio booking → CRM → follow-up → rebooking, so the team focuses on the studio while the system handles the repetitive journey.",
     highlights: [
       {
         title: "Landing pages and ads",
-        body: "Google Ads drive the right visitors to focused landing pages built around one clear action — booking a studio session.",
+        body: "Google Ads drive the right visitors to focused landing pages built around one clear action: booking a studio session.",
       },
       {
         title: "Podyx integration",
@@ -302,7 +302,7 @@ export const worksProjects: WorkProject[] = [
     alt: "AMZ Gutters local lead journey with website, local SEO, CRM automation and quote follow-up",
     category: "Ads & Lead Gen",
     description:
-      "A local lead journey for a home-services company — website, local SEO, CRM automation and quote follow-up so every enquiry gets a timely response.",
+      "A local lead journey for a home-services company: website, local SEO, CRM automation and quote follow-up so every enquiry gets a timely response.",
     client: "AMZ Gutters",
     year: "2025",
     industry: "Gutter and home services",
@@ -310,7 +310,7 @@ export const worksProjects: WorkProject[] = [
     services: ["Website", "Local SEO", "CRM", "Automation"],
     challenge:
       "AMZ Gutters needed more than a website: enquiries, estimates, quotes, follow-up, job scheduling and customer communication all had to work together, or leads would slip through manual follow-up.",
-    work: "The website was structured around core services — installation, cleaning, repairs, gutter guards and downspouts — with estimate forms throughout and local SEO for the Connecticut service area. Behind it, the CRM mirrors the real sales and service process.",
+    work: "The website was structured around core services (installation, cleaning, repairs, gutter guards and downspouts), with estimate forms throughout and local SEO for the Connecticut service area. Behind it, the CRM mirrors the real sales and service process.",
     outcome:
       "One connected system for capturing qualified enquiries, consistent follow-up, clearer opportunity tracking, estimate-to-job progression, post-job review requests and re-engaging past leads.",
     highlights: [

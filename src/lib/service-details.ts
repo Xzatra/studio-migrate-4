@@ -2,7 +2,7 @@
  * Service detail content for /services/$slug pages.
  *
  * Each service has a distinct introduction, what is included, implementation
- * approach, and FAQs. Plain language only — no invented guarantees, metrics,
+ * approach, and FAQs. Plain language only, no invented guarantees, metrics,
  * pricing, employer claims, or claims of results.
  *
  * Used by src/routes/services.$slug.tsx.
@@ -17,14 +17,14 @@ export type ServiceDetail = {
   tagline: string;
   // Distinct introduction (first content block)
   introduction: string;
-  // "What's included" — checklist of deliverables
+  // "What's included", checklist of deliverables
   included: string[];
-  // Implementation approach — supporting copy block
+  // Implementation approach, supporting copy block
   approachTitle: string;
   approachBody: string;
   // FAQs
   faqs: ServiceFaq[];
-  // Related services (slugs) — exclude current
+  // Related services (slugs), exclude current
   related: string[];
 };
 
@@ -79,7 +79,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     approachTitle: "How I approach it",
     approachBody:
-      "I map the conversations and follow-ups your team repeats most often, then turn those into workflows that run consistently. AI assistants are scoped to answer common questions and hand off to a person when needed — they support your team rather than replacing the conversations that matter. Everything is tied back to the CRM so each contact's history stays in one place.",
+      "I map the conversations and follow-ups your team repeats most often, then turn those into workflows that run consistently. AI assistants are scoped to answer common questions and hand off to a person when needed, they support your team rather than replacing the conversations that matter. Everything is tied back to the CRM so each contact's history stays in one place.",
     faqs: [
       {
         question: "What can the AI assistant actually do?",
@@ -114,7 +114,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     approachTitle: "How I approach it",
     approachBody:
-      "I focus on clarity and speed first — a clear message, a single next step, and pages that load quickly. Forms and tracking are connected to your CRM so every enquiry has a follow-up path, and the layout is built to stay readable on mobile where most of your traffic actually lands.",
+      "I focus on clarity and speed first: a clear message, a single next step, and pages that load quickly. Forms and tracking are connected to your CRM so every enquiry has a follow-up path, and the layout is built to stay readable on mobile where most of your traffic actually lands.",
     faqs: [
       {
         question: "Do you build full websites or just landing pages?",

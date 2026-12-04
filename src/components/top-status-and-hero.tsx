@@ -168,7 +168,7 @@ export function CentralHero() {
       </Link>
 
       {/* Proof line, verified credentials only */}
-      <p className="mt-4 text-center text-[12px] sm:text-[13px] leading-[18px] font-medium tracking-[-0.01em] text-[#71717A]">
+      <p className="hero-proof mt-4 text-center text-[12px] sm:text-[12px] lg:text-[13px] leading-[18px] font-normal tracking-[0] text-[#A1A1AA]">
         Certified Admin · Google Partner · 15+ years in digital marketing · 100+ professionals
         trained
       </p>

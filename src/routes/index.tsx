@@ -117,7 +117,7 @@ function HomepageSectionOne() {
             <div className="flex flex-col">
               <TopStatusBar />
 
-              <div className="flex flex-col justify-start gap-8 sm:gap-10 lg:gap-0 px-3 sm:px-6 lg:px-10 py-4 sm:py-6 lg:pt-32 lg:pb-6">
+              <div className="flex flex-col justify-start gap-8 sm:gap-10 lg:gap-0 px-3 sm:px-6 lg:px-10 pt-10 pb-4 sm:pt-14 sm:pb-6 lg:pt-32 lg:pb-6">
                 <CentralHero />
                 <AnimatedImageStrip />
               </div>

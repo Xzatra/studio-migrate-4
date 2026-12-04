@@ -1242,6 +1242,11 @@
     font-size: 12px !important;
     line-height: 1.6 !important;
   }
+  /* Hero proof line sits below the subheadline in the hierarchy */
+  p.hero-proof {
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+  }
 }
 
 /* Mobile: compact section label pills site-wide */

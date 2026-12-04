@@ -129,7 +129,10 @@ export const whatIsGhl: Article = {
   links: [
     { label: "GoHighLevel CRM setup service", to: "/services/crm-setup" },
     { label: "The CRM setup checklist", to: "/blog/gohighlevel-crm-setup-checklist" },
-    { label: "Planning lead follow-up automation", to: "/blog/lead-follow-up-automation-gohighlevel" },
+    {
+      label: "Planning lead follow-up automation",
+      to: "/blog/lead-follow-up-automation-gohighlevel",
+    },
     { label: "MFA Underwriting case study", to: "/works/mfa-underwriting" },
     { label: "Book a strategy call", to: "/book" },
   ],

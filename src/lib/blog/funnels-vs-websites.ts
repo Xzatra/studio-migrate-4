@@ -129,7 +129,10 @@ export const funnelsVsWebsites: Article = {
   links: [
     { label: "Funnels & website design service", to: "/services/funnels-websites" },
     { label: "Connecting ads to CRM follow-up", to: "/blog/ads-crm-follow-up" },
-    { label: "What GoHighLevel is for small business", to: "/blog/what-is-gohighlevel-for-small-business" },
+    {
+      label: "What GoHighLevel is for small business",
+      to: "/blog/what-is-gohighlevel-for-small-business",
+    },
     { label: "Lakeshore RV Park case study", to: "/works/lakeshore-rv-park" },
     { label: "Book a strategy call", to: "/book" },
   ],

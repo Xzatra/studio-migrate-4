@@ -132,7 +132,10 @@ export const crmChecklist: Article = {
   ],
   links: [
     { label: "GoHighLevel CRM setup service", to: "/services/crm-setup" },
-    { label: "What GoHighLevel is for small business", to: "/blog/what-is-gohighlevel-for-small-business" },
+    {
+      label: "What GoHighLevel is for small business",
+      to: "/blog/what-is-gohighlevel-for-small-business",
+    },
     { label: "Lead follow-up automation", to: "/blog/lead-follow-up-automation-gohighlevel" },
     { label: "MFA Underwriting case study", to: "/works/mfa-underwriting" },
     { label: "Book a strategy call", to: "/book" },

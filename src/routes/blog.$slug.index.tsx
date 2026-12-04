@@ -4,12 +4,7 @@ import { ProfileSidebar } from "@/components/profile-sidebar";
 import { MobileHeaderAndMenu } from "@/components/mobile-header-menu";
 import { TopStatusBar } from "@/components/top-status-and-hero";
 import { ContactFooter } from "@/components/contact-footer";
-import {
-  blogArticles,
-  blogArticleBySlug,
-  relatedArticles,
-  type Article,
-} from "@/lib/blog-config";
+import { blogArticles, blogArticleBySlug, relatedArticles, type Article } from "@/lib/blog-config";
 import { blogArticleStyles } from "./blog.$slug.styles";
 import { ArrowLeft, Check, Link2, Linkedin, ArrowUpRight } from "lucide-react";
 

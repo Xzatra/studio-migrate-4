@@ -475,6 +475,11 @@ export function Process() {
           .process-tags {
             min-height: 68px;
           }
+          .process-tag {
+            padding: 0 12px;
+            font-size: 13px;
+            max-width: 100%;
+          }
           .process-step-icon {
             width: 36px;
             height: 36px;

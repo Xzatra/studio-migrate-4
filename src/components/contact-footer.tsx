@@ -630,15 +630,17 @@ export function ContactFooter({
             letter-spacing: -1.6px;
           }
           .cf-contact-link {
-            font-size: 24px;
-            line-height: 27px;
-            letter-spacing: -0.48px;
+            font-size: clamp(16px, 5.4vw, 24px);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            max-width: 100%;
+            overflow-wrap: anywhere;
           }
           .cf-contact-row {
             gap: 8px;
           }
           .cf-lower-panel {
-            padding: 32px;
+            padding: 28px 20px;
           }
           .cf-nav-groups {
             gap: 24px;

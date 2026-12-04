@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { SeoContent } from "@/components/seo-content";
 import { useState } from "react";
 import { ProfileSidebar } from "@/components/profile-sidebar";
 import { MobileHeaderAndMenu } from "@/components/mobile-header-menu";
@@ -104,6 +106,47 @@ function WorksPage() {
                 </div>
               </div>
             </section>
+
+            <SeoContent
+              id="works-seo-heading"
+              label="About this work"
+              heading="Connected systems, not one-off pages"
+              intro="Every project here is real work for a real business: a CRM setup or migration, a funnel or website, a Google or Meta campaign, or an AI agent that handles the first part of a conversation. Nothing is a mock-up or template demo."
+              points={[
+                {
+                  title: "The pieces connect",
+                  body: "The page a lead lands on, the form that captures them, the CRM that holds them and the follow-up that moves them to a booking are built as one system.",
+                },
+                {
+                  title: "Why that matters",
+                  body: "A lead is only as valuable as the system that catches it. A polished landing page that only sends an email is a more expensive way to lose an enquiry.",
+                },
+                {
+                  title: "How to read a case study",
+                  body: "Open any card to see the challenge, what was built and the outcome, in plain terms: what was connected, what was automated and what the team uses day to day.",
+                },
+                {
+                  title: "Find work like yours",
+                  body: "Use the filters to focus on CRM and automation, funnels and websites, or ads and lead generation. Look for where leads come from and where follow-up stalls.",
+                },
+              ]}
+              nextTitle="Go deeper on one service"
+              nextBody="Each service page explains how I approach that kind of project. When you're ready, book a call and we'll agree on a practical scope before any work starts."
+              nextLinks={
+                <>
+                  <Link to="/services/$slug" params={{ slug: "crm-setup" }}>CRM setup</Link>
+                  <Link to="/services/$slug" params={{ slug: "automation-ai" }}>Automation & AI agents</Link>
+                  <Link to="/services/$slug" params={{ slug: "funnels-websites" }}>Funnels & websites</Link>
+                  <Link to="/services/$slug" params={{ slug: "ads" }}>Google & Meta ads</Link>
+                </>
+              }
+              cta={
+                <Link to="/book" className="btn-yellow" style={{ width: "auto" }}>
+                  Book a Strategy Call
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              }
+            />
 
             <ContactFooter />
           </main>

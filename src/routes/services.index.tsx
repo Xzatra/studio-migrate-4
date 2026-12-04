@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { SeoContent } from "@/components/seo-content";
 import { ProfileSidebar } from "@/components/profile-sidebar";
 import { MobileHeaderAndMenu } from "@/components/mobile-header-menu";
 import { TopStatusBar } from "@/components/top-status-and-hero";
@@ -213,6 +215,39 @@ function ServicesPage() {
                 ))}
               </div>
             </section>
+
+            <SeoContent
+              id="services-fit-heading"
+              label="How it fits"
+              heading="How these four services work together"
+              intro="Most businesses don't need one more tool. They need a few tools that talk to each other. Each service works on its own, but the real value shows up when they're connected."
+              points={[
+                {
+                  title: "The CRM is the foundation",
+                  body: "Contacts, pipelines, calendars and reporting give you one view of where every enquiry sits. Without it, automation has nothing to trigger from and ad tracking can't tie a click to a booking.",
+                },
+                {
+                  title: "Automation runs on the CRM",
+                  body: "Workflows and AI agents fire on what happens in the CRM: a new lead, a stage change, a missed call. The first reply goes out on time and a person takes over when needed.",
+                },
+                {
+                  title: "Funnels and websites are the entry points",
+                  body: "A page captures the enquiry and creates the contact, which triggers the follow-up. Without that connection, a form just emails someone and the lead is never followed up.",
+                },
+                {
+                  title: "Ads bring the right traffic",
+                  body: "Google and Meta campaigns send visitors to those pages, and conversion tracking ties each click to a CRM contact, so you see which campaign produced the booking, not just the click.",
+                },
+              ]}
+              nextTitle="You don't have to build all four at once"
+              nextBody="Most projects start with one or two pieces, often the CRM and follow-up, and add the rest later. On the call we'll look at where leads stall and agree on what to build first."
+              cta={
+                <Link to="/book" className="btn-yellow" style={{ width: "auto" }}>
+                  Book a Strategy Call
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              }
+            />
 
             {/* Footer */}
             <ContactFooter />

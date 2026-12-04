@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { SeoContent } from "@/components/seo-content";
 import { ProfileSidebar } from "@/components/profile-sidebar";
 import { MobileHeaderAndMenu } from "@/components/mobile-header-menu";
 import { TopStatusBar } from "@/components/top-status-and-hero";
@@ -92,6 +94,80 @@ function BlogPage() {
                 </div>
               </div>
             </section>
+
+            <SeoContent
+              id="blog-seo-heading"
+              label="Reading guide"
+              heading="Where to start with these guides"
+              intro="Written for small business owners, freelancers and agency teams who use GoHighLevel and want practical answers, not feature lists."
+              points={[
+                {
+                  title: "New to the platform",
+                  body: (
+                    <>
+                      Start with{" "}
+                      <Link to="/blog/$slug" params={{ slug: "what-is-gohighlevel-for-small-business" }}>
+                        what GoHighLevel actually is
+                      </Link>{" "}
+                      and which parts a small business really uses.
+                    </>
+                  ),
+                },
+                {
+                  title: "Build the foundation",
+                  body: (
+                    <>
+                      Work through{" "}
+                      <Link to="/blog/$slug" params={{ slug: "gohighlevel-crm-setup-checklist" }}>
+                        the CRM setup checklist
+                      </Link>
+                      , then plan{" "}
+                      <Link to="/blog/$slug" params={{ slug: "lead-follow-up-automation-gohighlevel" }}>
+                        lead follow-up automation
+                      </Link>
+                      .
+                    </>
+                  ),
+                },
+                {
+                  title: "Add AI and pages",
+                  body: (
+                    <>
+                      Read{" "}
+                      <Link to="/blog/$slug" params={{ slug: "gohighlevel-ai-agent-use-cases" }}>
+                        what an AI agent should handle
+                      </Link>{" "}
+                      and{" "}
+                      <Link to="/blog/$slug" params={{ slug: "gohighlevel-funnels-vs-websites" }}>
+                        funnels versus websites
+                      </Link>
+                      .
+                    </>
+                  ),
+                },
+                {
+                  title: "Make ad spend count",
+                  body: (
+                    <>
+                      Finish with{" "}
+                      <Link to="/blog/$slug" params={{ slug: "ads-crm-follow-up" }}>
+                        connecting ads to CRM follow-up
+                      </Link>{" "}
+                      so every campaign lead gets a response.
+                    </>
+                  ),
+                },
+              ]}
+              nextTitle="Rather have it built for you?"
+              nextBody="See how I set up CRM, automation, funnels and ads for small businesses, or book a call to talk through your setup."
+              nextLinks={<Link to="/services">View services</Link>}
+              cta={
+                <Link to="/book" className="btn-yellow" style={{ width: "auto" }}>
+                  Book a Strategy Call
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              }
+            />
 
             <ContactFooter />
           </main>

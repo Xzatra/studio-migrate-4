@@ -134,10 +134,18 @@ function WorksPage() {
               nextBody="Each service page explains how I approach that kind of project. When you're ready, book a call and we'll agree on a practical scope before any work starts."
               nextLinks={
                 <>
-                  <Link to="/services/$slug" params={{ slug: "crm-setup" }}>CRM setup</Link>
-                  <Link to="/services/$slug" params={{ slug: "automation-ai" }}>Automation & AI agents</Link>
-                  <Link to="/services/$slug" params={{ slug: "funnels-websites" }}>Funnels & websites</Link>
-                  <Link to="/services/$slug" params={{ slug: "ads" }}>Google & Meta ads</Link>
+                  <Link to="/services/$slug" params={{ slug: "crm-setup" }}>
+                    CRM setup
+                  </Link>
+                  <Link to="/services/$slug" params={{ slug: "automation-ai" }}>
+                    Automation & AI agents
+                  </Link>
+                  <Link to="/services/$slug" params={{ slug: "funnels-websites" }}>
+                    Funnels & websites
+                  </Link>
+                  <Link to="/services/$slug" params={{ slug: "ads" }}>
+                    Google & Meta ads
+                  </Link>
                 </>
               }
               cta={

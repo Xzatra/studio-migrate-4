@@ -42,7 +42,7 @@ export function SeoContent({
 
         <ol className="seo-grid">
           {points.map((point, i) => (
-            <li key={point.title} className="seo-card" data-reveal="item">
+            <li key={point.title} className="seo-card">
               <span className="seo-num" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -65,7 +65,7 @@ export function SeoContent({
       <style>{`
         .seo-section {
           width: 100%;
-          padding: clamp(48px, 8vw, 96px) clamp(16px, 3vw, 24px) clamp(24px, 4vw, 48px);
+          padding: clamp(16px, 3vw, 32px) clamp(16px, 3vw, 24px) clamp(24px, 4vw, 48px);
           background: var(--background);
         }
         .seo-inner {
@@ -73,9 +73,7 @@ export function SeoContent({
           margin-inline: auto;
           display: flex;
           flex-direction: column;
-          gap: clamp(28px, 4vw, 40px);
-          padding-top: clamp(40px, 6vw, 64px);
-          border-top: 1px dashed var(--divider);
+          gap: clamp(24px, 3.5vw, 40px);
         }
         .seo-head {
           display: flex;

@@ -106,7 +106,10 @@ function BlogPage() {
                   body: (
                     <>
                       Start with{" "}
-                      <Link to="/blog/$slug" params={{ slug: "what-is-gohighlevel-for-small-business" }}>
+                      <Link
+                        to="/blog/$slug"
+                        params={{ slug: "what-is-gohighlevel-for-small-business" }}
+                      >
                         what GoHighLevel actually is
                       </Link>{" "}
                       and which parts a small business really uses.
@@ -122,7 +125,10 @@ function BlogPage() {
                         the CRM setup checklist
                       </Link>
                       , then plan{" "}
-                      <Link to="/blog/$slug" params={{ slug: "lead-follow-up-automation-gohighlevel" }}>
+                      <Link
+                        to="/blog/$slug"
+                        params={{ slug: "lead-follow-up-automation-gohighlevel" }}
+                      >
                         lead follow-up automation
                       </Link>
                       .

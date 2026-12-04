@@ -120,9 +120,8 @@ export function ProfileSidebar() {
               alt=""
               aria-hidden="true"
               className="w-full h-full object-cover select-none"
-              loading="eager"
+              loading="lazy"
               decoding="async"
-              fetchPriority="high"
             />
           ) : (
             <div className="w-full h-full sidebar-cover" aria-hidden="true" />

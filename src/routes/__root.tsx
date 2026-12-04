@@ -9,7 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportVibeError } from "../lib/vibe-error-reporting";
@@ -108,11 +108,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "preconnect",
-        href: "https://api.fontshare.com",
+        href: "https://cdn.fontshare.com",
+        crossOrigin: "anonymous",
       },
       {
-        rel: "stylesheet",
-        href: "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap",
+        // Headline weight: preloaded so the hero text paints in Satoshi sooner
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+        href: "https://cdn.fontshare.com/wf/P2LQKHE6KA6ZP4AAGN72KDWMHH6ZH3TA/ZC32TK2P7FPS5GFTL46EU6KQJA24ZYDB/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2",
       },
       {
         rel: "stylesheet",
@@ -143,6 +148,10 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Fade only on client-side page changes; the first load paints instantly
+  // so the hero counts as visible content right away.
+  const firstPath = useRef(pathname);
+  const animate = pathname !== firstPath.current;
   useEffect(() => installHaptics(), []);
   useEffect(() => {
     let cleanup = () => {};
@@ -158,7 +167,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div key={pathname} className="page-enter">
+      <div key={pathname} className={animate ? "page-enter" : undefined}>
         <Outlet />
       </div>
     </QueryClientProvider>

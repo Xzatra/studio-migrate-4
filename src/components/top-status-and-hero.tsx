@@ -97,7 +97,7 @@ export function CentralHero() {
 
   return (
     <div
-      className="w-full flex flex-col items-center text-center animate-rise-in"
+      className="w-full flex flex-col items-center text-center"
       style={{ containerType: "inline-size" }}
     >
       {/* Hero headline: one semantic H1, always exactly two lines. Type scales

@@ -95,15 +95,16 @@ export function Philosophy() {
             {/* Heading, word-by-word staggered reveal */}
             <h2 id="philosophy-heading" ref={heading.ref} className="philosophy-heading">
               {headingWords.map((word, i) => (
-                <span
-                  key={i}
-                  className={`philosophy-word philosophy-reveal philosophy-reveal-sm ${
-                    heading.inView ? "is-visible" : ""
-                  }`}
-                  style={{ animationDelay: `${i * 80}ms` }}
-                >
-                  {word}
-                  {i < headingWords.length - 1 ? "\u00A0" : ""}
+                <span key={i}>
+                  <span
+                    className={`philosophy-word philosophy-reveal philosophy-reveal-sm ${
+                      heading.inView ? "is-visible" : ""
+                    }`}
+                    style={{ animationDelay: `${i * 80}ms` }}
+                  >
+                    {word}
+                  </span>
+                  {i < headingWords.length - 1 ? " " : ""}
                 </span>
               ))}
             </h2>
@@ -223,7 +224,7 @@ export function Philosophy() {
           max-width: 680px;
         }
         .philosophy-word {
-          display: inline;
+          display: inline-block;
         }
 
         /* Divider */
@@ -268,9 +269,12 @@ export function Philosophy() {
         /* ── Mobile ── */
         @media (max-width: 809px) {
           .philosophy-heading {
-            font-size: 32px;
-            line-height: 34.67px;
-            letter-spacing: -1.6px;
+            font-size: clamp(22px, 7.5vw, 32px);
+            line-height: 1.1;
+            letter-spacing: -0.05em;
+          }
+          .philosophy-panel {
+            border-radius: 40px;
           }
           /* Stack paragraphs vertically with 40px gap; row becomes width:100% */
           .philosophy-paragraphs {

@@ -1,10 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ProfileSidebar } from "@/components/profile-sidebar";
 import { MobileHeaderAndMenu } from "@/components/mobile-header-menu";
 import { TopStatusBar } from "@/components/top-status-and-hero";
 import { ContactFooter } from "@/components/contact-footer";
-import { blogArticles, blogArticleBySlug, type Article } from "@/lib/blog-config";
+import {
+  blogArticles,
+  blogArticleBySlug,
+  relatedArticles,
+  type Article,
+} from "@/lib/blog-config";
 import { blogArticleStyles } from "./blog.$slug.styles";
 import { ArrowLeft, Check, Link2, Linkedin, ArrowUpRight } from "lucide-react";
 
@@ -57,8 +62,10 @@ export const Route = createFileRoute("/blog/$slug/")({
 function BlogArticlePage() {
   const { slug } = Route.useParams();
   const article = blogArticleBySlug(slug);
-  // Related articles: exclude current, take next three
-  const related = blogArticles.filter((a) => a.slug !== slug).slice(0, 3);
+  // Related articles: curated per article, falling back to the next posts
+  const related = article
+    ? relatedArticles(article)
+    : blogArticles.filter((a) => a.slug !== slug).slice(0, 3);
 
   return (
     <div className="relative min-h-screen w-full selection:bg-neutral-900 selection:text-white">
@@ -119,6 +126,26 @@ type ArticleDetailProps = {
   article: Article;
   related: Article[];
 };
+
+/* Renders body text, turning [label](/path) into internal links. */
+function RichText({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    const to: string = m[2] ?? "/";
+    parts.push(
+      <Link key={m.index} to={to} className="ba-inline-link">
+        {m[1]}
+      </Link>,
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
 
 function ArticleDetail({ article, related }: ArticleDetailProps) {
   const [copied, setCopied] = useState(false);
@@ -184,11 +211,37 @@ function ArticleDetail({ article, related }: ArticleDetailProps) {
             <h1 id="ba-article-title" className="ba-title">
               {article.title}
             </h1>
+            <div className="ba-byline">
+              <span>
+                By{" "}
+                <Link to="/about" className="ba-byline-link">
+                  Khuram Shahzad
+                </Link>
+              </span>
+              <span className="ba-byline-sep" aria-hidden="true">
+                ·
+              </span>
+              <span>{article.readTime}</span>
+            </div>
           </div>
 
           {/* Intro paragraph */}
           <div className="ba-body">
             <p className="ba-para">{article.intro}</p>
+
+            {article.takeaways && article.takeaways.length > 0 && (
+              <div className="ba-takeaways">
+                <h2 className="ba-h2">Key takeaways</h2>
+                <ul className="ba-check-list">
+                  {article.takeaways.map((t) => (
+                    <li key={t} className="ba-check-item">
+                      <Check className="ba-check-icon" aria-hidden="true" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Body sections */}
             {article.sections.map((block, index) => (
@@ -197,7 +250,32 @@ function ArticleDetail({ article, related }: ArticleDetailProps) {
                 key={block.heading}
               >
                 <h2 className="ba-h2">{block.heading}</h2>
-                <p className="ba-para">{block.body}</p>
+                <p className="ba-para">
+                  <RichText text={block.body} />
+                </p>
+                {block.paragraphs?.map((p) => (
+                  <p className="ba-para" key={p.slice(0, 40)}>
+                    <RichText text={p} />
+                  </p>
+                ))}
+                {block.subsections?.map((sub) => (
+                  <div className="ba-subsection" key={sub.heading}>
+                    <h3 className="ba-h3">{sub.heading}</h3>
+                    <p className="ba-para">
+                      <RichText text={sub.body} />
+                    </p>
+                  </div>
+                ))}
+                {block.list && block.list.length > 0 && (
+                  <ul className="ba-check-list ba-check-list-plain">
+                    {block.list.map((item) => (
+                      <li key={item} className="ba-check-item">
+                        <Check className="ba-check-icon" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>

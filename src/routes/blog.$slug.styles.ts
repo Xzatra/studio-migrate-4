@@ -136,6 +136,97 @@ export const blogArticleStyles = `
     color: #52525b;
   }
 
+  /* ── Byline ── */
+  .ba-byline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.28px;
+    color: #71717a;
+  }
+  .ba-byline-link { color: #09090b; font-weight: 500; text-decoration: none; }
+  .ba-byline-link:hover { text-decoration: underline; }
+
+  /* ── Inline links inside body copy ── */
+  .ba-inline-link {
+    color: #09090b;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: #d4d4d8;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 200ms ease;
+  }
+  .ba-inline-link:hover { text-decoration-color: #09090b; }
+
+  /* ── Key takeaways card ── */
+  .ba-takeaways {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 24px;
+    background: #f4f4f5;
+  }
+
+  /* ── Sub-steps ── */
+  .ba-subsection {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 16px;
+    border-left: 1px solid #e4e4e7;
+  }
+  .ba-h3 {
+    margin: 0;
+    font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 500;
+    letter-spacing: -0.36px;
+    color: #09090b;
+  }
+
+  /* ── Check lists (takeaways + checklists) ── */
+  .ba-check-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ba-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: -0.3px;
+    color: #3f3f46;
+  }
+  .ba-check-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    color: #09090b;
+    stroke-width: 2;
+  }
+
+  @media (max-width: 809px) {
+    .ba-takeaways { padding: 20px; border-radius: 20px; }
+    .ba-check-item { font-size: 13px; line-height: 19px; }
+    .ba-h3 { font-size: 16px; line-height: 22px; }
+    .ba-byline { font-size: 12px; margin-top: 12px; }
+  }
+
   /* ── Internal links ── */
   .ba-links {
     display: flex;

@@ -80,7 +80,7 @@ export function AboutPhilosophy() {
         .about-philosophy-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 1; }
         .about-philosophy-cards { position: relative; z-index: 2; width: 480px; max-width: 100%; display: flex; flex-direction: column; gap: 12px; }
         .about-philosophy-intro-card, .about-philosophy-body-card { background: #fafafa; border-radius: 48px; box-sizing: border-box; }
-        .about-philosophy-intro-card { padding: 32px; display: flex; flex-direction: column; gap: 40px; }
+        .about-philosophy-intro-card { padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
         .about-philosophy-heading { margin: 0; font-family: ${SATOSHI}; font-size: 24px; line-height: 31.2px; font-weight: 500; letter-spacing: -0.48px; color: #09090b; }
         .about-philosophy-body-card { padding: 40px 32px; }
         .about-philosophy-paragraphs { display: flex; flex-direction: column; gap: 16px; }
@@ -95,7 +95,7 @@ export function AboutPhilosophy() {
           .about-philosophy { padding: 16px; }
           .about-philosophy-panel { min-height: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 16px; }
           .about-philosophy-cards { width: 100%; }
-          .about-philosophy-intro-card { padding: 24px; gap: 24px; }
+          .about-philosophy-intro-card { padding: 24px; gap: 12px; }
           .about-philosophy-body-card { padding: 24px; }
           .about-philosophy-actions { margin-top: 40px; }
         }

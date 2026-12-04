@@ -256,24 +256,24 @@ export function Faqs() {
           }
         }
 
-        /* ── Tablet (810px–1199px) ── */
+        /* ── Tablet (810px–1199px): match the other section headings ── */
         @media (min-width: 810px) and (max-width: 1199px) {
           .faq-intro {
-            font-size: 22px;
-            line-height: 25.67px;
-            letter-spacing: -0.66px;
+            font-size: 36px;
+            line-height: 1.1;
+            letter-spacing: -0.045em;
           }
         }
 
-        /* ── Mobile (<810px): centred, 48px between intro and accordion ── */
+        /* ── Mobile (<810px): same scale as the other section headings ── */
         @media (max-width: 809px) {
           .faq-section {
             padding: 48px 16px;
           }
           .faq-intro {
-            font-size: 20px;
-            line-height: 23.33px;
-            letter-spacing: -0.6px;
+            font-size: clamp(24px, 7.5vw, 32px);
+            line-height: 1.1;
+            letter-spacing: -0.045em;
           }
           .faq-email-group {
             margin-top: 32px;

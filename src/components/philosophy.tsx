@@ -282,11 +282,13 @@ export function Philosophy() {
             display: flex;
             flex-direction: column;
           }
+          /* Label sits just above the headline; both anchored to the bottom */
           .philosophy-content {
             flex: 1 1 auto;
             height: auto;
             align-items: center;
-            gap: 48px;
+            justify-content: flex-end;
+            gap: 20px;
             padding: 32px 20px 40px;
           }
           /* Divider spacing above and below */

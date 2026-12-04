@@ -313,6 +313,10 @@ export function Experience() {
             text-align: center;
             margin-top: 8px;
           }
+          /* Breathing room between the dashed connector and the text */
+          .experience-connector {
+            margin-block: 16px;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {

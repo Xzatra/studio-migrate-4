@@ -459,6 +459,13 @@ export function Process() {
           .process-step {
             min-height: 0;
           }
+          /* More space between the dashed divider and the step text */
+          .process-step-1, .process-step-3 {
+            padding: 0 20px 0 0;
+          }
+          .process-step-2, .process-step-4 {
+            padding: 0 0 0 20px;
+          }
           .process-step-title {
             font-size: 20px;
             line-height: 23.33px;

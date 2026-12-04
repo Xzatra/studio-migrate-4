@@ -276,6 +276,10 @@ export function Philosophy() {
           .philosophy-panel {
             border-radius: 40px;
           }
+          /* More space between the divider line and the text around it */
+          .philosophy-lower {
+            gap: 40px;
+          }
           /* Stack paragraphs vertically with 40px gap; row becomes width:100% */
           .philosophy-paragraphs {
             flex-direction: column;

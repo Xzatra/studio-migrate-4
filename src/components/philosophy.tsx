@@ -273,30 +273,38 @@ export function Philosophy() {
             line-height: 1.1;
             letter-spacing: -0.05em;
           }
+          /* Panel grows with its content; flex lets the content layer fill it
+             so the label sits at the top and the text group at the bottom. */
           .philosophy-panel {
             border-radius: 40px;
+            height: auto;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
           }
-          /* More space between the divider line and the text around it */
+          .philosophy-content {
+            flex: 1 1 auto;
+            height: auto;
+            align-items: center;
+            gap: 48px;
+            padding: 32px 20px 40px;
+          }
+          /* Divider spacing above and below */
           .philosophy-lower {
-            gap: 40px;
+            gap: 28px;
           }
-          /* Stack paragraphs vertically with 40px gap; row becomes width:100% */
+          /* Stacked, centred paragraphs with a compact gap */
           .philosophy-paragraphs {
             flex-direction: column;
             justify-content: flex-start;
             width: 100%;
             max-width: 100%;
-            gap: 40px;
+            gap: 16px;
           }
-          /* Override the desktop 320px flex-basis after switching to vertical stacking */
           .philosophy-paragraph {
             flex: 0 1 auto;
             max-width: 100%;
-          }
-          /* Allow the panel to grow on narrower screens rather than clip text */
-          .philosophy-panel {
-            height: auto;
-            min-height: 592px;
+            text-align: center;
           }
         }
 

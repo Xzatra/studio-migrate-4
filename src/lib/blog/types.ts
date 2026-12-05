@@ -27,6 +27,8 @@ export type Article = {
   date: string;
   image: string;
   readTime: string;
+  /** Optional YouTube video shown after the key takeaways. */
+  video?: { id: string; title: string };
   intro: string;
   /** Short bullet summary shown near the top of the article. */
   takeaways?: string[];

@@ -174,6 +174,27 @@ export const blogArticleStyles = `
     background: #f4f4f5;
   }
 
+  /* ── Article video ── */
+  .ba-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #09090b;
+    box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.35);
+  }
+  .ba-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  @media (max-width: 809px) {
+    .ba-video { border-radius: 18px; }
+  }
+
   /* ── Sub-steps ── */
   .ba-subsection {
     display: flex;

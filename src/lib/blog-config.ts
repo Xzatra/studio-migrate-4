@@ -12,6 +12,8 @@ import { followUpAutomation } from "./blog/lead-follow-up-automation";
 import { aiAgentUseCases } from "./blog/ai-agent-use-cases";
 import { funnelsVsWebsites } from "./blog/funnels-vs-websites";
 import { adsCrmFollowUp } from "./blog/ads-crm-follow-up";
+import { setUpGhlAccount } from "./blog/how-to-set-up-gohighlevel-account";
+import { ghlForBeginners } from "./blog/gohighlevel-for-beginners";
 
 export type { Article, ArticleSection, Faq } from "./blog/types";
 
@@ -22,6 +24,8 @@ export const blogConfig = {
 };
 
 export const blogArticles: Article[] = [
+  setUpGhlAccount,
+  ghlForBeginners,
   whatIsGhl,
   crmChecklist,
   followUpAutomation,

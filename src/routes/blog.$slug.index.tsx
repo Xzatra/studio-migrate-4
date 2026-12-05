@@ -122,19 +122,32 @@ type ArticleDetailProps = {
   related: Article[];
 };
 
-/* Renders body text, turning [label](/path) into internal links. */
+/* Renders body text, turning [label](/path) into internal links and
+   [label](https://...) into external links opening in a new tab. */
 function RichText({ text }: { text: string }) {
   const parts: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+  const re = /\[([^\]]+)\]\(((?:\/|https?:\/\/)[^)\s]*)\)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) parts.push(text.slice(last, m.index));
     const to: string = m[2] ?? "/";
     parts.push(
-      <Link key={m.index} to={to} className="ba-inline-link">
-        {m[1]}
-      </Link>,
+      to.startsWith("/") ? (
+        <Link key={m.index} to={to} className="ba-inline-link">
+          {m[1]}
+        </Link>
+      ) : (
+        <a
+          key={m.index}
+          href={to}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ba-inline-link"
+        >
+          {m[1]}
+        </a>
+      ),
     );
     last = m.index + m[0].length;
   }
@@ -235,6 +248,19 @@ function ArticleDetail({ article, related }: ArticleDetailProps) {
                     </li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {article.video && (
+              <div className="ba-video">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${article.video.id}`}
+                  title={article.video.title}
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
               </div>
             )}
 

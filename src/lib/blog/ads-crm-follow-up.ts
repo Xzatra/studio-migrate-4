@@ -9,7 +9,7 @@ export const adsCrmFollowUp: Article = {
   category: "Ads & CRM",
   date: "",
   image:
-    "https://vibe.filesafe.space/1795791264450580097/assets/994c6f2d-0fc1-4ccb-bd11-a695a2c68be8.png",
+    "https://vibe.filesafe.space/1795791264450580097/assets/0e0e6c3e-61e2-43b4-a97c-8219b4680f15.png",
   readTime: "8 min read",
   intro:
     "A lead from a paid ad is only as valuable as the follow-up that catches it. If the ad sends traffic to a form that emails someone, you've paid for a lead the system will lose. Connecting the ad to the CRM is what turns spend into booked work.",

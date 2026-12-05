@@ -9,7 +9,7 @@ export const setUpGhlAccount: Article = {
   category: "GoHighLevel",
   date: "",
   image:
-    "https://vibe.filesafe.space/1794496492347241952/assets/678856bc-a9c9-4e40-8190-68736e78955f.png",
+    "https://vibe.filesafe.space/1795791264450580097/assets/44f6f863-1c7d-4bfd-9c94-77a2aaba31c8.png",
   readTime: "9 min read",
   video: { id: "DwVIlRPBLUA", title: "Day 2 - Your First Look Inside GoHighLevel" },
   intro:

@@ -9,7 +9,7 @@ export const followUpAutomation: Article = {
   category: "Automation",
   date: "",
   image:
-    "https://vibe.filesafe.space/1795791264450580097/assets/9142a26f-a62a-4841-9c4b-84b0bd1ef028.png",
+    "https://vibe.filesafe.space/1795791264450580097/assets/28cb56d9-b6c8-407f-8bf6-225865787873.png",
   readTime: "8 min read",
   intro:
     "Follow-up automation fails for predictable reasons: it messages the wrong lead, at the wrong time, or long after the conversation has moved on. The fix isn't more automation, it's a short plan made before you build anything.",

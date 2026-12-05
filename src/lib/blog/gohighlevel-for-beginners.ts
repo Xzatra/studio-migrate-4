@@ -9,7 +9,7 @@ export const ghlForBeginners: Article = {
   category: "GoHighLevel",
   date: "",
   image:
-    "https://vibe.filesafe.space/1794496492347241952/assets/7c39d82b-4b7f-4b85-b725-74e10cf8b9fa.png",
+    "https://vibe.filesafe.space/1795791264450580097/assets/8c1a0699-4b54-41f8-b030-bc067df51bb6.png",
   readTime: "9 min read",
   video: {
     id: "FMx5qCl-yus",

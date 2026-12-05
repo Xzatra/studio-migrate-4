@@ -9,7 +9,7 @@ export const aiAgentUseCases: Article = {
   category: "AI",
   date: "",
   image:
-    "https://vibe.filesafe.space/1795791264450580097/assets/ebe92ad5-d8fd-4aa4-9cf3-50a14ff142ac.png",
+    "https://vibe.filesafe.space/1795791264450580097/assets/2b863113-5800-4077-8733-d914440be4fe.png",
   readTime: "8 min read",
   intro:
     "An AI agent in GoHighLevel is useful for the repetitive first stretch of a conversation, answering the same questions, qualifying fit, and guiding a lead toward booking. It is not a replacement for the human who closes. The question isn't what AI can do, but what it should do without breaking trust.",

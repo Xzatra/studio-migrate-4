@@ -9,7 +9,7 @@ export const whatIsGhl: Article = {
   category: "GoHighLevel",
   date: "",
   image:
-    "https://vibe.filesafe.space/1795791264450580097/assets/f2dcba5d-3abb-445c-9827-8ae6629bee9c.png",
+    "https://vibe.filesafe.space/1795791264450580097/assets/7d43aa20-95df-489d-b93b-905212a308ef.png",
   readTime: "8 min read",
   intro:
     "GoHighLevel is a CRM and marketing platform built for service businesses and agencies. At its simplest, it is one place to keep contacts, see where each enquiry is in a pipeline, send messages, and run the follow-up that turns a lead into a booking, instead of stitching those across five separate tools.",

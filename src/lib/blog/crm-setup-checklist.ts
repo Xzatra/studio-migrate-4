@@ -9,7 +9,7 @@ export const crmChecklist: Article = {
   category: "CRM Setup",
   date: "",
   image:
-    "https://vibe.filesafe.space/1795791264450580097/assets/a32f1c83-e79d-4714-88d1-eaa0ad7765b3.png",
+    "https://vibe.filesafe.space/1795791264450580097/assets/4a98d1b0-3734-44e5-905b-d99332d7980f.png",
   readTime: "8 min read",
   intro:
     "A good CRM setup isn't measured by how many features you turned on. It's measured by whether every enquiry has a clear owner and a visible next step. This is the build order I follow so the system stays usable past the first week.",

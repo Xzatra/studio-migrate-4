@@ -9,7 +9,7 @@ export const funnelsVsWebsites: Article = {
   category: "Funnels & Websites",
   date: "",
   image:
-    "https://vibe.filesafe.space/1795791264450580097/assets/744d1fc9-1b70-4bf9-a109-afc996059a0f.png",
+    "https://vibe.filesafe.space/1795791264450580097/assets/50f6ad05-9ee9-4d5d-b228-e1b68f32db32.png",
   readTime: "8 min read",
   intro:
     "A website builds trust over time. A funnel captures a specific intent right now. They are not the same page, and building one when you needed the other is why so much traffic arrives and leaves without a next step.",

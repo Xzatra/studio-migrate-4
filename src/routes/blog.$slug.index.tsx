@@ -1,3 +1,4 @@
+import { BlogCoverText } from "@/components/blog-cover-text";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ProfileSidebar } from "@/components/profile-sidebar";
@@ -208,6 +209,7 @@ function ArticleDetail({ article, related }: ArticleDetailProps) {
               loading="eager"
               fetchPriority="high"
             />
+            <BlogCoverText slug={article.slug} />
           </div>
 
           {/* Heading group (centred 624px) */}
@@ -389,6 +391,7 @@ function ArticleDetail({ article, related }: ArticleDetailProps) {
                     loading="lazy"
                     decoding="async"
                   />
+                  <BlogCoverText slug={r.slug} />
                 </span>
                 <span className="ba-card-text">
                   <span className="ba-card-title">{r.title}</span>

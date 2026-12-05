@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { SeoContent } from "@/components/seo-content";
+import { BlogCoverText } from "@/components/blog-cover-text";
 import { ProfileSidebar } from "@/components/profile-sidebar";
 import { MobileHeaderAndMenu } from "@/components/mobile-header-menu";
 import { TopStatusBar } from "@/components/top-status-and-hero";
@@ -80,6 +81,7 @@ function BlogPage() {
                           decoding="async"
                           className="blp-thumb-img"
                         />
+                        <BlogCoverText slug={article.slug} />
                       </span>
                       <span className="blp-body">
                         <span className="blp-title">{article.title}</span>

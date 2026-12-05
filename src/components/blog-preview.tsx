@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { blogArticles, blogConfig } from "@/lib/blog-config";
+import { BlogCoverText } from "@/components/blog-cover-text";
 
 /*
  * Blog Preview section (Section 9).
@@ -103,6 +104,7 @@ export function BlogPreview() {
                   decoding="async"
                   className="bp-thumb-img"
                 />
+                <BlogCoverText slug={article.slug} />
               </span>
 
               {/* Text column: remaining width, min-width 0 */}

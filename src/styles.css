@@ -1294,3 +1294,73 @@
     letter-spacing: -0.2px !important;
   }
 }
+
+/* ── Blog cover text overlay ── */
+.blp-thumb,
+.bp-thumb,
+.ba-cover,
+.ba-card-thumb {
+  position: relative;
+}
+.blog-cover-text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  container-type: inline-size;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--foreground) 82%, transparent) 0%,
+    color-mix(in oklab, var(--foreground) 45%, transparent) 45%,
+    transparent 75%
+  );
+}
+.blog-cover-text-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(6px, 2.4cqi, 14px);
+  width: 100%;
+  padding: clamp(14px, 7cqi, 48px);
+  box-sizing: border-box;
+}
+.blog-cover-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: clamp(3px, 1cqi, 6px) clamp(8px, 2.6cqi, 14px);
+  border-radius: 100px;
+  background: var(--brand-yellow);
+  color: var(--yellow-ink);
+  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(8px, 2.6cqi, 14px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.blog-cover-title {
+  display: block;
+  max-width: 16ch;
+  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(14px, 7.2cqi, 56px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--primary-foreground);
+  text-wrap: balance;
+}
+/* Small square thumbnails (homepage list): tighter type */
+.bp-thumb .blog-cover-title {
+  font-size: clamp(13px, 11cqi, 20px);
+}
+.bp-thumb .blog-cover-kicker {
+  font-size: 8px;
+  white-space: normal;
+}
+.bp-thumb .blog-cover-text-inner {
+  padding: 16px;
+  gap: 6px;
+}

@@ -1333,10 +1333,13 @@
   align-items: center;
   padding: clamp(4px, 1.1cqi, 7px) clamp(9px, 2.6cqi, 14px);
   border-radius: 100px;
-  background: oklch(1 0 0 / 0.14);
-  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.22);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: oklch(1 0 0 / 0.18);
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.28),
+    0 4px 14px -6px oklch(0 0 0 / 0.35);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  isolation: isolate;
   color: oklch(1 0 0 / 0.92);
   font-family:
     "Satoshi",
